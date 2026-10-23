@@ -247,7 +247,8 @@
     }
   },
   "effortLevel": "xhigh",
-  "ultracode": true,
+  "ultracode": false,
   "skipDangerousModePermissionPrompt": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "idleCompaction": false
 }
