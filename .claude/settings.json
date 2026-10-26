@@ -217,7 +217,9 @@
       }
     ]
   },
-  "env": {},
+  "env": {
+    "CLAUDE_CODE_EFFORT_LEVEL": "max"
+  },
   "feedbackDrafts": "off",
   "attribution": {
     "commit": "",
