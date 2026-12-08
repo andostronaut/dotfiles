@@ -23,7 +23,7 @@ is Herdr's.
 ## Layout
 
 - The shown layout is `my-main`, a clone of Herdr's `main` (0.1.21) made on 2026-12-08 for the
-  mods below. It differs from `main` in eight places:
+  mods below. It differs from `main` in nine places:
   - root `"link_handlers": ["editor-links"]`, which a shipped layout can't hold;
   - the `tabs` block runs `better-tabs` (still 46 px and `window_drag`; it resizes the block as
     tabs wrap), with props `rememberPanels: {container: "panel", stack: "panel-body"}` and four
@@ -46,7 +46,10 @@ is Herdr's.
   - a 28 px `status-row` in place of `main`'s 8 px `work-bottom`: an empty `status-fill` row
     (weight 1), `back-forward` (`back-and-forward`, 76 px) and `quick-actions-status`
     (`quick-actions`, props `{part: "status"}`, 34 px). Both mods need their shown copy there to
-    handle their keys and palette entries.
+    handle their keys and palette entries;
+  - a 0 px `dock-badge` block, the last child of `work` (`cria-dock-badge`, no props). It draws
+    nothing, but must stay in the layout and not `hidden`: a hidden block never starts its mod,
+    and without it the Dock badge stops updating.
 - It still uses Herdr's `sheet-side` for the sidebar's top and footer, which keep updating, but its own JSON no longer follows `main`. To pick up a newer `main`, clone it again
   and redo the changes above (herdr-powertools' `layouts/herdr-powertools.json` and munza's
   `estro/layouts/estro.json` show the same nodes).
@@ -95,6 +98,13 @@ repo (herdr-powertools' are `mods/herdr-powertools.*`).
 - better-sidebar runs `git`, `gh pr list/view` for its PR badges, and `hc machine`. Its
   packaged `cmd-shift-b` (toggle-panel) isn't bound: that needs a `{view: "panel-toggle"}` block,
   which this layout doesn't have.
+
+From github.com/gsydler/herdr-cria at commit 382ec64, copied unmodified: `cria-dock-badge` (its
+`dock-badge/mods/cria-dock-badge`), license and notice as `mods/herdr-cria.*` in the repo. It
+counts the terminals reporting `blocked` (agents waiting on the person, sub-agents included) and
+puts the number on Herdr's Dock icon with `setBadge`, clearing it at zero or when a layout
+without it shows. It runs no programs and touches no network or files. `setBadge` is
+last-call-wins across mods, so don't add a second mod that sets the badge.
 
 Keys merged into `keys.json`:
 

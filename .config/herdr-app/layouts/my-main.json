@@ -510,6 +510,16 @@
           "size": {
             "px": 0
           }
+        },
+        {
+          "id": "dock-badge",
+          "type": "block",
+          "content": {
+            "mod": "cria-dock-badge"
+          },
+          "size": {
+            "px": 0
+          }
         }
       ],
       "resizable": false

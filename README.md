@@ -199,7 +199,7 @@ the app watches are copies instead (see below).
 - [keys.json](.config/herdr-app/keys.json): every shortcut, the mods' included; a copy
 - [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options; a copy
 - [layouts/my-main.json](.config/herdr-app/layouts/my-main.json): the window; a copy
-- [mods/](.config/herdr-app/mods): thirteen mods from herdr-powertools and munza/herdr-mods; linked
+- [mods/](.config/herdr-app/mods): fourteen mods from herdr-powertools, munza/herdr-mods and herdr-cria; linked
 - [helpers/](.config/herdr-app/helpers): Go source for the two mods' helper programs (below)
 - [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read; linked
 
@@ -212,7 +212,7 @@ shown lives in `shared.json`, which is not tracked.
 A clone of Herdr's `main` (0.1.21). Shipped layouts are read-only and replaced
 on every start, so changing one means cloning it. The clone stops following
 `main`'s own changes, but the shipped mods it still uses (the sidebar's top and
-footer) update with Herdr. It differs from `main` in eight ways:
+footer) update with Herdr. It differs from `main` in nine ways:
 
 - root `link_handlers: ["editor-links"]`, so Cmd-click on a path in a terminal opens the editor
 - the `tabs` block runs `better-tabs`, with Files, Changes, PRs and Issues buttons
@@ -228,13 +228,15 @@ footer) update with Herdr. It differs from `main` in eight ways:
   `search-keys` block at the end of `work` that handles its keys
 - a 28 px `status-row` in place of `main`'s 8 px `work-bottom` margin, holding
   `back-and-forward` and the `quick-actions` launcher
+- a 0 px `dock-badge` block, the last in `work`, which keeps `cria-dock-badge`
+  running
 
 Being a modified copy of Herdr's layout, it falls under Herdr's Apache 2.0
 license rather than this repo's MIT one.
 
 ### Mods
 
-Vendored, each read in full before installing, from two repositories, both
+Vendored, each read in full before installing, from three repositories, all
 Apache 2.0 with their license and notice copied beside the mods. All are
 unmodified except better-sidebar's spacing (below).
 
@@ -246,6 +248,10 @@ unmodified except better-sidebar's spacing (below).
   [LICENSE](.config/herdr-app/mods/munza-herdr-mods.LICENSE),
   [NOTICE](.config/herdr-app/mods/munza-herdr-mods.NOTICE). Built for Herdr
   0.1.16; checked on 0.1.21.
+- [herdr-cria](https://github.com/gsydler/herdr-cria) at `382ec64`:
+  [LICENSE](.config/herdr-app/mods/herdr-cria.LICENSE),
+  [NOTICE](.config/herdr-app/mods/herdr-cria.NOTICE). Only its
+  `dock-badge/mods/cria-dock-badge`.
 
 None calls the network itself; what reaches it goes through local programs.
 git-panel's fetch, pull and push go through `git` and its GitHub marks through
@@ -253,9 +259,9 @@ read-only `gh`, and its Write Commit Message button sends the staged diff and
 recent messages to the `claude` CLI (Haiku, no tools). better-sidebar's PR
 badges and branch-pr read GitHub through `gh`, and branch-pr can also merge,
 close, comment and resolve through it, each after a confirmation. branch-issue
-reads and writes Linear through its helper. The rest run local tools (`git`,
-`rg`, `sh`, `hc`, `open`, `osascript`, Poppler from the Brewfile, and headless
-Chrome for HTML previews).
+reads and writes Linear through its helper. cria-dock-badge runs nothing at
+all. The rest run local tools (`git`, `rg`, `sh`, `hc`, `open`, `osascript`,
+Poppler from the Brewfile, and headless Chrome for HTML previews).
 
 | Mod | What it does |
 | --- | --- |
@@ -264,6 +270,7 @@ Chrome for HTML previews).
 | better-tabs | The tab bar: wrapping, draggable tabs that name themselves, and the panel buttons |
 | branch-issue | Issues panel: the branch's Linear issues, their state, comments and worktrees |
 | branch-pr | PRs panel: the branch's and repo's pull requests, checks, comments, files, merge and close |
+| cria-dock-badge | The number of agents waiting on you (sub-agents too), on Herdr's Dock icon |
 | file-editor | Editor pane beside the terminal: tabs, two sides, previews of Markdown, images, PDF, CSV, SVG and HTML |
 | editor-links | Cmd-click on a path in a terminal opens it in file-editor |
 | file-explorer | The Files panel: file-type icons, git marks, drag to move, right-click file actions |
@@ -274,8 +281,8 @@ Chrome for HTML previews).
 | quick-actions | Saved commands per project, run in a new tab or in the background, from the status row |
 
 To update one, copy `packages/<package>/mods/<mod>` from a newer
-herdr-powertools commit (or `<mod>/mods/<mod>` from munza/herdr-mods) over the
-folder here, read the diff, merge any change to the package's `keys.json` by
+herdr-powertools commit (or `<mod>/mods/<mod>` from munza/herdr-mods, or
+`dock-badge/mods/cria-dock-badge` from herdr-cria) over the folder here, read the diff, merge any change to the package's `keys.json` by
 hand, then run `herdr-app check ~/.config/herdr-app/mods/<mod>`. Quick Actions
 keeps the actions you save in Herdr's `data/quick-actions.json`, which is not
 tracked.
