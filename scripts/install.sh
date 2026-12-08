@@ -19,6 +19,8 @@ set -uo pipefail
 #                                   snacks.nvim needs to render images
 #   herdr-lazy sync                 herdr plugins, from the tracked
 #                                   plugins.list at the commits in plugins.lock
+#   README, Herdr App               herdr-app's three copied files, and the
+#                                   Go helpers two of its mods need
 #
 # `herdr-lazy sync` builds plugins from source, and several are Rust. herdr-lazy
 # needs edition 2024, so rustup's stable toolchain must be 1.85 or newer — an
@@ -53,9 +55,15 @@ config_dirs=(
   terminalizer
   vscode
   zed
-  # herdr-app mods, vendored from herdr-powertools (see README). The app also
-  # writes jsconfig.json and gpui-kit.d.ts into each, which .gitignore leaves out
+  # herdr-app mods, vendored from herdr-powertools and munza/herdr-mods (see
+  # README). The app writes jsconfig.json and gpui-kit.d.ts into each, which
+  # .gitignore leaves out; branch-pr and branch-issue also need their Go helper
+  # built into bin/ (README, Helpers)
   herdr-app/mods/back-and-forward
+  herdr-app/mods/better-sidebar
+  herdr-app/mods/better-tabs
+  herdr-app/mods/branch-issue
+  herdr-app/mods/branch-pr
   herdr-app/mods/editor-links
   herdr-app/mods/file-editor
   herdr-app/mods/file-explorer
@@ -76,12 +84,11 @@ config_files=(
   herdr/plugins/config/herdr-lazy/plugins.lock
   # herdr-app rewrites its shipped layouts, mods and AGENTS.md on every start
   # and keeps its state beside them, so only the files that are ours are linked.
-  # Not settings.json: the app applies a change when it sees its own folder
-  # change, and a write behind a link lands in this repo instead, so a Settings
-  # change took 5-10 s rather than 0.1 s. The repo copy seeds a new machine.
+  # Not keys.json, settings.json or layouts/my-main.json: the app applies a
+  # change when it sees its own folder change, and a write behind a link lands
+  # in this repo instead, so a change took 5-10 s rather than 0.1 s. Those
+  # three are copies; the README has the commands to record and seed them.
   herdr-app/AGENTS.local.md
-  herdr-app/keys.json
-  herdr-app/layouts/my-main.json
 )
 
 # .gitignore and .versions belong to the repo itself and are deliberately not

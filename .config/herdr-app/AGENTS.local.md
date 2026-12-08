@@ -2,29 +2,37 @@
 
 ## Where these files live
 
-This file, `keys.json`, `layouts/my-main.json` and the nine mod folders below are symlinks into
-the dotfiles repo, `~/Developer/repos/github/andostronaut/dotfiles/.config/herdr-app/`, made by
-its `scripts/install.sh`. Herdr reads and writes through the links, but it applies a change only
-when it sees this folder change, and a write behind a link lands in the repo, so it catches up on
-a periodic re-check: 5-10 s late, against 0.1 s for a plain file (measured 2026-12-08).
+This file and the nine mod folders below are symlinks into the dotfiles repo,
+`~/Developer/repos/github/andostronaut/dotfiles/.config/herdr-app/`, made by its
+`scripts/install.sh`. Herdr reads and writes through links, but it applies a change only when it
+sees this folder change, and a write behind a link lands in the repo, so it catches up on a
+periodic re-check: 5-10 s late, against 0.1 s for a plain file (measured 2026-12-08).
 
-That is why `settings.json` is a plain file here, not a link: the Settings window writes it and
-expects it to apply at once. The repo keeps a copy to seed a new machine; copy this one over it
-when settings change and should be recorded. Don't link any other file Herdr's own UI writes.
+So the three files Herdr watches and applies, `keys.json`, `settings.json` and
+`layouts/my-main.json`, are plain files here and the repo keeps copies. Edit them here; they
+apply at once. To record a change, copy them over the repo's copies (its README has the commands)
+and commit there. Never link a file Herdr watches.
 
-Edit the repo copies when a tool might replace a file instead of writing into it. A new file or
-mod that should be kept goes into the repo and its `install.sh`, then gets linked here; a newly
-linked mod folder takes a few seconds before Herdr finds it. Everything else in this folder is
-Herdr's.
+Edit mods in the repo, where the real files are. A new mod that should be kept goes into the repo
+and its `install.sh`, then gets linked here; a newly linked mod folder takes a few seconds before
+Herdr finds it. Everything else in this folder is Herdr's.
 
 ## Layout
 
 - The shown layout is `my-main`, a clone of Herdr's `main` (0.1.21) made on 2026-12-08 for the
-  herdr-powertools mods below. It differs from `main` in five places:
+  mods below. It differs from `main` in eight places:
   - root `"link_handlers": ["editor-links"]`, which a shipped layout can't hold;
+  - the `tabs` block runs `better-tabs` (still 46 px and `window_drag`; it resizes the block as
+    tabs wrap), with props `rememberPanels: {container: "panel", stack: "panel-body"}` and four
+    `buttons` of action type `panel`: files, changes, prs → `pull-requests`, issues →
+    `linear-issues`;
+  - the `spaces` block runs `better-sidebar` with no props (its spaces view). Herdr's "Search or
+    run ⌘P" box belonged to sheet-side's spaces part and went with it; ⌘P still works;
   - the `files` block runs `file-explorer` and the `changes` block `git-panel`, instead of
     Herdr's `files` and `changes` (same ids, so the tab bar's buttons still toggle them). Set
     them back to `"mod": "files"` / `"mod": "changes"` for Herdr's own panels;
+  - two more `panel-body` children, `pull-requests` (`branch-pr`) and `linear-issues`
+    (`branch-issue`);
   - a third child of the `panel-body` stack, `search` (`project-search`, props
     `{back: {stack: "panel-body", child: "files"}}`);
   - a 0 px `search-keys` block at the end of the `work` column (`project-search`, props
@@ -33,11 +41,12 @@ Herdr's.
     (weight 1), `back-forward` (`back-and-forward`, 76 px) and `quick-actions-status`
     (`quick-actions`, props `{part: "status"}`, 34 px). Both mods need their shown copy there to
     handle their keys and palette entries.
-- It keeps using Herdr's shipped mods (sheet-side, sheet-tabs...), which still update, but its
-  own JSON no longer follows `main`. To pick up a newer `main`, clone it again and redo the
-  changes above (the author's own `layouts/herdr-powertools.json` shows the same nodes).
-- Herdr's `sheet-tabs` only knows Files and Changes: while Search is open neither button is lit,
-  and a space left with Search open comes back with the panel closed. Harmless.
+- It still uses Herdr's `sheet-side` for the sidebar's top, Agents list and footer, which keep
+  updating, but its own JSON no longer follows `main`. To pick up a newer `main`, clone it again
+  and redo the changes above (herdr-powertools' `layouts/herdr-powertools.json` and munza's
+  `estro/layouts/estro.json` show the same nodes).
+- better-tabs has no Search button (Search opens with Cmd+Shift+F or the explorer's lens), so
+  while it's open no button is lit.
 - `main` itself is untouched; `cmd-shift-l` cycles back to it.
 
 ## Third-party mods
@@ -55,6 +64,27 @@ compare each package's `keys.json` with the sections here. Herdr writes `jsconfi
 - quick-actions keeps saved actions in `data/quick-actions.json` and their output under
   `data/quick-actions/`, which are Herdr's data and not tracked.
 - project-search and go-to-file need `rg`; file-editor's PDF previews need Poppler.
+
+From github.com/munza/herdr-mods at commit 35425e6, copied unmodified from `<name>/mods/<name>`,
+built for Herdr 0.1.16 and checked on 0.1.21: `better-sidebar`, `better-tabs`, `branch-pr` and
+`branch-issue`. Their license and notice are `mods/munza-herdr-mods.LICENSE` / `.NOTICE` in the
+repo (herdr-powertools' are `mods/herdr-powertools.*`).
+
+- branch-pr and branch-issue run a Go helper from their `bin/` (`herdr-pr`, a bridge to `gh`;
+  `herdr-linear`, a bridge to Linear's GraphQL API). The source is in the repo's `helpers/`; the
+  binaries are built locally and gitignored, so rebuild them after updating either mod (the
+  repo README has the commands). munza's `helper/install` was left out: it copies mod folders
+  into place, which would replace the links.
+- branch-pr reads GitHub and, on a confirmed action, merges, closes, comments, resolves and
+  re-requests reviews through `gh`. branch-issue reads and writes Linear with `LINEAR_API_KEY`,
+  which must come from a file the dotfiles repo doesn't track; it wasn't set on 2026-12-08, so
+  the Issues panel showed "No Linear API key". Both start or message agents (`hc run`,
+  `hc send`, `tab.new`) only when asked.
+- better-tabs names unnamed tabs itself through `tab.rename` (agent title, program name, shell
+  folder); tabs named by hand keep their names.
+- better-sidebar runs `git`, `gh pr list/view` for its PR badges, and `hc machine`. Its
+  packaged `cmd-shift-b` (toggle-panel) isn't bound: that needs a `{view: "panel-toggle"}` block,
+  which this layout doesn't have.
 
 Keys merged into `keys.json`:
 

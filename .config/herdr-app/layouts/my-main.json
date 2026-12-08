@@ -234,10 +234,7 @@
               "id": "spaces",
               "type": "block",
               "content": {
-                "mod": "sheet-side",
-                "props": {
-                  "part": "spaces"
-                }
+                "mod": "better-sidebar"
               },
               "size": {
                 "weight": 1
@@ -295,7 +292,43 @@
           "id": "tabs",
           "type": "block",
           "content": {
-            "mod": "sheet-tabs"
+            "mod": "better-tabs",
+            "props": {
+              "rememberPanels": {
+                "container": "panel",
+                "stack": "panel-body"
+              },
+              "buttons": [
+                {
+                  "id": "files",
+                  "label": "Files",
+                  "icon": "file",
+                  "group": "panels",
+                  "action": { "type": "panel", "container": "panel", "stack": "panel-body", "target": "files" }
+                },
+                {
+                  "id": "changes",
+                  "label": "Changes",
+                  "icon": "changes",
+                  "group": "panels",
+                  "action": { "type": "panel", "container": "panel", "stack": "panel-body", "target": "changes" }
+                },
+                {
+                  "id": "prs",
+                  "label": "PRs",
+                  "icon": "mods/branch-pr/icons/pull-request.svg",
+                  "group": "panels",
+                  "action": { "type": "panel", "container": "panel", "stack": "panel-body", "target": "pull-requests" }
+                },
+                {
+                  "id": "issues",
+                  "label": "Issues",
+                  "icon": "mods/branch-issue/icons/issue.svg",
+                  "group": "panels",
+                  "action": { "type": "panel", "container": "panel", "stack": "panel-body", "target": "linear-issues" }
+                }
+              ]
+            }
           },
           "size": {
             "px": 46
@@ -388,6 +421,20 @@
                                 "child": "files"
                               }
                             }
+                          }
+                        },
+                        {
+                          "id": "pull-requests",
+                          "type": "block",
+                          "content": {
+                            "mod": "branch-pr"
+                          }
+                        },
+                        {
+                          "id": "linear-issues",
+                          "type": "block",
+                          "content": {
+                            "mod": "branch-issue"
                           }
                         }
                       ],

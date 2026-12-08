@@ -190,33 +190,39 @@ Herdr's desktop app (`herdr-app`) is a separate program from the multiplexer
 above, with its own home in `~/.config/herdr-app`. It rewrites most of that
 folder on every start (its `AGENTS.md`, the `.d.ts` files, the shipped layouts
 and mods) and keeps its state there (`shared.json`, `view.json`, `data/`,
-`layouts/.state/`), so only what is ours is tracked, and
-[install.sh](scripts/install.sh) links it in entry by entry, all but
-`settings.json` (see below).
+`layouts/.state/`), so only what is ours is tracked.
+[install.sh](scripts/install.sh) links the mods and the notes; the three files
+the app watches are copies instead (see below).
 
 ### Relevant Files
 
-- [keys.json](.config/herdr-app/keys.json): every shortcut, the mods' included
-- [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options; a copy, not linked
-- [layouts/my-main.json](.config/herdr-app/layouts/my-main.json): the window
-- [mods/](.config/herdr-app/mods): four mods from herdr-powertools
-- [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read
+- [keys.json](.config/herdr-app/keys.json): every shortcut, the mods' included; a copy
+- [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options; a copy
+- [layouts/my-main.json](.config/herdr-app/layouts/my-main.json): the window; a copy
+- [mods/](.config/herdr-app/mods): thirteen mods from herdr-powertools and munza/herdr-mods; linked
+- [helpers/](.config/herdr-app/helpers): Go source for the two mods' helper programs (below)
+- [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read; linked
 
-On a new machine, copy `settings.json` into place
-(`cp .config/herdr-app/settings.json ~/.config/herdr-app/`), start Herdr once,
-then switch to `my-main` with `cmd-shift-l`. Which layout is shown lives in
-`shared.json`, which is not tracked.
+On a new machine, run `install.sh`, copy the three files into place (below),
+start Herdr once, then switch to `my-main` with `cmd-shift-l`. Which layout is
+shown lives in `shared.json`, which is not tracked.
 
 ### my-main
 
 A clone of Herdr's `main` (0.1.21). Shipped layouts are read-only and replaced
 on every start, so changing one means cloning it. The clone stops following
-`main`'s own changes, but the shipped mods it uses (sidebar, tab bar) still
-update with Herdr. It differs from `main` in five ways:
+`main`'s own changes, but the shipped mods it still uses (the sidebar's top,
+Agents list and footer) update with Herdr. It differs from `main` in eight
+ways:
 
 - root `link_handlers: ["editor-links"]`, so Cmd-click on a path in a terminal opens the editor
+- the `tabs` block runs `better-tabs`, with Files, Changes, PRs and Issues buttons
+- the `spaces` block runs `better-sidebar` instead of Herdr's own list. Its
+  "Search or run ⌘P" box went with it; ⌘P still opens the picker
 - the `files` block runs `file-explorer` instead of Herdr's own `files`
 - the `changes` block runs `git-panel` instead of Herdr's own `changes`
+- two more `panel-body` children, `pull-requests` (`branch-pr`) and
+  `linear-issues` (`branch-issue`), which better-tabs' PRs and Issues open
 - `project-search` twice: a `search` child of the `panel-body` stack, and a 0 px
   `search-keys` block at the end of `work` that handles its keys
 - a 28 px `status-row` in place of `main`'s 8 px `work-bottom` margin, holding
@@ -227,22 +233,36 @@ license rather than this repo's MIT one.
 
 ### Mods
 
-Vendored unmodified from
-[herdr-powertools](https://github.com/stefanoginella/herdr-powertools) at
-`25cb4bc`, each read in full before installing. None calls the network itself.
-git-panel's fetch, pull and push go through `git`, its GitHub marks through
-read-only `gh` queries, and its Write Commit Message button sends the staged
-diff and recent messages to the `claude` CLI (Haiku, no tools). The rest run
-local tools (`git`, `rg`, `sh`, `hc`, `open`, `osascript`, Poppler from the
-Brewfile, and headless Chrome for HTML previews). herdr-powertools' Apache 2.0
-[LICENSE](.config/herdr-app/mods/LICENSE) and
-[NOTICE](.config/herdr-app/mods/NOTICE) are copied beside them;
-back-and-forward and quick-actions are MIT, with their license in their own
-folder.
+Vendored unmodified, each read in full before installing, from two
+repositories, both Apache 2.0 with their license and notice copied beside the
+mods:
+
+- [herdr-powertools](https://github.com/stefanoginella/herdr-powertools) at
+  `25cb4bc`: [LICENSE](.config/herdr-app/mods/herdr-powertools.LICENSE),
+  [NOTICE](.config/herdr-app/mods/herdr-powertools.NOTICE). back-and-forward
+  and quick-actions are MIT, with their license in their own folder.
+- [munza/herdr-mods](https://github.com/munza/herdr-mods) at `35425e6`:
+  [LICENSE](.config/herdr-app/mods/munza-herdr-mods.LICENSE),
+  [NOTICE](.config/herdr-app/mods/munza-herdr-mods.NOTICE). Built for Herdr
+  0.1.16; checked on 0.1.21.
+
+None calls the network itself; what reaches it goes through local programs.
+git-panel's fetch, pull and push go through `git` and its GitHub marks through
+read-only `gh`, and its Write Commit Message button sends the staged diff and
+recent messages to the `claude` CLI (Haiku, no tools). better-sidebar's PR
+badges and branch-pr read GitHub through `gh`, and branch-pr can also merge,
+close, comment and resolve through it, each after a confirmation. branch-issue
+reads and writes Linear through its helper. The rest run local tools (`git`,
+`rg`, `sh`, `hc`, `open`, `osascript`, Poppler from the Brewfile, and headless
+Chrome for HTML previews).
 
 | Mod | What it does |
 | --- | --- |
 | back-and-forward | Back / Forward through the tabs, panes and panels you visited, in the status row |
+| better-sidebar | The Spaces list, with each space's branch and PR badge, and its tabs and agents beneath it |
+| better-tabs | The tab bar: wrapping, draggable tabs that name themselves, and the panel buttons |
+| branch-issue | Issues panel: the branch's Linear issues, their state, comments and worktrees |
+| branch-pr | PRs panel: the branch's and repo's pull requests, checks, comments, files, merge and close |
 | file-editor | Editor pane beside the terminal: tabs, two sides, previews of Markdown, images, PDF, CSV, SVG and HTML |
 | editor-links | Cmd-click on a path in a terminal opens it in file-editor |
 | file-explorer | The Files panel: file-type icons, git marks, drag to move, right-click file actions |
@@ -253,10 +273,32 @@ folder.
 | quick-actions | Saved commands per project, run in a new tab or in the background, from the status row |
 
 To update one, copy `packages/<package>/mods/<mod>` from a newer
-herdr-powertools commit over the folder here, read the diff, merge any change
-to that package's `keys.json` by hand, then run
-`herdr-app check ~/.config/herdr-app/mods/<mod>`. Quick Actions keeps the
-actions you save in Herdr's `data/quick-actions.json`, which is not tracked.
+herdr-powertools commit (or `<mod>/mods/<mod>` from munza/herdr-mods) over the
+folder here, read the diff, merge any change to the package's `keys.json` by
+hand, then run `herdr-app check ~/.config/herdr-app/mods/<mod>`. Quick Actions
+keeps the actions you save in Herdr's `data/quick-actions.json`, which is not
+tracked.
+
+### Helpers
+
+branch-pr and branch-issue run a small Go program from their folder's `bin/`,
+a bridge to `gh` and to Linear's API respectively. The source is in
+[helpers/](.config/herdr-app/helpers) (standard library only); the binaries are
+gitignored, so build them on a new machine and after updating either mod.
+They ask for Go 1.23, which mise's 1.21 fetches by itself since `GOTOOLCHAIN`
+is `auto`:
+
+```sh
+(cd .config/herdr-app/helpers/branch-pr && go build -trimpath -o ../../mods/branch-pr/bin/herdr-pr .)
+(cd .config/herdr-app/helpers/branch-issue && go build -trimpath -o ../../mods/branch-issue/bin/herdr-linear .)
+```
+
+branch-issue needs `LINEAR_API_KEY`, a personal key from
+<https://linear.app/settings/api>, exported in the shell. Its helper reads it
+from Herdr's environment or, failing that, from a login shell. Keep it in a
+file this repo doesn't track; the Issues panel says what's missing until then.
+munza's own installer (`helper/install`) is left out on purpose: it copies the
+mod folders into place, which would replace the links.
 
 ### Keys
 
@@ -279,31 +321,43 @@ The editor's own keys (save, find, Markdown formatting, sides) are in the
 `cmd-b` and `cmd-/` work on the text instead of closing the tab, splitting,
 toggling the sidebar and opening help.
 
-### Links work here, but apply late
+### Copies for what the app watches, links for the rest
 
-Unlike herdr's plugins, the app writes through the links: its own saves and
-the file editor's follow the symlink and land in this repo. But it applies a
+Unlike herdr's plugins, the app writes through links: its own saves and the
+file editor's follow the symlink and land in this repo. But it applies a
 change only when it sees its own folder change, and a write behind a link
 lands in this repo instead, so it catches up on a periodic re-check. Measured
 2026-12-08, a `font_size` change took 4.6 to 10.3 s through the link, against
-0.1 s as a plain file. So `settings.json`, which the Settings window writes and
-expects to apply at once, stays a plain file there and only a copy here:
+0.1 s as a plain file. So the three files it watches and applies are plain
+files there and copies here, refreshed by hand. From this repo's root:
 
 ```sh
-cp ~/.config/herdr-app/settings.json .config/herdr-app/   # record settings changes
-cp .config/herdr-app/settings.json ~/.config/herdr-app/   # seed a new machine
+# what changed in the app since the last record
+for f in keys.json settings.json layouts/my-main.json; do
+  cmp -s ~/.config/herdr-app/$f .config/herdr-app/$f || echo "changed: $f"
+done
+
+# record those changes
+cp ~/.config/herdr-app/{keys,settings}.json .config/herdr-app/
+cp ~/.config/herdr-app/layouts/my-main.json .config/herdr-app/layouts/
+
+# seed a new machine
+mkdir -p ~/.config/herdr-app/layouts
+cp .config/herdr-app/{keys,settings}.json ~/.config/herdr-app/
+cp .config/herdr-app/layouts/my-main.json ~/.config/herdr-app/layouts/
 ```
 
-Edits to the linked files (keys, the layout, the mods) still apply, a few
-seconds late. Three more things the app does:
+The mods stay linked: they only change when updated from upstream, and edits
+to a mod folder still reach the app, a few seconds late. Three more things the
+app does:
 
 - Its saves don't agree on how to write whole numbers (`1` or `1.0`), so a
   recorded `settings.json` can show diffs that change nothing.
 - It writes `jsconfig.json` and `gpui-kit.d.ts` into every mod folder, which
   `.gitignore` leaves out.
 - Its escape hatch, `ctrl-alt-shift-escape`, renames the shown layout and
-  `keys.json` to `*.reset-<time>`. Afterwards, link those two back to this
-  repo by hand.
+  `keys.json` to `*.reset-<time>`. Afterwards, rename them back or copy them
+  from this repo.
 
 ## Shared Themes
 
