@@ -53,6 +53,12 @@ config_dirs=(
   terminalizer
   vscode
   zed
+  # herdr-app mods, vendored from herdr-powertools (see README). The app also
+  # writes jsconfig.json and gpui-kit.d.ts into each, which .gitignore leaves out
+  herdr-app/mods/editor-links
+  herdr-app/mods/file-editor
+  herdr-app/mods/file-explorer
+  herdr-app/mods/project-search
 )
 
 # herdr keeps .plugins.lock, logs and installed plugins in the same directory,
@@ -63,6 +69,12 @@ config_files=(
   # plugins to reinstall and at which commits
   herdr/plugins/config/herdr-lazy/plugins.list
   herdr/plugins/config/herdr-lazy/plugins.lock
+  # herdr-app rewrites its shipped layouts, mods and AGENTS.md on every start
+  # and keeps its state beside them, so only the files that are ours are linked
+  herdr-app/AGENTS.local.md
+  herdr-app/keys.json
+  herdr-app/settings.json
+  herdr-app/layouts/my-main.json
 )
 
 # .gitignore and .versions belong to the repo itself and are deliberately not

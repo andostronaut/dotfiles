@@ -8,3 +8,6 @@ coc-settings.json
 lazy-lock.json
 after
 **/.DS_Store
+# herdr-app writes these into every mod folder for editor tooling
+.config/herdr-app/mods/*/jsconfig.json
+.config/herdr-app/mods/*/gpui-kit.d.ts

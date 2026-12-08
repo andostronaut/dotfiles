@@ -200,6 +200,95 @@ A plugin update restores it, since the install directory is content-hashed.
 <pane_id>` lists that pane's tokens; a plugin writing none is doing nothing for
 you however its rows are configured.
 
+## Herdr App
+
+Herdr's desktop app (`herdr-app`) is a separate program from the multiplexer
+above, with its own home in `~/.config/herdr-app`. It rewrites most of that
+folder on every start (its `AGENTS.md`, the `.d.ts` files, the shipped layouts
+and mods) and keeps its state there (`shared.json`, `view.json`, `data/`,
+`layouts/.state/`), so only what is ours is tracked, and
+[install.sh](scripts/install.sh) links it in entry by entry.
+
+### Relevant Files
+
+- [keys.json](.config/herdr-app/keys.json): every shortcut, the mods' included
+- [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options
+- [layouts/my-main.json](.config/herdr-app/layouts/my-main.json): the window
+- [mods/](.config/herdr-app/mods): four mods from herdr-powertools
+- [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read
+
+On a new machine, start Herdr once, then switch to `my-main` with
+`cmd-shift-l`. Which layout is shown lives in `shared.json`, which is not
+tracked.
+
+### my-main
+
+A clone of Herdr's `main` (0.1.21). Shipped layouts are read-only and replaced
+on every start, so changing one means cloning it. The clone stops following
+`main`'s own changes, but the shipped mods it uses (sidebar, tab bar, Changes)
+still update with Herdr. It differs from `main` in three ways:
+
+- root `link_handlers: ["editor-links"]`, so Cmd-click on a path in a terminal opens the editor
+- the `files` block runs `file-explorer` instead of Herdr's own `files`
+- `project-search` twice: a `search` child of the `panel-body` stack, and a 0 px
+  `search-keys` block at the end of `work` that handles its keys
+
+Being a modified copy of Herdr's layout, it falls under Herdr's Apache 2.0
+license rather than this repo's MIT one.
+
+### Mods
+
+Vendored unmodified from
+[herdr-powertools](https://github.com/stefanoginella/herdr-powertools) at
+`25cb4bc`, each read in full before installing. None reaches the network; they
+run local tools (`git`, `rg`, `sh`, `open`, `osascript`, Poppler from the
+Brewfile, and headless Chrome for HTML previews). They keep their Apache 2.0
+license: its [LICENSE](.config/herdr-app/mods/LICENSE) and
+[NOTICE](.config/herdr-app/mods/NOTICE) are copied beside them.
+
+| Mod | What it does |
+| --- | --- |
+| file-editor | Editor pane beside the terminal: tabs, two sides, previews of Markdown, images, PDF, CSV, SVG and HTML |
+| editor-links | Cmd-click on a path in a terminal opens it in file-editor |
+| file-explorer | The Files panel: file-type icons, git marks, drag to move, right-click file actions |
+| project-search | Search and replace across the project with ripgrep, in the same panel |
+
+To update one, copy `packages/<package>/mods/<mod>` from a newer
+herdr-powertools commit over the folder here, read the diff, merge any change
+to that package's `keys.json` by hand, then run
+`herdr-app check ~/.config/herdr-app/mods/<mod>`. Git Diff is the one companion
+left out, so Open Diff and Open History stay hidden.
+
+### Keys
+
+The global ones take the key from terminal programs too.
+
+| Key | Does |
+| --- | --- |
+| `cmd-z` | Undo the last file move, rename or Trash in Files (for 5 minutes) |
+| `cmd-shift-f` | Toggle Search and Files; in the editor, search the project for the selection |
+| `f4` / `shift-f4` | Next / previous search match |
+| `cmd-alt-c` / `cmd-alt-shift-c` | Copy the selected file's path / relative path (Files) |
+
+The editor's own keys (save, find, Markdown formatting, sides) are in the
+`mod:file-editor` sections. Inside the editor, `cmd-w`, `cmd-d`, `cmd-shift-d`,
+`cmd-b` and `cmd-/` work on the text instead of closing the tab, splitting,
+toggling the sidebar and opening help.
+
+### Unlike herdr, the app writes through the links
+
+Its own saves (Settings, zoom) and the file editor's follow the symlink and
+land in this repo, so a change made in the app shows up here as a dirty file.
+Verified 2026-12-08: a zoom round trip rewrote `settings.json` here, in the
+app's own key order and with whole numbers as `1.0`, and left the link in
+place. Two more things it does:
+
+- It writes `jsconfig.json` and `gpui-kit.d.ts` into every mod folder, which
+  `.gitignore` leaves out.
+- Its escape hatch, `ctrl-alt-shift-escape`, renames the shown layout and
+  `keys.json` to `*.reset-<time>`. Afterwards, link those two back to this
+  repo by hand.
+
 ## Shared Themes
 
 Herdr, Ghostty and Neovim each have to be told the theme separately, and each
