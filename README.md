@@ -225,13 +225,16 @@ tracked.
 
 A clone of Herdr's `main` (0.1.21). Shipped layouts are read-only and replaced
 on every start, so changing one means cloning it. The clone stops following
-`main`'s own changes, but the shipped mods it uses (sidebar, tab bar, Changes)
-still update with Herdr. It differs from `main` in three ways:
+`main`'s own changes, but the shipped mods it uses (sidebar, tab bar) still
+update with Herdr. It differs from `main` in five ways:
 
 - root `link_handlers: ["editor-links"]`, so Cmd-click on a path in a terminal opens the editor
 - the `files` block runs `file-explorer` instead of Herdr's own `files`
+- the `changes` block runs `git-panel` instead of Herdr's own `changes`
 - `project-search` twice: a `search` child of the `panel-body` stack, and a 0 px
   `search-keys` block at the end of `work` that handles its keys
+- a 28 px `status-row` in place of `main`'s 8 px `work-bottom` margin, holding
+  `back-and-forward` and the `quick-actions` launcher
 
 Being a modified copy of Herdr's layout, it falls under Herdr's Apache 2.0
 license rather than this repo's MIT one.
@@ -240,24 +243,34 @@ license rather than this repo's MIT one.
 
 Vendored unmodified from
 [herdr-powertools](https://github.com/stefanoginella/herdr-powertools) at
-`25cb4bc`, each read in full before installing. None reaches the network; they
-run local tools (`git`, `rg`, `sh`, `open`, `osascript`, Poppler from the
-Brewfile, and headless Chrome for HTML previews). They keep their Apache 2.0
-license: its [LICENSE](.config/herdr-app/mods/LICENSE) and
-[NOTICE](.config/herdr-app/mods/NOTICE) are copied beside them.
+`25cb4bc`, each read in full before installing. None calls the network itself.
+git-panel's fetch, pull and push go through `git`, its GitHub marks through
+read-only `gh` queries, and its Write Commit Message button sends the staged
+diff and recent messages to the `claude` CLI (Haiku, no tools). The rest run
+local tools (`git`, `rg`, `sh`, `hc`, `open`, `osascript`, Poppler from the
+Brewfile, and headless Chrome for HTML previews). herdr-powertools' Apache 2.0
+[LICENSE](.config/herdr-app/mods/LICENSE) and
+[NOTICE](.config/herdr-app/mods/NOTICE) are copied beside them;
+back-and-forward and quick-actions are MIT, with their license in their own
+folder.
 
 | Mod | What it does |
 | --- | --- |
+| back-and-forward | Back / Forward through the tabs, panes and panels you visited, in the status row |
 | file-editor | Editor pane beside the terminal: tabs, two sides, previews of Markdown, images, PDF, CSV, SVG and HTML |
 | editor-links | Cmd-click on a path in a terminal opens it in file-editor |
 | file-explorer | The Files panel: file-type icons, git marks, drag to move, right-click file actions |
+| git-diff | Diff pane for the working tree, commits, branches and a file's history; stages single hunks |
+| git-panel | The Changes panel: commit graph, stage and commit, fetch, pull and push, GitHub checks |
+| go-to-file | Fuzzy file finder; `name:12` opens at a line |
 | project-search | Search and replace across the project with ripgrep, in the same panel |
+| quick-actions | Saved commands per project, run in a new tab or in the background, from the status row |
 
 To update one, copy `packages/<package>/mods/<mod>` from a newer
 herdr-powertools commit over the folder here, read the diff, merge any change
 to that package's `keys.json` by hand, then run
-`herdr-app check ~/.config/herdr-app/mods/<mod>`. Git Diff is the one companion
-left out, so Open Diff and Open History stay hidden.
+`herdr-app check ~/.config/herdr-app/mods/<mod>`. Quick Actions keeps the
+actions you save in Herdr's `data/quick-actions.json`, which is not tracked.
 
 ### Keys
 
@@ -268,7 +281,12 @@ The global ones take the key from terminal programs too.
 | `cmd-z` | Undo the last file move, rename or Trash in Files (for 5 minutes) |
 | `cmd-shift-f` | Toggle Search and Files; in the editor, search the project for the selection |
 | `f4` / `shift-f4` | Next / previous search match |
+| `cmd-shift-left` / `cmd-shift-right` | Back / forward through visited tabs, panes and panels |
+| `cmd-o` | Go to File |
 | `cmd-alt-c` / `cmd-alt-shift-c` | Copy the selected file's path / relative path (Files) |
+
+Quick Actions ships with `alt-q`, left unbound here: zsh uses Alt+Q for
+`push-line`. Open it from its status-row icon or the palette.
 
 The editor's own keys (save, find, Markdown formatting, sides) are in the
 `mod:file-editor` sections. Inside the editor, `cmd-w`, `cmd-d`, `cmd-shift-d`,

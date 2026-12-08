@@ -61,7 +61,10 @@
     "cmd-z": "file-explorer.undo",
     "cmd-shift-f": "project-search.toggle",
     "f4": "project-search.next",
-    "shift-f4": "project-search.prev"
+    "shift-f4": "project-search.prev",
+    "cmd-shift-left": "back-and-forward.back",
+    "cmd-shift-right": "back-and-forward.forward",
+    "cmd-o": "mod.open:go-to-file"
   },
   "terminal": {
     "cmd-f": "terminal.search",
@@ -129,5 +132,9 @@
     "down": "project-search.list",
     "tab": "project-search.tab",
     "shift-tab": "project-search.back-tab"
+  },
+  "mod:go-to-file > Input": {
+    "up": "go-to-file.up",
+    "down": "go-to-file.down"
   }
 }

@@ -55,10 +55,15 @@ config_dirs=(
   zed
   # herdr-app mods, vendored from herdr-powertools (see README). The app also
   # writes jsconfig.json and gpui-kit.d.ts into each, which .gitignore leaves out
+  herdr-app/mods/back-and-forward
   herdr-app/mods/editor-links
   herdr-app/mods/file-editor
   herdr-app/mods/file-explorer
+  herdr-app/mods/git-diff
+  herdr-app/mods/git-panel
+  herdr-app/mods/go-to-file
   herdr-app/mods/project-search
+  herdr-app/mods/quick-actions
 )
 
 # herdr keeps .plugins.lock, logs and installed plugins in the same directory,
