@@ -26,13 +26,15 @@ name = "vesper"
 # Follow the host terminal's light/dark appearance and swap theme automatically.
 # vesper is dark only, so there is nothing to switch to.
 auto_switch = false
-# light_name = "catppuccin-latte"
 
-# dark_name is NOT decoration: herdr-radar's applyAppearance rewrites
-# `name` on every configure and every light/dark flip, reading it from
-# dark_name and falling back to a hardcoded "catppuccin" when it is unset.
-# That fallback is how this file silently ended up on catppuccin. Setting it
-# here is what makes vesper stick.
+# light_name and dark_name are NOT decoration: herdr-radar's applyAppearance
+# rewrites `name` on every configure and every light/dark flip, reading it
+# from the one matching the desktop and falling back to a hardcoded
+# "catppuccin" (dark) or "catppuccin-latte" (light) when that is unset. Those
+# fallbacks are how this file silently ended up on catppuccin, and on
+# 2026-11-16 on catppuccin-latte. Setting both is what makes vesper stick;
+# radar's follow_appearance = false (see README) stops the flips altogether.
+light_name = "vesper"
 dark_name = "vesper"
 
 # Override individual color tokens on top of the base theme (hex / named / rgb()).
@@ -94,8 +96,9 @@ type = "plugin_action"
 command = "herdr-gh-checks.show"
 description = "GH Checks: PR CI, checks and merge"
 
-# herdr-radar. Its --keys snippet asks for prefix+a, which is clauth's; shift+a
-# keeps the "a for agents" mnemonic. prefix+comma is its own suggestion.
+# herdr-radar. Its --keys snippet asks for prefix+a, which clauth held when
+# this was set up; shift+a keeps the "a for agents" mnemonic. prefix+comma is
+# its own suggestion.
 [[keys.command]]
 key = "prefix+shift+a"
 type = "plugin_action"
@@ -180,12 +183,6 @@ scrollback_limit_bytes = 10000000  # per-pane scrollback cap (~10 MB)
 allow_nested   = false             # allow launching herdr inside a herdr pane
 kitty_graphics = false             # experimental Kitty graphics for attached clients
 pane_history   = false             # persist pane screen history to session-history.json
-
-[[keys.command]]
-key = "prefix+a"
-type = "plugin_action"
-command = "clauth.open"
-description = "clauth accounts"
 
 # >>> herdr-radar theme block
 [theme.custom]

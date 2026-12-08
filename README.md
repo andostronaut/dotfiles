@@ -85,7 +85,7 @@ commented defaults with `herdr --default-config`.
 
 ## Herdr Plugins
 
-Seven plugins, declared in
+Six plugins, declared in
 [plugins.list](.config/herdr/plugins/config/herdr-lazy/plugins.list) and pinned
 to commits in
 [plugins.lock](.config/herdr/plugins/config/herdr-lazy/plugins.lock). Both files
@@ -94,7 +94,6 @@ new machine.
 
 | Plugin | What it does |
 | --- | --- |
-| clauth | Multi-account Claude switcher, usage windows, auto-switch chain |
 | hhdebb.herdr-radar | Agents card: project grouping, vendor logos, state by colour |
 | herdr.auto-title | Names tabs and panes after the work in them |
 | itisbryan/herdr-gh-checks | Current PR's CI, checks and merge state, in a pane |
@@ -106,8 +105,6 @@ The agents card is herdr's own; the spaces card carries PR state. A run of plugi
 of it — usage meters, quota bars, PR state, CPU/RAM, a full agents-list
 replacement — were tried and removed; between them they fought over the same
 three tables, and the result was busier and less readable than the default.
-Only `$clauth` is added back, because it answers a question the sidebar cannot:
-which account a pane is spending.
 
 ### Keys
 
@@ -115,30 +112,11 @@ Prefix is `ctrl+space`. Unlisted keys keep herdr's defaults.
 
 | Key | Does |
 | --- | --- |
-| `prefix+a` | clauth: accounts, usage, auto-switch chain |
 | `prefix+shift+a` | Agents: active <-> recent (radar view flip) |
 | `prefix+comma` | herdr-radar settings |
 | `prefix+d` | reviewr: toggle review pane (d for diff) |
 | `prefix+m` | gh-checks: PR CI, checks and merge (m for merge) |
 | `prefix+shift+l` | herdr-lazy: manage plugins |
-
-### Using clauth
-
-`prefix+a` opens the dashboard over whatever is running. Switch accounts with a
-keystroke inside it, `q` to quit. There is no separate account picker by design,
-and herdr allows one popup per session.
-
-That switches the *global* credentials. To pin one pane to one account:
-
-```sh
-clauth start <profile>                   # claude in that profile's own CLAUDE_CONFIG_DIR
-clauth start <profile> -- --model haiku  # flags after -- go to claude
-```
-
-`clauth login <name>` adds an account, `clauth list` shows them with usage.
-The `$clauth` sidebar token is deliberately not in any row — the account is
-in the dashboard, not on every line. `clauth herdr install` writes it back
-into `rows_by_agent`, so re-remove it if that is ever re-run.
 
 ### auto-title needs a newer Go than mise pins
 
@@ -163,6 +141,7 @@ not here, so they survive `configure`:
 | --- | --- | --- |
 | `variant` | `"font"` | skips the `fc-match` probe and uses the icon font outright |
 | `group_gap` | `false` | drops the blank row radar puts after each workspace's last pane |
+| `follow_appearance` | `false` | stops radar switching herdr's theme with macOS light/dark: vesper is dark only, and each switch rewrote `config.toml` and broke its link |
 
 Others worth knowing: `group_indent` (default 2), `show_tab`, and
 `activity_fresh_minutes` / `activity_stale_minutes` (15 / 120), which decide
@@ -177,14 +156,19 @@ tab is not enough after changing it.
 ### Two things that bite
 
 **Plugins that write herdr's config replace the symlink instead of writing
-through it.** `clauth herdr install`, and every plugin that edits
-`config.toml`, can turn `~/.config/herdr/config.toml` into a regular file,
-silently detaching it from this repo — edits here then do nothing and
-`git status` looks clean while the live file differs. The same has happened to
-`~/.claude/settings.json`. Check with `ls -la`, and restore with:
+through it.** Every plugin that edits `config.toml` can turn
+`~/.config/herdr/config.toml` into a regular file, silently detaching it from
+this repo — edits here then do nothing and `git status` looks clean while the
+live file differs. herdr-radar did it on a light/dark flip on 2026-11-16, until
+`follow_appearance` was turned off; the same has happened to
+`~/.claude/settings.json`. `scripts/install.sh --dry-run` shows it as a
+"would back up" line. Diff before adopting anything: the live file may hold a
+plugin's regressions rather than wanted changes, as it did that time (light
+theme, and radar's own rows over the spaces card).
 
 ```sh
-cp ~/.config/herdr/config.toml .config/herdr/config.toml   # adopt its writes
+diff .config/herdr/config.toml ~/.config/herdr/config.toml
+cp ~/.config/herdr/config.toml .config/herdr/config.toml   # only if its changes are wanted
 rm ~/.config/herdr/config.toml
 ln -s "$PWD/.config/herdr/config.toml" ~/.config/herdr/config.toml
 ```
@@ -298,8 +282,9 @@ toggling the sidebar and opening help.
 Its own saves (Settings, zoom) and the file editor's follow the symlink and
 land in this repo, so a change made in the app shows up here as a dirty file.
 Verified 2026-12-08: a zoom round trip rewrote `settings.json` here, in the
-app's own key order and with whole numbers as `1.0`, and left the link in
-place. Two more things it does:
+app's own key order, and left the link in place. Its saves don't agree on how
+to write whole numbers (`1` or `1.0`), so expect diffs that change nothing.
+Two more things it does:
 
 - It writes `jsconfig.json` and `gpui-kit.d.ts` into every mod folder, which
   `.gitignore` leaves out.
