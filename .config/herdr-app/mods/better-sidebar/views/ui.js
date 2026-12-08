@@ -16,7 +16,8 @@ export const TEXT = {
   body: 13,
 };
 const RADIUS = { small: 4, control: 6, row: 7 };
-export const SIZE = { group: 30, menu: 31, row: 28, icon: 26, iconSmall: 20 };
+// Local: group 26 (upstream 30), Herdr's own section header height.
+export const SIZE = { group: 26, menu: 31, row: 28, icon: 26, iconSmall: 20 };
 
 export const Icon = (name, size = 14) =>
   svg(`mods/better-sidebar/icons/${name}.svg`).size(size).flex_none();
@@ -100,8 +101,10 @@ export function GroupHeader({
 
 // One step of a tree's line, in front of a nested row: "│" carries on past it,
 // "├" branches to it, "└" ends at it, "" leaves the column blank. `mid` is how far
-// down the row its title sits, where the branch turns.
-export function Rail(kind, mid = 15) {
+// down the row its title sits, where the branch turns. Local: 13, the middle of the
+// 26px nested rows this copy uses, a 24px highlight with 1px above and below
+// (upstream: 15 for 30px rows).
+export function Rail(kind, mid = 13) {
   const t = theme();
   const line = () => div().absolute().left(17.5).top(0).border_color(t.input);
   return div()

@@ -37,7 +37,9 @@ const spaceSortOf = () => {
 };
 
 const USUAL_BRANCHES = new Set(["main", "master"]);
-const rowHeight = ({ tree }) => (tree ? 28 : 30);
+// Local: Herdr's own sidebar sizes (28, and 26 nested) rather than 30 / 28, as a 2px
+// shorter highlight with 1px above and below, so lit rows don't touch.
+const rowHeight = ({ tree }) => (tree ? 24 : 26);
 
 // Watches and terminal events handle most changes. Poll visible repositories
 // occasionally to catch edits and commits made outside Herdr.
@@ -970,6 +972,7 @@ export class Spaces {
       .id(`space-${w.id}`)
       .px(8)
       .h(rowHeight({ tree }) + (hasPRLine ? 22 : 0))
+      .my(1)
       .flex_none()
       .justify_center()
       .rounded(8)
@@ -986,7 +989,7 @@ export class Spaces {
     const dragged = this.withDragging(row, w);
     // Nested under the lists view, a worktree hangs from its main space's line.
     if (!(tree && this.under)) return dragged;
-    return h_flex().child(Rail(tree.startsWith("└") ? "└" : "├", 14)).child(dragged.flex_1().min_w(0));
+    return h_flex().child(Rail(tree.startsWith("└") ? "└" : "├", 13)).child(dragged.flex_1().min_w(0));
   }
 
   // Where the dragged space would land.

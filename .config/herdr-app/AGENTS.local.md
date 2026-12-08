@@ -13,9 +13,12 @@ So the three files Herdr watches and applies, `keys.json`, `settings.json` and
 apply at once. To record a change, copy them over the repo's copies (its README has the commands)
 and commit there. Never link a file Herdr watches.
 
-Edit mods in the repo, where the real files are. A new mod that should be kept goes into the repo
-and its `install.sh`, then gets linked here; a newly linked mod folder takes a few seconds before
-Herdr finds it. Everything else in this folder is Herdr's.
+Edit mods in the repo, where the real files are. A mod that is on screen doesn't pick up edits
+behind its link at all (seen 2026-12-08, not even after touching the link) until it starts again:
+change its block's props and back in `my-main.json`, reopen it, or `herdr-app do app.restart`.
+A new mod that should be kept goes into the repo and its `install.sh`, then gets linked here; a
+newly linked mod folder takes a few seconds before Herdr finds it. Everything else in this folder
+is Herdr's.
 
 ## Layout
 
@@ -26,8 +29,11 @@ Herdr finds it. Everything else in this folder is Herdr's.
     tabs wrap), with props `rememberPanels: {container: "panel", stack: "panel-body"}` and four
     `buttons` of action type `panel`: files, changes, prs → `pull-requests`, issues →
     `linear-issues`;
-  - the `spaces` block runs `better-sidebar` with no props (its spaces view). Herdr's "Search or
-    run ⌘P" box belonged to sheet-side's spaces part and went with it; ⌘P still works;
+  - the `sidebar-lists` column (sheet-side's Spaces and Agents parts) is one block,
+    `better-sidebar` with props `{view: "lists"}`: Spaces and Agents tabs (its `combined`
+    setting, on by default), each space's tabs and agents beneath it, agents grouped by state.
+    The user asked for this look from munza's screenshot. Herdr's "Search or run ⌘P" box
+    belonged to sheet-side's spaces part and went with it; ⌘P still works;
   - the `files` block runs `file-explorer` and the `changes` block `git-panel`, instead of
     Herdr's `files` and `changes` (same ids, so the tab bar's buttons still toggle them). Set
     them back to `"mod": "files"` / `"mod": "changes"` for Herdr's own panels;
@@ -41,8 +47,7 @@ Herdr finds it. Everything else in this folder is Herdr's.
     (weight 1), `back-forward` (`back-and-forward`, 76 px) and `quick-actions-status`
     (`quick-actions`, props `{part: "status"}`, 34 px). Both mods need their shown copy there to
     handle their keys and palette entries.
-- It still uses Herdr's `sheet-side` for the sidebar's top, Agents list and footer, which keep
-  updating, but its own JSON no longer follows `main`. To pick up a newer `main`, clone it again
+- It still uses Herdr's `sheet-side` for the sidebar's top and footer, which keep updating, but its own JSON no longer follows `main`. To pick up a newer `main`, clone it again
   and redo the changes above (herdr-powertools' `layouts/herdr-powertools.json` and munza's
   `estro/layouts/estro.json` show the same nodes).
 - better-tabs has no Search button (Search opens with Cmd+Shift+F or the explorer's lens), so
@@ -65,9 +70,14 @@ compare each package's `keys.json` with the sections here. Herdr writes `jsconfi
   `data/quick-actions/`, which are Herdr's data and not tracked.
 - project-search and go-to-file need `rg`; file-editor's PDF previews need Poppler.
 
-From github.com/munza/herdr-mods at commit 35425e6, copied unmodified from `<name>/mods/<name>`,
-built for Herdr 0.1.16 and checked on 0.1.21: `better-sidebar`, `better-tabs`, `branch-pr` and
-`branch-issue`. Their license and notice are `mods/munza-herdr-mods.LICENSE` / `.NOTICE` in the
+From github.com/munza/herdr-mods at commit 35425e6, copied from `<name>/mods/<name>`, built for
+Herdr 0.1.16 and checked on 0.1.21: `better-sidebar`, `better-tabs`, `branch-pr` and
+`branch-issue`. All unmodified except better-sidebar, which the user asked to make compact,
+then to keep lit rows from touching: in its `views/`, rows take Herdr's own sidebar sizes, 28 for
+a space and 26 nested (upstream 30 / 28, and 30 for agent and tab rows), as a highlight 2px
+shorter plus `.my(1)`: `rowHeight` 26 / 24, agent, tab and helper rows `.h(24).my(1)`. `Rail`'s
+`mid` is 13 (15, and 14 for worktree rows), `SIZE.group` 26 (30), and the Spaces/Agents bar is
+padded 4 / 4 / 2 (6 / 6 / 4). Each line says `Local:`; reapply them after updating the mod. Their license and notice are `mods/munza-herdr-mods.LICENSE` / `.NOTICE` in the
 repo (herdr-powertools' are `mods/herdr-powertools.*`).
 
 - branch-pr and branch-issue run a Go helper from their `bin/` (`herdr-pr`, a bridge to `gh`;

@@ -127,11 +127,12 @@ export class Lists {
         .child(label)
         // The count badge the group headers use.
         .when(count !== null, (el) => el.child(Badge(count)));
+    // Local: 4 / 4 / 2 rather than 6 / 6 / 4, to keep the sidebar compact.
     return h_flex()
       .px(8)
-      .pt(6)
-      .pb(6)
-      .mb(4)
+      .pt(4)
+      .pb(4)
+      .mb(2)
       .border_b(1)
       .border_color(t.border)
       .flex_none()

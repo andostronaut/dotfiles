@@ -211,14 +211,15 @@ shown lives in `shared.json`, which is not tracked.
 
 A clone of Herdr's `main` (0.1.21). Shipped layouts are read-only and replaced
 on every start, so changing one means cloning it. The clone stops following
-`main`'s own changes, but the shipped mods it still uses (the sidebar's top,
-Agents list and footer) update with Herdr. It differs from `main` in eight
-ways:
+`main`'s own changes, but the shipped mods it still uses (the sidebar's top and
+footer) update with Herdr. It differs from `main` in eight ways:
 
 - root `link_handlers: ["editor-links"]`, so Cmd-click on a path in a terminal opens the editor
 - the `tabs` block runs `better-tabs`, with Files, Changes, PRs and Issues buttons
-- the `spaces` block runs `better-sidebar` instead of Herdr's own list. Its
-  "Search or run ⌘P" box went with it; ⌘P still opens the picker
+- Herdr's Spaces and Agents lists are one `better-sidebar` block,
+  `view: "lists"`: Spaces and Agents tabs, with each space's tabs and agents
+  beneath it. Herdr's "Search or run ⌘P" box went with its Spaces list; ⌘P
+  still opens the picker
 - the `files` block runs `file-explorer` instead of Herdr's own `files`
 - the `changes` block runs `git-panel` instead of Herdr's own `changes`
 - two more `panel-body` children, `pull-requests` (`branch-pr`) and
@@ -233,9 +234,9 @@ license rather than this repo's MIT one.
 
 ### Mods
 
-Vendored unmodified, each read in full before installing, from two
-repositories, both Apache 2.0 with their license and notice copied beside the
-mods:
+Vendored, each read in full before installing, from two repositories, both
+Apache 2.0 with their license and notice copied beside the mods. All are
+unmodified except better-sidebar's spacing (below).
 
 - [herdr-powertools](https://github.com/stefanoginella/herdr-powertools) at
   `25cb4bc`: [LICENSE](.config/herdr-app/mods/herdr-powertools.LICENSE),
@@ -278,6 +279,14 @@ folder here, read the diff, merge any change to the package's `keys.json` by
 hand, then run `herdr-app check ~/.config/herdr-app/mods/<mod>`. Quick Actions
 keeps the actions you save in Herdr's `data/quick-actions.json`, which is not
 tracked.
+
+better-sidebar carries one local change, for a compact list: Herdr's own
+sidebar sizes (28 px for a space, 26 for the rows beneath it, 26 + 4 for a
+group header) instead of its 30 / 28 / 30 + 4. Each row's highlight is 2 px
+shorter than the row, with 1 px above and below, so lit rows don't touch; the
+tree lines' corner sits at the row middle (13); and the Spaces and Agents tabs
+have 4 / 4 / 2 px round them instead of 6 / 6 / 4. Every changed line in its `views/` says `Local:` with the
+upstream value; put them back after updating it.
 
 ### Helpers
 
@@ -347,9 +356,10 @@ cp .config/herdr-app/{keys,settings}.json ~/.config/herdr-app/
 cp .config/herdr-app/layouts/my-main.json ~/.config/herdr-app/layouts/
 ```
 
-The mods stay linked: they only change when updated from upstream, and edits
-to a mod folder still reach the app, a few seconds late. Three more things the
-app does:
+The mods stay linked: they only change when updated from upstream. But a mod
+that is on screen doesn't pick up edits behind the link at all, until it
+starts again: reopen it, change its block's props, or `herdr-app do
+app.restart`. Three more things the app does:
 
 - Its saves don't agree on how to write whole numbers (`1` or `1.0`), so a
   recorded `settings.json` can show diffs that change nothing.
