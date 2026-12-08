@@ -2,13 +2,20 @@
 
 ## Where these files live
 
-This file, `keys.json`, `settings.json`, `layouts/my-main.json` and the nine mod folders below
-are symlinks into the dotfiles repo, `~/Developer/repos/github/andostronaut/dotfiles/.config/herdr-app/`,
-made by its `scripts/install.sh`. Herdr reads and writes through the links (checked 2026-12-08),
-so a change made in the app shows up in that repo as a dirty file. Edit the repo copies when a
-tool might replace a file instead of writing into it. A new file or mod that should be kept goes
-into the repo and its `install.sh`, then gets linked here. A newly linked mod folder takes a few
-seconds before Herdr finds it. Everything else in this folder is Herdr's.
+This file, `keys.json`, `layouts/my-main.json` and the nine mod folders below are symlinks into
+the dotfiles repo, `~/Developer/repos/github/andostronaut/dotfiles/.config/herdr-app/`, made by
+its `scripts/install.sh`. Herdr reads and writes through the links, but it applies a change only
+when it sees this folder change, and a write behind a link lands in the repo, so it catches up on
+a periodic re-check: 5-10 s late, against 0.1 s for a plain file (measured 2026-12-08).
+
+That is why `settings.json` is a plain file here, not a link: the Settings window writes it and
+expects it to apply at once. The repo keeps a copy to seed a new machine; copy this one over it
+when settings change and should be recorded. Don't link any other file Herdr's own UI writes.
+
+Edit the repo copies when a tool might replace a file instead of writing into it. A new file or
+mod that should be kept goes into the repo and its `install.sh`, then gets linked here; a newly
+linked mod folder takes a few seconds before Herdr finds it. Everything else in this folder is
+Herdr's.
 
 ## Layout
 

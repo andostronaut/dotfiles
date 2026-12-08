@@ -191,19 +191,21 @@ above, with its own home in `~/.config/herdr-app`. It rewrites most of that
 folder on every start (its `AGENTS.md`, the `.d.ts` files, the shipped layouts
 and mods) and keeps its state there (`shared.json`, `view.json`, `data/`,
 `layouts/.state/`), so only what is ours is tracked, and
-[install.sh](scripts/install.sh) links it in entry by entry.
+[install.sh](scripts/install.sh) links it in entry by entry, all but
+`settings.json` (see below).
 
 ### Relevant Files
 
 - [keys.json](.config/herdr-app/keys.json): every shortcut, the mods' included
-- [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options
+- [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options; a copy, not linked
 - [layouts/my-main.json](.config/herdr-app/layouts/my-main.json): the window
 - [mods/](.config/herdr-app/mods): four mods from herdr-powertools
 - [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read
 
-On a new machine, start Herdr once, then switch to `my-main` with
-`cmd-shift-l`. Which layout is shown lives in `shared.json`, which is not
-tracked.
+On a new machine, copy `settings.json` into place
+(`cp .config/herdr-app/settings.json ~/.config/herdr-app/`), start Herdr once,
+then switch to `my-main` with `cmd-shift-l`. Which layout is shown lives in
+`shared.json`, which is not tracked.
 
 ### my-main
 
@@ -277,15 +279,26 @@ The editor's own keys (save, find, Markdown formatting, sides) are in the
 `cmd-b` and `cmd-/` work on the text instead of closing the tab, splitting,
 toggling the sidebar and opening help.
 
-### Unlike herdr, the app writes through the links
+### Links work here, but apply late
 
-Its own saves (Settings, zoom) and the file editor's follow the symlink and
-land in this repo, so a change made in the app shows up here as a dirty file.
-Verified 2026-12-08: a zoom round trip rewrote `settings.json` here, in the
-app's own key order, and left the link in place. Its saves don't agree on how
-to write whole numbers (`1` or `1.0`), so expect diffs that change nothing.
-Two more things it does:
+Unlike herdr's plugins, the app writes through the links: its own saves and
+the file editor's follow the symlink and land in this repo. But it applies a
+change only when it sees its own folder change, and a write behind a link
+lands in this repo instead, so it catches up on a periodic re-check. Measured
+2026-12-08, a `font_size` change took 4.6 to 10.3 s through the link, against
+0.1 s as a plain file. So `settings.json`, which the Settings window writes and
+expects to apply at once, stays a plain file there and only a copy here:
 
+```sh
+cp ~/.config/herdr-app/settings.json .config/herdr-app/   # record settings changes
+cp .config/herdr-app/settings.json ~/.config/herdr-app/   # seed a new machine
+```
+
+Edits to the linked files (keys, the layout, the mods) still apply, a few
+seconds late. Three more things the app does:
+
+- Its saves don't agree on how to write whole numbers (`1` or `1.0`), so a
+  recorded `settings.json` can show diffs that change nothing.
 - It writes `jsconfig.json` and `gpui-kit.d.ts` into every mod folder, which
   `.gitignore` leaves out.
 - Its escape hatch, `ctrl-alt-shift-escape`, renames the shown layout and

@@ -75,10 +75,12 @@ config_files=(
   herdr/plugins/config/herdr-lazy/plugins.list
   herdr/plugins/config/herdr-lazy/plugins.lock
   # herdr-app rewrites its shipped layouts, mods and AGENTS.md on every start
-  # and keeps its state beside them, so only the files that are ours are linked
+  # and keeps its state beside them, so only the files that are ours are linked.
+  # Not settings.json: the app applies a change when it sees its own folder
+  # change, and a write behind a link lands in this repo instead, so a Settings
+  # change took 5-10 s rather than 0.1 s. The repo copy seeds a new machine.
   herdr-app/AGENTS.local.md
   herdr-app/keys.json
-  herdr-app/settings.json
   herdr-app/layouts/my-main.json
 )
 
