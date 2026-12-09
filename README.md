@@ -191,7 +191,8 @@ above, with its own home in `~/.config/herdr-app`. It rewrites most of that
 folder on every start (its `AGENTS.md`, the `.d.ts` files, the shipped layouts
 and mods) and keeps its state there (`shared.json`, `view.json`, `data/`,
 `layouts/.state/`), so only what is ours is tracked.
-[install.sh](scripts/install.sh) links the mods and the notes; the three files
+[install.sh](scripts/install.sh) links the mods and the notes (`--only herdr-app`
+links just those); the three files
 the app watches are copies instead (see below).
 
 ### Install with an agent
@@ -203,7 +204,8 @@ Read ~/.config/herdr-app/AGENTS.md, then set up this herdr-app config: https://g
 ```
 
 It follows [Set up on a new machine](#set-up-on-a-new-machine) below, all but
-the last step, which is yours.
+the last step, which is yours. It links only herdr-app's files
+(`scripts/install.sh --only herdr-app`), not the rest of these dotfiles.
 
 ### Relevant Files
 
@@ -224,13 +226,14 @@ clone of this repo at `~/Developer/repos/github/andostronaut/dotfiles`:
    (`brew install go` or mise; any version, since `GOTOOLCHAIN=auto` fetches
    what the builds ask for) and `gh auth login`. The `claude` CLI is only for
    git-panel's commit messages.
-2. **Links.** `scripts/install.sh` links the mods and `AGENTS.local.md` along
-   with the rest of these dotfiles. For herdr-app alone, link just the
-   `herdr-app/...` entries it lists, the same way. Our own mods come from
+2. **Links.** `scripts/install.sh --only herdr-app` links the mods and
+   `AGENTS.local.md`, and nothing else; plain `scripts/install.sh` links the rest
+   of these dotfiles too (zsh, Neovim, Ghostty…). Our own mods come from
    [herdr-mods](https://github.com/andostronaut/herdr-mods), linked from a
    clone beside this one:
 
    ```sh
+   scripts/install.sh --only herdr-app
    git clone https://github.com/andostronaut/herdr-mods ~/Developer/repos/github/andostronaut/herdr-mods
    ~/Developer/repos/github/andostronaut/herdr-mods/install.sh --link
    ```

@@ -104,32 +104,59 @@ config_files=(
 # linked into $HOME.
 
 dry_run=false
+only=""
 backup_dir="$HOME/.dotfiles_backup/$(date +"%Y%m%d%H%M%S")"
 linked=0
 skipped=0
 backed_up=0
 
 usage() {
-  echo "Usage: $(basename "$0") [--dry-run]"
+  echo "Usage: $(basename "$0") [--dry-run] [--only <name>]"
   echo
-  echo "  --dry-run  show what would change without touching anything"
+  echo "  --dry-run      show what would change without touching anything"
+  echo "  --only <name>  link only the entries under ~/.config/<name> (herdr-app,"
+  echo "                 nvim, ghostty...) and nothing in \$HOME itself"
+}
+
+# the first folder of every .config entry, the names --only accepts
+config_names() {
+  local name
+  for name in "${config_dirs[@]}" "${config_files[@]}"; do
+    echo "${name%%/*}"
+  done | sort -u
 }
 
 parse_args() {
-  for arg in "$@"; do
-    case "$arg" in
+  while [ $# -gt 0 ]; do
+    case "$1" in
       --dry-run) dry_run=true ;;
+      --only)
+        if [ $# -lt 2 ] || [ -z "$2" ]; then
+          echo "--only needs a name" >&2
+          usage >&2
+          exit 1
+        fi
+        only="$2"
+        shift
+        ;;
+      --only=*) only="${1#--only=}" ;;
       -h | --help)
         usage
         exit 0
         ;;
       *)
-        echo "Unknown option: $arg" >&2
+        echo "Unknown option: $1" >&2
         usage >&2
         exit 1
         ;;
     esac
+    shift
   done
+
+  if [ -n "$only" ] && ! config_names | grep -qxF -- "$only"; then
+    echo "Nothing to link for --only $only. Names: $(config_names | tr '\n' ' ')" >&2
+    exit 1
+  fi
 }
 
 # move whatever currently occupies $1 into the backup directory, keeping its
@@ -196,6 +223,10 @@ link_home_entries() {
 link_config_entries() {
   local name
   for name in "${config_dirs[@]}" "${config_files[@]}"; do
+    # --only keeps the entries under that one .config folder
+    if [ -n "$only" ] && [ "${name%%/*}" != "$only" ]; then
+      continue
+    fi
     link_one "$dotfiles_dir/.config/$name" "$HOME/.config/$name"
   done
 }
@@ -204,13 +235,14 @@ main() {
   parse_args "$@"
 
   echo "Installing dotfiles from $dotfiles_dir"
+  [ -n "$only" ] && echo "(only ~/.config/$only)"
   $dry_run && echo "(dry run, nothing will be changed)"
   echo
 
   # .config is linked per entry rather than wholesale, so unrelated tools in
   # ~/.config (gh, mise, starship) are left alone
   link_config_entries
-  link_home_entries
+  [ -z "$only" ] && link_home_entries
 
   echo
   echo "linked: $linked   already correct: $skipped   backed up: $backed_up"
@@ -219,8 +251,17 @@ main() {
   fi
 
   echo
-  echo "config only. next: brew bundle --file Brewfile, then herdr-lazy sync"
-  echo "(herdr-lazy sync builds Rust plugins, needs rustup stable >= 1.85)"
+  case "$only" in
+    "")
+      echo "config only. next: brew bundle --file Brewfile, then herdr-lazy sync"
+      echo "(herdr-lazy sync builds Rust plugins, needs rustup stable >= 1.85)"
+      ;;
+    herdr-app)
+      echo "herdr-app's links only. next: README, Herdr App, Set up on a new machine"
+      echo "(herdr-mods, the three copied files, the Go helpers, the scheduler)"
+      ;;
+    *) echo "~/.config/$only only." ;;
+  esac
 }
 
 main "$@"

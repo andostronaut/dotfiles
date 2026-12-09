@@ -4,7 +4,7 @@
 
 This file and the third-party mod folders below are symlinks into the dotfiles repo,
 `~/Developer/repos/github/andostronaut/dotfiles/.config/herdr-app/`, made by its
-`scripts/install.sh`. `mods/worktrees`, the person's own mod, links instead into their
+`scripts/install.sh` (`--only herdr-app` links just this app's entries). `mods/worktrees`, the person's own mod, links instead into their
 herdr-mods repo (see "Own mods" below). Herdr reads and writes through links, but it applies a change only when it
 sees this folder change, and a write behind a link lands in the repo, so it catches up on a
 periodic re-check: 5-10 s late, against 0.1 s for a plain file (measured 2026-12-08).
