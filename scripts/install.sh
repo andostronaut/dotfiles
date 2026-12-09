@@ -55,8 +55,8 @@ config_dirs=(
   terminalizer
   vscode
   zed
-  # herdr-app mods, vendored from herdr-powertools, munza/herdr-mods and
-  # herdr-cria (see README). The app writes jsconfig.json and gpui-kit.d.ts into each, which
+  # herdr-app mods, vendored from herdr-powertools, munza/herdr-mods,
+  # herdr-cria and herdr-usage-status (see README). The app writes jsconfig.json and gpui-kit.d.ts into each, which
   # .gitignore leaves out; branch-pr and branch-issue also need their Go helper
   # built into bin/ (README, Helpers)
   herdr-app/mods/back-and-forward
@@ -73,6 +73,7 @@ config_dirs=(
   herdr-app/mods/go-to-file
   herdr-app/mods/project-search
   herdr-app/mods/quick-actions
+  herdr-app/mods/usage-status
 )
 
 # herdr keeps .plugins.lock, logs and installed plugins in the same directory,

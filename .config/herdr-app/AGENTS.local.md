@@ -44,9 +44,10 @@ is Herdr's.
   - a 0 px `search-keys` block at the end of the `work` column (`project-search`, props
     `{keys: true, show: {panel, stack, child}}`): the always-present copy that handles its keys;
   - a 28 px `status-row` in place of `main`'s 8 px `work-bottom`: an empty `status-fill` row
-    (weight 1), `back-forward` (`back-and-forward`, 76 px) and `quick-actions-status`
-    (`quick-actions`, props `{part: "status"}`, 34 px). Both mods need their shown copy there to
-    handle their keys and palette entries;
+    (weight 1), `back-forward` (`back-and-forward`, 76 px), `quick-actions-status`
+    (`quick-actions`, props `{part: "status"}`, 34 px) and, last, `status` (`usage-status`,
+    34 px). Back/Forward and Quick Actions need their shown copy there to handle their keys and
+    palette entries;
   - a 0 px `dock-badge` block, the last child of `work` (`cria-dock-badge`, no props). It draws
     nothing, but must stay in the layout and not `hidden`: a hidden block never starts its mod,
     and without it the Dock badge stops updating.
@@ -105,6 +106,21 @@ counts the terminals reporting `blocked` (agents waiting on the person, sub-agen
 puts the number on Herdr's Dock icon with `setBadge`, clearing it at zero or when a layout
 without it shows. It runs no programs and touches no network or files. `setBadge` is
 last-call-wins across mods, so don't add a second mod that sets the badge.
+
+From github.com/werlang/herdr-usage-status at commit f599fa2 (MIT, `mods/herdr-usage-status.LICENSE`
+in the repo), copied unmodified: `usage-status`, a clone of Herdr's `workspace-status` (machine,
+branch, agents, palette hint) with a usage gauge and a panel on click. The user approved its
+credential use on 2026-12-09: every 5 minutes `usage.py` reads the Keychain item `Claude
+Code-credentials` with `security` and sends the token only to
+`https://api.anthropic.com/api/oauth/usage` (User-Agent `claude-code/…`), never storing it. Every
+2 minutes it runs `opencode api GET /api/experimental/usage/limits`. Codex (`~/.codex/auth.json`),
+Copilot and Antigravity (`agy`) find nothing on this Mac and stay hidden. Its herdr.dev and GitHub
+fetches run only with the `mod-manager` mod, which isn't installed. The helpers write
+`.cache-*.json` (usage numbers only) and `__pycache__` into the mod folder, gitignored in the repo.
+The folder must keep the name `usage-status`: `main.js` refers to `mods/usage-status/`. Patched
+locally at the user's request: `render()` draws only the gauge, at the bar's right end, without
+the machine, branch, agent count and palette hint upstream draws (the user found them duplicated),
+and the popover anchors `bottom_right` (upstream `bottom_left`). Both lines say `Local:`.
 
 Keys merged into `keys.json`:
 

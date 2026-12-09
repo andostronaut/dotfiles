@@ -199,7 +199,7 @@ the app watches are copies instead (see below).
 - [keys.json](.config/herdr-app/keys.json): every shortcut, the mods' included; a copy
 - [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options; a copy
 - [layouts/my-main.json](.config/herdr-app/layouts/my-main.json): the window; a copy
-- [mods/](.config/herdr-app/mods): fourteen mods from herdr-powertools, munza/herdr-mods and herdr-cria; linked
+- [mods/](.config/herdr-app/mods): fifteen mods from herdr-powertools, munza/herdr-mods, herdr-cria and herdr-usage-status; linked
 - [helpers/](.config/herdr-app/helpers): Go source for the two mods' helper programs (below)
 - [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read; linked
 
@@ -227,7 +227,8 @@ footer) update with Herdr. It differs from `main` in nine ways:
 - `project-search` twice: a `search` child of the `panel-body` stack, and a 0 px
   `search-keys` block at the end of `work` that handles its keys
 - a 28 px `status-row` in place of `main`'s 8 px `work-bottom` margin, holding
-  `back-and-forward` and the `quick-actions` launcher
+  `back-and-forward`, the `quick-actions` launcher and, last, `usage-status`'s
+  gauge
 - a 0 px `dock-badge` block, the last in `work`, which keeps `cria-dock-badge`
   running
 
@@ -236,9 +237,9 @@ license rather than this repo's MIT one.
 
 ### Mods
 
-Vendored, each read in full before installing, from three repositories, all
-Apache 2.0 with their license and notice copied beside the mods. All are
-unmodified except better-sidebar's spacing (below).
+Vendored, each read in full before installing, from four repositories, with
+each one's license (and notice, where it has one) copied beside the mods. All are
+unmodified except better-sidebar's spacing and usage-status's bar (below).
 
 - [herdr-powertools](https://github.com/stefanoginella/herdr-powertools) at
   `25cb4bc`: [LICENSE](.config/herdr-app/mods/herdr-powertools.LICENSE),
@@ -252,16 +253,25 @@ unmodified except better-sidebar's spacing (below).
   [LICENSE](.config/herdr-app/mods/herdr-cria.LICENSE),
   [NOTICE](.config/herdr-app/mods/herdr-cria.NOTICE). Only its
   `dock-badge/mods/cria-dock-badge`.
+- [herdr-usage-status](https://github.com/werlang/herdr-usage-status) at
+  `f599fa2`, MIT: [LICENSE](.config/herdr-app/mods/herdr-usage-status.LICENSE).
 
-None calls the network itself; what reaches it goes through local programs.
-git-panel's fetch, pull and push go through `git` and its GitHub marks through
-read-only `gh`, and its Write Commit Message button sends the staged diff and
-recent messages to the `claude` CLI (Haiku, no tools). better-sidebar's PR
-badges and branch-pr read GitHub through `gh`, and branch-pr can also merge,
-close, comment and resolve through it, each after a confirmation. branch-issue
-reads and writes Linear through its helper. cria-dock-badge runs nothing at
-all. The rest run local tools (`git`, `rg`, `sh`, `hc`, `open`, `osascript`,
-Poppler from the Brewfile, and headless Chrome for HTML previews).
+Only usage-status calls the network from its own code: every 5 minutes its
+`usage.py` reads Claude Code's login token from the macOS Keychain and sends it
+to Anthropic's usage endpoint alone, introducing itself as `claude-code`, and
+it asks a local `opencode` for OpenCode Go's limits. Its Codex, Copilot and
+Antigravity helpers find nothing on this Mac. It caches the numbers, never a
+token, as `.cache-*.json` beside itself, which `.gitignore` leaves out.
+
+Everything else reaches the network through local programs. git-panel's
+fetch, pull and push go through `git` and its GitHub marks through read-only
+`gh`, and its Write Commit Message button sends the staged diff and recent
+messages to the `claude` CLI (Haiku, no tools). better-sidebar's PR badges and
+branch-pr read GitHub through `gh`, and branch-pr can also merge, close,
+comment and resolve through it, each after a confirmation. branch-issue reads
+and writes Linear through its helper. cria-dock-badge runs nothing at all. The
+rest run local tools (`git`, `rg`, `sh`, `hc`, `open`, `osascript`, Poppler
+from the Brewfile, and headless Chrome for HTML previews).
 
 | Mod | What it does |
 | --- | --- |
@@ -279,11 +289,14 @@ Poppler from the Brewfile, and headless Chrome for HTML previews).
 | go-to-file | Fuzzy file finder; `name:12` opens at a line |
 | project-search | Search and replace across the project with ripgrep, in the same panel |
 | quick-actions | Saved commands per project, run in a new tab or in the background, from the status row |
+| usage-status | A usage gauge at the right end of the status bar (Claude's 5-hour and 7-day limits), with a panel on click |
 
-To update one, copy `packages/<package>/mods/<mod>` from a newer
-herdr-powertools commit (or `<mod>/mods/<mod>` from munza/herdr-mods, or
-`dock-badge/mods/cria-dock-badge` from herdr-cria) over the folder here, read the diff, merge any change to the package's `keys.json` by
-hand, then run `herdr-app check ~/.config/herdr-app/mods/<mod>`. Quick Actions
+To update one, copy its runtime folder from a newer commit of its repository
+over the folder here (`packages/<package>/mods/<mod>` in herdr-powertools,
+`<mod>/mods/<mod>` in munza/herdr-mods, `dock-badge/mods/cria-dock-badge` in
+herdr-cria, `mods/usage-status` in herdr-usage-status), read the diff, merge
+any change to the package's `keys.json` by hand, then run
+`herdr-app check ~/.config/herdr-app/mods/<mod>`. Quick Actions
 keeps the actions you save in Herdr's `data/quick-actions.json`, which is not
 tracked.
 
@@ -294,6 +307,12 @@ shorter than the row, with 1 px above and below, so lit rows don't touch; the
 tree lines' corner sits at the row middle (13); and the Spaces and Agents tabs
 have 4 / 4 / 2 px round them instead of 6 / 6 / 4. Every changed line in its `views/` says `Local:` with the
 upstream value; put them back after updating it.
+
+usage-status carries one too: its block draws only the gauge, without the
+Herdr status line upstream puts round it (machine, branch, agent count and
+palette hint, which the sidebar and tab bar already show), and its panel
+anchors `bottom_right` instead of `bottom_left`, opening leftward from the
+bar's right end. Both are in `render()` and say `Local:`.
 
 ### Helpers
 

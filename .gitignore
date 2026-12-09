@@ -13,3 +13,6 @@ after
 .config/herdr-app/mods/**/gpui-kit.d.ts
 # Go helpers that branch-pr and branch-issue build into their mod folder
 .config/herdr-app/mods/*/bin/
+# usage-status' helpers cache provider usage (never tokens) beside themselves
+.config/herdr-app/mods/**/.cache-*.json
+.config/herdr-app/mods/**/__pycache__/

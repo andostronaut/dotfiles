@@ -490,6 +490,16 @@
               "size": {
                 "px": 34
               }
+            },
+            {
+              "id": "status",
+              "type": "block",
+              "content": {
+                "mod": "usage-status"
+              },
+              "size": {
+                "px": 34
+              }
             }
           ]
         },
