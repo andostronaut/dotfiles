@@ -209,8 +209,9 @@ the last step, which is yours.
 
 - [keys.json](.config/herdr-app/keys.json): every shortcut, the mods' included; a copy
 - [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options; a copy
-- [layouts/my-main.json](.config/herdr-app/layouts/my-main.json): the window; a copy
-- [mods/](.config/herdr-app/mods): sixteen mods from herdr-powertools, munza/herdr-mods, herdr-cria, herdr-usage-status and herdr-automations; linked
+- [layouts/herdr-zen.json](.config/herdr-app/layouts/herdr-zen.json): the window, the Herdr Zen layout; a copy
+- [mods/](.config/herdr-app/mods): sixteen mods from herdr-powertools, munza/herdr-mods, herdr-cria, herdr-usage-status and herdr-automations, and zen-new-menu and zen-menu, copies of Herdr's `+` and space menus; linked
+- worktrees, our own mod, lives in [andostronaut/herdr-mods](https://github.com/andostronaut/herdr-mods); linked from its clone
 - [helpers/](.config/herdr-app/helpers): Go source for the two mods' helper programs (below)
 - [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read; linked
 
@@ -225,12 +226,20 @@ clone of this repo at `~/Developer/repos/github/andostronaut/dotfiles`:
    git-panel's commit messages.
 2. **Links.** `scripts/install.sh` links the mods and `AGENTS.local.md` along
    with the rest of these dotfiles. For herdr-app alone, link just the
-   `herdr-app/...` entries it lists, the same way.
+   `herdr-app/...` entries it lists, the same way. Our own mods come from
+   [herdr-mods](https://github.com/andostronaut/herdr-mods), linked from a
+   clone beside this one:
+
+   ```sh
+   git clone https://github.com/andostronaut/herdr-mods ~/Developer/repos/github/andostronaut/herdr-mods
+   ~/Developer/repos/github/andostronaut/herdr-mods/install.sh --link
+   ```
+
 3. **The three copied files**, over the defaults Herdr wrote:
 
    ```sh
    cp .config/herdr-app/{keys,settings}.json ~/.config/herdr-app/
-   cp .config/herdr-app/layouts/my-main.json ~/.config/herdr-app/layouts/
+   cp .config/herdr-app/layouts/herdr-zen.json ~/.config/herdr-app/layouts/
    ```
 
 4. **The Go helpers** of branch-pr and branch-issue ([Helpers](#helpers)):
@@ -254,7 +263,7 @@ clone of this repo at `~/Developer/repos/github/andostronaut/dotfiles`:
    Then `~/.config/herdr/plugins/config/dnzzl.automations/automations.yaml`
    must start with `backend: hc`; a new one is just that line and
    `automations: []`.
-6. **Switch and check.** `herdr-app do layout.switch '{"name":"my-main"}'`
+6. **Switch and check.** `herdr-app do layout.switch '{"name":"herdr-zen"}'`
    (which layout shows lives in Herdr's untracked `shared.json`), then
    `herdr-app check` each linked folder in `~/.config/herdr-app/mods/`, and
    `herdr-app status` must list no errors.
@@ -262,14 +271,17 @@ clone of this repo at `~/Developer/repos/github/andostronaut/dotfiles`:
    doesn't track, for branch-issue, and allow the Keychain prompt the first
    time usage-status reads Claude Code's token.
 
-### my-main
+### Herdr Zen
 
-A clone of Herdr's `main` (0.1.21). Shipped layouts are read-only and replaced
-on every start, so changing one means cloning it. The clone stops following
-`main`'s own changes, but the shipped mods it still uses (the sidebar's top and
-footer) update with Herdr. It differs from `main` in nine ways:
+The layout in use, `layouts/herdr-zen.json`, which Settings lists as "Herdr
+Zen" (its root `title`; the file was `my-main.json` until 2026-12-09). A clone
+of Herdr's `main` (0.1.21). Shipped layouts are read-only and replaced on every
+start, so changing one means cloning it. The clone stops following `main`'s own
+changes, but the shipped mods it still uses (the sidebar's top and footer)
+update with Herdr. Its options in `settings.json` are under
+`layouts.herdr-zen`. It differs from `main` in nine ways:
 
-- root `link_handlers: ["editor-links"]`, so Cmd-click on a path in a terminal opens the editor
+- root `title: "Herdr Zen"` and `link_handlers: ["editor-links"]`, so Cmd-click on a path in a terminal opens the editor
 - the `tabs` block runs `better-tabs`, with Files, Changes, PRs, Issues and
   Automations buttons
 - Herdr's Spaces and Agents lists are one `better-sidebar` block,
@@ -284,8 +296,9 @@ footer) update with Herdr. It differs from `main` in nine ways:
 - `project-search` twice: a `search` child of the `panel-body` stack, and a 0 px
   `search-keys` block at the end of `work` that handles its keys
 - a 28 px `status-row` in place of `main`'s 8 px `work-bottom` margin, holding
-  `back-and-forward`, the `quick-actions` launcher and, last, `usage-status`'s
-  gauge
+  `worktrees`' status chips (the focused worktree, its branch, ↑ ↓, changed,
+  staged, stashes; filling the rest of the row), `back-and-forward`, the
+  `quick-actions` launcher and, last, `usage-status`'s gauge
 - a 0 px `dock-badge` block, the last in `work`, which keeps `cria-dock-badge`
   running
 
@@ -296,7 +309,8 @@ license rather than this repo's MIT one.
 
 Vendored, each read in full before installing, from five repositories, with
 each one's license (and notice, where it has one) copied beside the mods. All are
-unmodified except better-sidebar's spacing and usage-status's bar (below).
+unmodified except better-sidebar's spacing and space menu, better-tabs' `+` and
+usage-status's bar (below).
 
 - [herdr-powertools](https://github.com/stefanoginella/herdr-powertools) at
   `25cb4bc`: [LICENSE](.config/herdr-app/mods/herdr-powertools.LICENSE),
@@ -352,6 +366,28 @@ from the Brewfile, and headless Chrome for HTML previews).
 | project-search | Search and replace across the project with ripgrep, in the same panel |
 | quick-actions | Saved commands per project, run in a new tab or in the background, from the status row |
 | usage-status | A usage gauge at the right end of the status bar (Claude's 5-hour and 7-day limits), with a panel on click |
+| zen-new-menu | The tab bar's `+` menu: Herdr's own `new-menu` (Terminal, agents, New space, worktrees), with New worktree… opening worktrees |
+| zen-menu | A space's menu (better-sidebar's `…` or right-click): Herdr's own `menu`, with New worktree opening worktrees |
+| worktrees | Ours, from herdr-mods: New worktree with three ways to name it, Random (a sea creature, Orca style), Prefixed (`andostronaut/<name>`) or Manual; and the status chips (worktree, branch, ↑ ↓, changed, staged, stashes) at the left of the status row |
+
+worktrees is the one mod written here, and it lives in its own repo,
+[andostronaut/herdr-mods](https://github.com/andostronaut/herdr-mods), laid out
+for herdr.dev/mods (mod, `RECIPE.md`, preview, keys). This Mac links
+`~/.config/herdr-app/mods/worktrees` to its clone at
+`~/Developer/repos/github/andostronaut/herdr-mods` (`./install.sh --link`
+there), so edit it in that clone. `cmd-shift-n` or the palette's "New
+Worktree…" opens it, in the mode used last (Tab switches):
+
+- Random: the folder, and so the space, is a sea creature none of the repo's
+  worktrees uses (↻ for another), and so is the branch, with no prefix (or
+  the branch you type, as typed)
+- Prefixed: what you type names the folder; the branch is `andostronaut/<name>`
+- Manual: the branch as typed, the folder named after it, like Herdr's dialog
+
+The prefix is gh's login unless `git config herdr.branchPrefix` says
+otherwise. Folders go under Herdr's `worktrees.directory`. Herdr's own "New
+worktree…" entries (the tab bar's `+`, a space's menu) still open Herdr's
+dialog.
 
 To update one, copy its runtime folder from a newer commit of its repository
 over the folder here (`packages/<package>/mods/<mod>` in herdr-powertools,
@@ -376,6 +412,22 @@ Herdr status line upstream puts round it (machine, branch, agent count and
 palette hint, which the sidebar and tab bar already show), and its panel
 anchors `bottom_right` instead of `bottom_left`, opening leftward from the
 bar's right end. Both are in `render()` and say `Local:`.
+
+better-tabs' `+` opens zen-new-menu instead of Herdr's `new-menu` (one line in
+`views/tab-bar.js`, `Local:`). zen-new-menu is Herdr's `new-menu` as shipped
+with 0.1.21 (Apache 2.0, like the layout), copied because shipped mods are
+read-only, with one `Local:` change: its New worktree… opens worktrees, with
+`cmd-shift-n` as its hint, instead of Herdr's `worktree` dialog (asked for on
+2026-12-09). Open worktree… is still Herdr's. It no longer follows Herdr's
+updates to `new-menu`: compare it with `~/.config/herdr-app/mods/new-menu`
+after an upgrade.
+
+better-sidebar's space menu (a space's `…` or right-click) opens zen-menu
+instead of Herdr's `menu` (one line in `views/spaces.js`, `Local:`), for the
+same reason: zen-menu is Herdr's `menu` as shipped with 0.1.21, whose New
+worktree opens worktrees for that space; Open and Remove worktree are still
+Herdr's, and pane and tab menus still use Herdr's `menu`. Compare it with
+`~/.config/herdr-app/mods/menu` after an upgrade.
 
 ### Helpers
 
@@ -435,6 +487,7 @@ The global ones take the key from terminal programs too.
 | `f4` / `shift-f4` | Next / previous search match |
 | `cmd-shift-left` / `cmd-shift-right` | Back / forward through visited tabs, panes and panels |
 | `cmd-o` | Go to File |
+| `cmd-shift-n` | New worktree: Random, Prefixed or Manual name (worktrees) |
 | `cmd-alt-c` / `cmd-alt-shift-c` | Copy the selected file's path / relative path (Files) |
 
 Quick Actions ships with `alt-q`, left unbound here: zsh uses Alt+Q for
@@ -457,18 +510,18 @@ files there and copies here, refreshed by hand. From this repo's root:
 
 ```sh
 # what changed in the app since the last record
-for f in keys.json settings.json layouts/my-main.json; do
+for f in keys.json settings.json layouts/herdr-zen.json; do
   cmp -s ~/.config/herdr-app/$f .config/herdr-app/$f || echo "changed: $f"
 done
 
 # record those changes
 cp ~/.config/herdr-app/{keys,settings}.json .config/herdr-app/
-cp ~/.config/herdr-app/layouts/my-main.json .config/herdr-app/layouts/
+cp ~/.config/herdr-app/layouts/herdr-zen.json .config/herdr-app/layouts/
 
 # seed a new machine
 mkdir -p ~/.config/herdr-app/layouts
 cp .config/herdr-app/{keys,settings}.json ~/.config/herdr-app/
-cp .config/herdr-app/layouts/my-main.json ~/.config/herdr-app/layouts/
+cp .config/herdr-app/layouts/herdr-zen.json ~/.config/herdr-app/layouts/
 ```
 
 The mods stay linked: they only change when updated from upstream. But a mod

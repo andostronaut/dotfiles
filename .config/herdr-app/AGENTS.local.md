@@ -2,29 +2,33 @@
 
 ## Where these files live
 
-This file and the nine mod folders below are symlinks into the dotfiles repo,
+This file and the third-party mod folders below are symlinks into the dotfiles repo,
 `~/Developer/repos/github/andostronaut/dotfiles/.config/herdr-app/`, made by its
-`scripts/install.sh`. Herdr reads and writes through links, but it applies a change only when it
+`scripts/install.sh`. `mods/worktrees`, the person's own mod, links instead into their
+herdr-mods repo (see "Own mods" below). Herdr reads and writes through links, but it applies a change only when it
 sees this folder change, and a write behind a link lands in the repo, so it catches up on a
 periodic re-check: 5-10 s late, against 0.1 s for a plain file (measured 2026-12-08).
 
 So the three files Herdr watches and applies, `keys.json`, `settings.json` and
-`layouts/my-main.json`, are plain files here and the repo keeps copies. Edit them here; they
+`layouts/herdr-zen.json`, are plain files here and the repo keeps copies. Edit them here; they
 apply at once. To record a change, copy them over the repo's copies (its README has the commands)
 and commit there. Never link a file Herdr watches.
 
 Edit mods in the repo, where the real files are. A mod that is on screen doesn't pick up edits
 behind its link at all (seen 2026-12-08, not even after touching the link) until it starts again:
-change its block's props and back in `my-main.json`, reopen it, or `herdr-app do app.restart`.
+change its block's props and back in `herdr-zen.json`, reopen it, or `herdr-app do app.restart`.
 A new mod that should be kept goes into the repo and its `install.sh`, then gets linked here; a
 newly linked mod folder takes a few seconds before Herdr finds it. Everything else in this folder
 is Herdr's.
 
 ## Layout
 
-- The shown layout is `my-main`, a clone of Herdr's `main` (0.1.21) made on 2026-12-08 for the
-  mods below. It differs from `main` in nine places:
-  - root `"link_handlers": ["editor-links"]`, which a shipped layout can't hold;
+- The shown layout is `herdr-zen` (`layouts/herdr-zen.json`), which Settings lists by its root
+  `"title"`, "Herdr Zen". The person renamed it from `my-main` on 2026-12-09 (file, title, and
+  its options in `settings.json`, now `layouts.herdr-zen`). It is a clone of Herdr's `main`
+  (0.1.21) made on 2026-12-08 for the mods below, and differs from `main` in nine places:
+  - root `"title": "Herdr Zen"` and `"link_handlers": ["editor-links"]`, which a shipped layout
+    can't hold;
   - the `tabs` block runs `better-tabs` (still 46 px and `window_drag`; it resizes the block as
     tabs wrap), with props `rememberPanels: {container: "panel", stack: "panel-body"}` and five
     `buttons` of action type `panel`: files, changes, prs → `pull-requests`, issues →
@@ -43,8 +47,10 @@ is Herdr's.
     `{back: {stack: "panel-body", child: "files"}}`);
   - a 0 px `search-keys` block at the end of the `work` column (`project-search`, props
     `{keys: true, show: {panel, stack, child}}`): the always-present copy that handles its keys;
-  - a 28 px `status-row` in place of `main`'s 8 px `work-bottom`: an empty `status-fill` row
-    (weight 1), `back-forward` (`back-and-forward`, 76 px), `quick-actions-status`
+  - a 28 px `status-row` in place of `main`'s 8 px `work-bottom`: `worktree-status` (weight 1,
+    `worktrees` with props `{part: "status"}`: chips for the focused worktree, branch, ↑ ↓,
+    changed, staged and stashes, which the person asked for on 2026-12-09 to look like
+    cybertron288's session-bar; it replaced an empty `status-fill` row), `back-forward` (`back-and-forward`, 76 px), `quick-actions-status`
     (`quick-actions`, props `{part: "status"}`, 34 px) and, last, `status` (`usage-status`,
     34 px). Back/Forward and Quick Actions need their shown copy there to handle their keys and
     palette entries;
@@ -57,6 +63,17 @@ is Herdr's.
 - better-tabs has no Search button (Search opens with Cmd+Shift+F or the explorer's lens), so
   while it's open no button is lit.
 - `main` itself is untouched; `cmd-shift-l` cycles back to it.
+- The tab bar's `+` opens `zen-new-menu`, a copy of Herdr's `new-menu` (0.1.21, Apache 2.0) kept in
+  the repo's `mods/` and linked here, because shipped mods are read-only. Its New worktree… opens
+  the person's `worktrees` dialog (props `{space, folder}`, 480 × 260, hint from the
+  `mod.open:worktrees` key) instead of the shipped `worktree` dialog: on 2026-12-09 the person
+  found the `+` menu still opening Herdr's. Open worktree… is still Herdr's. Compare it with the
+  shipped `new-menu` after Herdr upgrades.
+- A space's menu in better-sidebar (`…` or right-click) opens `zen-menu`, a copy of Herdr's `menu`
+  (0.1.21, Apache 2.0), kept and linked the same way: its New worktree opens `worktrees` with
+  `{space}` (the person hit Herdr's dialog there right after the `+` fix, 2026-12-09); Open and
+  Remove worktree stay Herdr's. Only that menu uses the copy; pane and tab menus are still Herdr's
+  `menu`. Compare it with the shipped `menu` after Herdr upgrades.
 
 ## Third-party mods
 
@@ -76,7 +93,10 @@ compare each package's `keys.json` with the sections here. Herdr writes `jsconfi
 
 From github.com/munza/herdr-mods at commit 35425e6, copied from `<name>/mods/<name>`, built for
 Herdr 0.1.16 and checked on 0.1.21: `better-sidebar`, `better-tabs`, `branch-pr` and
-`branch-issue`. All unmodified except better-sidebar, which the user asked to make compact,
+`branch-issue`. All unmodified except better-tabs, whose `+` opens `zen-new-menu` instead of
+`new-menu` (one `Local:` line in `views/tab-bar.js`, 2026-12-09), and better-sidebar, whose space
+menu opens `zen-menu` instead of `menu` (one `Local:` line in `views/spaces.js`) and which the
+user asked to make compact,
 then to keep lit rows from touching: in its `views/`, rows take Herdr's own sidebar sizes, 28 for
 a space and 26 nested (upstream 30 / 28, and 30 for agent and tab rows), as a highlight 2px
 shorter plus `.my(1)`: `rowHeight` 26 / 24, agent, tab and helper rows `.h(24).my(1)`. `Rail`'s
@@ -137,6 +157,29 @@ then links its .env files and installs) and a space, then starts claude, codex o
 interactively with the prompt. It stops at permission prompts unless the automation's
 `agent_args` bypass them, which is the user's call per automation.
 
+## Own mods
+
+The person's own mods live in their repo `~/Developer/repos/github/andostronaut/herdr-mods`
+(github.com/andostronaut/herdr-mods), laid out for herdr.dev/mods like cybertron288/herdr-mods:
+`<name>/mods/<name>/`, `<name>/RECIPE.md`, `preview.png`, `README.md`, `keys.json`, and its
+`install.sh --link` links each mod folder here. Edit them in that repo and keep each
+`RECIPE.md` and README in step with the code; it is MIT, with Herdr-derived parts listed in
+`THIRD_PARTY_NOTICES.md`.
+
+- `worktrees` (made 2026-12-09 as `new-worktree`, renamed the same day; the person plans more
+  worktree features in it): a New worktree dialog with three ways to name it, which the person
+  asked for: Random (folder, and so space, a sea creature no worktree of the repo uses, as Orca
+  does; branch = the creature with no prefix, as the person asked, or what's typed), Prefixed (folder = what's typed,
+  branch = prefix + it) and Manual (branch as typed, folder = Herdr's slug of it, like Herdr's
+  dialog). The prefix is `git config herdr.branchPrefix`, else gh's login (`andostronaut/`
+  here), else none. The last mode is kept in shared state `worktrees`. Opened by `cmd-shift-n`
+  or the palette's New Worktree…; Herdr's own New worktree… entries (`+` menu, space menu)
+  still open the shipped `worktree` mod. It runs `git`, `gh config get`, `test` and `sh`
+  (another machine's home); `git worktree add` runs the repo's hooks (tendiz-app's
+  post-checkout links .env files and installs), with 10 minutes for them. Create/remove
+  scripts like Orca's were discussed and put off by the person (2026-12-09): they depend on
+  spaces and need proper setup.
+
 Keys merged into `keys.json`:
 
 - `mod:file-editor` and `mod:file-editor > Input`: while the editor has focus, Cmd+W, Cmd+D,
@@ -155,6 +198,7 @@ Keys merged into `keys.json`:
   Down, Tab, Shift+Tab).
 - `global` `cmd-shift-left` / `cmd-shift-right` → back-and-forward; `cmd-o` → Go to File, with
   Up/Down in `mod:go-to-file > Input`.
+- `global` `cmd-shift-n` → `mod.open:worktrees` (was unbound).
 - Quick Actions' packaged `alt-q` is deliberately not bound: in this zsh, Alt+Q is `push-line`
   (Option acts as Alt on this keyboard layout). It opens from the status row or the palette.
 - `keys.json` has been edited, so Herdr no longer adds new default shortcuts to it on upgrade:

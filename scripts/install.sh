@@ -76,6 +76,11 @@ config_dirs=(
   herdr-app/mods/project-search
   herdr-app/mods/quick-actions
   herdr-app/mods/usage-status
+  # Herdr's own new-menu, copied (shipped mods are read-only) so its New
+  # worktree opens worktrees; better-tabs' + opens it (README, Mods)
+  herdr-app/mods/zen-new-menu
+  # and Herdr's own menu, for the same reason: a space's menu in better-sidebar
+  herdr-app/mods/zen-menu
 )
 
 # herdr keeps .plugins.lock, logs and installed plugins in the same directory,
@@ -88,7 +93,7 @@ config_files=(
   herdr/plugins/config/herdr-lazy/plugins.lock
   # herdr-app rewrites its shipped layouts, mods and AGENTS.md on every start
   # and keeps its state beside them, so only the files that are ours are linked.
-  # Not keys.json, settings.json or layouts/my-main.json: the app applies a
+  # Not keys.json, settings.json or layouts/herdr-zen.json: the app applies a
   # change when it sees its own folder change, and a write behind a link lands
   # in this repo instead, so a change took 5-10 s rather than 0.1 s. Those
   # three are copies; the README has the commands to record and seed them.

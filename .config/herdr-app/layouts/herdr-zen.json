@@ -1,5 +1,6 @@
 {
   "id": "root",
+  "title": "Herdr Zen",
   "cloned_from": {
     "name": "main",
     "version": "0.1.21"
@@ -475,9 +476,14 @@
           },
           "children": [
             {
-              "id": "status-fill",
-              "type": "row",
-              "children": [],
+              "id": "worktree-status",
+              "type": "block",
+              "content": {
+                "mod": "worktrees",
+                "props": {
+                  "part": "status"
+                }
+              },
               "size": {
                 "weight": 1
               }
