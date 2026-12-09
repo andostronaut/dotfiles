@@ -299,6 +299,13 @@
                   "icon": "mods/branch-issue/icons/issue.svg",
                   "group": "panels",
                   "action": { "type": "panel", "container": "panel", "stack": "panel-body", "target": "linear-issues" }
+                },
+                {
+                  "id": "automations",
+                  "label": "Automations",
+                  "icon": "mods/automations/automations.svg",
+                  "group": "panels",
+                  "action": { "type": "panel", "container": "panel", "stack": "panel-body", "target": "automations" }
                 }
               ]
             }
@@ -408,6 +415,13 @@
                           "type": "block",
                           "content": {
                             "mod": "branch-issue"
+                          }
+                        },
+                        {
+                          "id": "automations",
+                          "type": "block",
+                          "content": {
+                            "mod": "automations"
                           }
                         }
                       ],

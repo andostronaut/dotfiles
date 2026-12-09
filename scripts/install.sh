@@ -19,8 +19,9 @@ set -uo pipefail
 #                                   snacks.nvim needs to render images
 #   herdr-lazy sync                 herdr plugins, from the tracked
 #                                   plugins.list at the commits in plugins.lock
-#   README, Herdr App               herdr-app's three copied files, and the
-#                                   Go helpers two of its mods need
+#   README, Herdr App               herdr-app's three copied files, the Go
+#                                   helpers two of its mods need, and the
+#                                   automations scheduler and its service
 #
 # `herdr-lazy sync` builds plugins from source, and several are Rust. herdr-lazy
 # needs edition 2024, so rustup's stable toolchain must be 1.85 or newer — an
@@ -56,9 +57,10 @@ config_dirs=(
   vscode
   zed
   # herdr-app mods, vendored from herdr-powertools, munza/herdr-mods,
-  # herdr-cria and herdr-usage-status (see README). The app writes jsconfig.json and gpui-kit.d.ts into each, which
+  # herdr-cria, herdr-usage-status and herdr-automations (see README). The app writes jsconfig.json and gpui-kit.d.ts into each, which
   # .gitignore leaves out; branch-pr and branch-issue also need their Go helper
   # built into bin/ (README, Helpers)
+  herdr-app/mods/automations
   herdr-app/mods/back-and-forward
   herdr-app/mods/better-sidebar
   herdr-app/mods/better-tabs

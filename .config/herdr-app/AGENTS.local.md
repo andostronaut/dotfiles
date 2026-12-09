@@ -26,9 +26,9 @@ is Herdr's.
   mods below. It differs from `main` in nine places:
   - root `"link_handlers": ["editor-links"]`, which a shipped layout can't hold;
   - the `tabs` block runs `better-tabs` (still 46 px and `window_drag`; it resizes the block as
-    tabs wrap), with props `rememberPanels: {container: "panel", stack: "panel-body"}` and four
+    tabs wrap), with props `rememberPanels: {container: "panel", stack: "panel-body"}` and five
     `buttons` of action type `panel`: files, changes, prs → `pull-requests`, issues →
-    `linear-issues`;
+    `linear-issues`, automations → `automations`;
   - the `sidebar-lists` column (sheet-side's Spaces and Agents parts) is one block,
     `better-sidebar` with props `{view: "lists"}`: Spaces and Agents tabs (its `combined`
     setting, on by default), each space's tabs and agents beneath it, agents grouped by state.
@@ -37,8 +37,8 @@ is Herdr's.
   - the `files` block runs `file-explorer` and the `changes` block `git-panel`, instead of
     Herdr's `files` and `changes` (same ids, so the tab bar's buttons still toggle them). Set
     them back to `"mod": "files"` / `"mod": "changes"` for Herdr's own panels;
-  - two more `panel-body` children, `pull-requests` (`branch-pr`) and `linear-issues`
-    (`branch-issue`);
+  - three more `panel-body` children, `pull-requests` (`branch-pr`), `linear-issues`
+    (`branch-issue`) and `automations` (`automations`);
   - a third child of the `panel-body` stack, `search` (`project-search`, props
     `{back: {stack: "panel-body", child: "files"}}`);
   - a 0 px `search-keys` block at the end of the `work` column (`project-search`, props
@@ -121,6 +121,21 @@ The folder must keep the name `usage-status`: `main.js` refers to `mods/usage-st
 locally at the user's request: `render()` draws only the gauge, at the bar's right end, without
 the machine, branch, agent count and palette hint upstream draws (the user found them duplicated),
 and the popover anchors `bottom_right` (upstream `bottom_left`). Both lines say `Local:`.
+
+From github.com/DnzzL/herdr-automations at commit 05e4629 (MIT, `mods/herdr-automations.LICENSE`
+in the repo), copied unmodified: `automations` (its `app/mods/automations`), a panel that runs
+only the `herdr-automations` program and `hc templates`. The user approved the full install on
+2026-12-09. The scheduler it drives lives outside the dotfiles: the source is cloned to
+`~/Developer/repos/github/DnzzL/herdr-automations`, built from source into its `bin/` and linked
+as `~/.local/bin/herdr-automations`, and the launchd agent `dev.dnzzl.herdr-automations` (in
+`~/Library/LaunchAgents`) runs `daemon --standby` at login with `KeepAlive`, logging to
+`~/.local/state/herdr/plugins/dnzzl.automations/daemon.log`. The plist holds a copy of the login
+PATH, so `herdr-automations service install` again after a tool the runs need moves. The config is
+`~/.config/herdr/plugins/config/dnzzl.automations/automations.yaml` with `backend: hc`, so runs
+open in herdr-app; it is not tracked. A run makes a worktree (tendiz-app's post-checkout hook
+then links its .env files and installs) and a space, then starts claude, codex or pi
+interactively with the prompt. It stops at permission prompts unless the automation's
+`agent_args` bypass them, which is the user's call per automation.
 
 Keys merged into `keys.json`:
 

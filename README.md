@@ -199,7 +199,7 @@ the app watches are copies instead (see below).
 - [keys.json](.config/herdr-app/keys.json): every shortcut, the mods' included; a copy
 - [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options; a copy
 - [layouts/my-main.json](.config/herdr-app/layouts/my-main.json): the window; a copy
-- [mods/](.config/herdr-app/mods): fifteen mods from herdr-powertools, munza/herdr-mods, herdr-cria and herdr-usage-status; linked
+- [mods/](.config/herdr-app/mods): sixteen mods from herdr-powertools, munza/herdr-mods, herdr-cria, herdr-usage-status and herdr-automations; linked
 - [helpers/](.config/herdr-app/helpers): Go source for the two mods' helper programs (below)
 - [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read; linked
 
@@ -215,15 +215,17 @@ on every start, so changing one means cloning it. The clone stops following
 footer) update with Herdr. It differs from `main` in nine ways:
 
 - root `link_handlers: ["editor-links"]`, so Cmd-click on a path in a terminal opens the editor
-- the `tabs` block runs `better-tabs`, with Files, Changes, PRs and Issues buttons
+- the `tabs` block runs `better-tabs`, with Files, Changes, PRs, Issues and
+  Automations buttons
 - Herdr's Spaces and Agents lists are one `better-sidebar` block,
   `view: "lists"`: Spaces and Agents tabs, with each space's tabs and agents
   beneath it. Herdr's "Search or run ⌘P" box went with its Spaces list; ⌘P
   still opens the picker
 - the `files` block runs `file-explorer` instead of Herdr's own `files`
 - the `changes` block runs `git-panel` instead of Herdr's own `changes`
-- two more `panel-body` children, `pull-requests` (`branch-pr`) and
-  `linear-issues` (`branch-issue`), which better-tabs' PRs and Issues open
+- three more `panel-body` children, `pull-requests` (`branch-pr`),
+  `linear-issues` (`branch-issue`) and `automations`, which better-tabs' PRs,
+  Issues and Automations buttons open
 - `project-search` twice: a `search` child of the `panel-body` stack, and a 0 px
   `search-keys` block at the end of `work` that handles its keys
 - a 28 px `status-row` in place of `main`'s 8 px `work-bottom` margin, holding
@@ -237,7 +239,7 @@ license rather than this repo's MIT one.
 
 ### Mods
 
-Vendored, each read in full before installing, from four repositories, with
+Vendored, each read in full before installing, from five repositories, with
 each one's license (and notice, where it has one) copied beside the mods. All are
 unmodified except better-sidebar's spacing and usage-status's bar (below).
 
@@ -255,6 +257,9 @@ unmodified except better-sidebar's spacing and usage-status's bar (below).
   `dock-badge/mods/cria-dock-badge`.
 - [herdr-usage-status](https://github.com/werlang/herdr-usage-status) at
   `f599fa2`, MIT: [LICENSE](.config/herdr-app/mods/herdr-usage-status.LICENSE).
+- [herdr-automations](https://github.com/DnzzL/herdr-automations) at `05e4629`,
+  MIT: [LICENSE](.config/herdr-app/mods/herdr-automations.LICENSE). Only its
+  `app/mods/automations`; the scheduler it drives is below.
 
 Only usage-status calls the network from its own code: every 5 minutes its
 `usage.py` reads Claude Code's login token from the macOS Keychain and sends it
@@ -269,12 +274,14 @@ fetch, pull and push go through `git` and its GitHub marks through read-only
 messages to the `claude` CLI (Haiku, no tools). better-sidebar's PR badges and
 branch-pr read GitHub through `gh`, and branch-pr can also merge, close,
 comment and resolve through it, each after a confirmation. branch-issue reads
-and writes Linear through its helper. cria-dock-badge runs nothing at all. The
-rest run local tools (`git`, `rg`, `sh`, `hc`, `open`, `osascript`, Poppler
+and writes Linear through its helper. cria-dock-badge runs nothing at all, and
+automations only its scheduler's program and `hc templates`. The rest run
+local tools (`git`, `rg`, `sh`, `hc`, `open`, `osascript`, Poppler
 from the Brewfile, and headless Chrome for HTML previews).
 
 | Mod | What it does |
 | --- | --- |
+| automations | Automations panel: scheduled agent prompts, what ran while you were away, run one now, pause them all |
 | back-and-forward | Back / Forward through the tabs, panes and panels you visited, in the status row |
 | better-sidebar | The Spaces list, with each space's branch and PR badge, and its tabs and agents beneath it |
 | better-tabs | The tab bar: wrapping, draggable tabs that name themselves, and the panel buttons |
@@ -294,7 +301,8 @@ from the Brewfile, and headless Chrome for HTML previews).
 To update one, copy its runtime folder from a newer commit of its repository
 over the folder here (`packages/<package>/mods/<mod>` in herdr-powertools,
 `<mod>/mods/<mod>` in munza/herdr-mods, `dock-badge/mods/cria-dock-badge` in
-herdr-cria, `mods/usage-status` in herdr-usage-status), read the diff, merge
+herdr-cria, `mods/usage-status` in herdr-usage-status, `app/mods/automations`
+in herdr-automations), read the diff, merge
 any change to the package's `keys.json` by hand, then run
 `herdr-app check ~/.config/herdr-app/mods/<mod>`. Quick Actions
 keeps the actions you save in Herdr's `data/quick-actions.json`, which is not
@@ -334,6 +342,32 @@ from Herdr's environment or, failing that, from a login shell. Keep it in a
 file this repo doesn't track; the Issues panel says what's missing until then.
 munza's own installer (`helper/install`) is left out on purpose: it copies the
 mod folders into place, which would replace the links.
+
+### Automations scheduler
+
+The Automations panel is the face of
+[herdr-automations](https://github.com/DnzzL/herdr-automations), a Go scheduler
+that lives outside this repo:
+
+- **Program:** cloned to `~/Developer/repos/github/DnzzL/herdr-automations`
+  (`05e4629`), built there with `go build -trimpath -o bin/herdr-automations .`
+  (it asks for Go 1.26, which mise's Go fetches by itself), and linked as
+  `~/.local/bin/herdr-automations`, where the panel looks for it.
+- **Service:** `herdr-automations service install` wrote the launchd agent
+  `~/Library/LaunchAgents/dev.dnzzl.herdr-automations.plist`: `daemon
+  --standby`, at login, restarted if it stops, logging to
+  `~/.local/state/herdr/plugins/dnzzl.automations/daemon.log`. The plist keeps
+  a copy of the login shell's PATH, so run `service install` again after
+  moving a tool the runs need. `service uninstall` stops it.
+- **Config:** `~/.config/herdr/plugins/config/dnzzl.automations/automations.yaml`,
+  with `backend: hc` so runs open in this app. The panel edits it; it is not
+  tracked here.
+
+Each run makes a git worktree and a new space, then starts its agent
+interactively with the prompt, so it stops at permission prompts like any
+agent unless that automation's `agent_args` say otherwise. On a new machine:
+clone, build and link as above, `herdr-automations service install`, and put
+`backend: hc` at the top of the config.
 
 ### Keys
 
