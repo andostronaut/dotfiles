@@ -65,7 +65,7 @@ is Herdr's.
 - `main` itself is untouched; `cmd-shift-l` cycles back to it.
 - The tab bar's `+` opens `zen-new-menu`, a copy of Herdr's `new-menu` (0.1.21, Apache 2.0) kept in
   the repo's `mods/` and linked here, because shipped mods are read-only. Its New worktree… opens
-  the person's `worktrees` dialog (props `{space, folder}`, 480 × 260, hint from the
+  the person's `worktrees` dialog (props `{space, folder}`, 540 × 360, hint from the
   `mod.open:worktrees` key) instead of the shipped `worktree` dialog: on 2026-12-09 the person
   found the `+` menu still opening Herdr's. Open worktree… is still Herdr's. Compare it with the
   shipped `new-menu` after Herdr upgrades.
@@ -167,11 +167,15 @@ The person's own mods live in their repo `~/Developer/repos/github/andostronaut/
 `THIRD_PARTY_NOTICES.md`.
 
 - `worktrees` (made 2026-12-09 as `new-worktree`, renamed the same day; the person plans more
-  worktree features in it): a New worktree dialog with three ways to name it, which the person
+  worktree features in it): a New worktree dialog with four ways to make one, which the person
   asked for: Random (folder, and so space, a sea creature no worktree of the repo uses, as Orca
   does; branch = the creature with no prefix, as the person asked, or what's typed), Prefixed (folder = what's typed,
-  branch = prefix + it) and Manual (branch as typed, folder = Herdr's slug of it, like Herdr's
-  dialog). The prefix is `git config herdr.branchPrefix`, else gh's login (`andostronaut/`
+  branch = prefix + it), Manual (branch as typed, folder = Herdr's slug of it, like Herdr's
+  dialog) and Branch (added 2026-12-09: a filtered list of local branches, marked when checked
+  out in a worktree, and remote ones without a local copy; a remote pick gets `worktree add
+  --track -b`, a checked-out one opens its worktree's space; `↻ fetch` runs `git fetch --all
+  --prune`, the mod's only network use). The dialog is 540 × 360 in every mode, since a dialog
+  keeps the size it opened with; the two menu copies pass that size. The prefix is `git config herdr.branchPrefix`, else gh's login (`andostronaut/`
   here), else none. The last mode is kept in shared state `worktrees`. Opened by `cmd-shift-n`
   or the palette's New Worktree…; Herdr's own New worktree… entries (`+` menu, space menu)
   still open the shipped `worktree` mod. It runs `git`, `gh config get`, `test` and `sh`

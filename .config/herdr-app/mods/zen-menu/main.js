@@ -162,9 +162,9 @@ export default class Menu extends View {
     const it = items(props(), this.git)[i];
     if (!it) return;
     closeOverlay(props()?.overlay);
-    // Local: New worktree opens the person's `worktrees` dialog (Random, Prefixed or Manual names)
+    // Local: New worktree opens the person's `worktrees` dialog (Random, Prefixed, Manual or Branch)
     // for that space; Open and Remove worktree stay Herdr's `worktree` dialog, as upstream.
-    if (it[1] === "worktree" && it[2].action === "new") openOverlay({ mod: "worktrees", kind: "dialog", width: 480, height: 260, props: { space: it[2].space } });
+    if (it[1] === "worktree" && it[2].action === "new") openOverlay({ mod: "worktrees", kind: "dialog", width: 540, height: 360, props: { space: it[2].space } });
     else if (it[1] === "worktree") openOverlay({ mod: "worktree", kind: "dialog", ...(it[2].action === "open" ? { width: 560, height: 480 } : { width: 440, height: 260 }), props: it[2] });
     else run(it[1], it[2]);
   }

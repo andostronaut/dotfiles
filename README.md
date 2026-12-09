@@ -368,7 +368,7 @@ from the Brewfile, and headless Chrome for HTML previews).
 | usage-status | A usage gauge at the right end of the status bar (Claude's 5-hour and 7-day limits), with a panel on click |
 | zen-new-menu | The tab bar's `+` menu: Herdr's own `new-menu` (Terminal, agents, New space, worktrees), with New worktree… opening worktrees |
 | zen-menu | A space's menu (better-sidebar's `…` or right-click): Herdr's own `menu`, with New worktree opening worktrees |
-| worktrees | Ours, from herdr-mods: New worktree with three ways to name it, Random (a sea creature, Orca style), Prefixed (`andostronaut/<name>`) or Manual; and the status chips (worktree, branch, ↑ ↓, changed, staged, stashes) at the left of the status row |
+| worktrees | Ours, from herdr-mods: New worktree four ways, Random (a sea creature, Orca style), Prefixed (`andostronaut/<name>`), Manual, or Branch (a local or remote branch from a list); and the status chips (worktree, branch, ↑ ↓, changed, staged, stashes) at the left of the status row |
 
 worktrees is the one mod written here, and it lives in its own repo,
 [andostronaut/herdr-mods](https://github.com/andostronaut/herdr-mods), laid out
@@ -383,6 +383,9 @@ Worktree…" opens it, in the mode used last (Tab switches):
   the branch you type, as typed)
 - Prefixed: what you type names the folder; the branch is `andostronaut/<name>`
 - Manual: the branch as typed, the folder named after it, like Herdr's dialog
+- Branch: pick a local branch, or a remote one (it gets a local branch tracking
+  it), from a filtered list; ↻ fetch brings in new remote branches first. One
+  already checked out opens its worktree's space instead
 
 The prefix is gh's login unless `git config herdr.branchPrefix` says
 otherwise. Folders go under Herdr's `worktrees.directory`. Herdr's own "New
@@ -487,7 +490,7 @@ The global ones take the key from terminal programs too.
 | `f4` / `shift-f4` | Next / previous search match |
 | `cmd-shift-left` / `cmd-shift-right` | Back / forward through visited tabs, panes and panels |
 | `cmd-o` | Go to File |
-| `cmd-shift-n` | New worktree: Random, Prefixed or Manual name (worktrees) |
+| `cmd-shift-n` | New worktree: Random, Prefixed, Manual or Branch (worktrees) |
 | `cmd-alt-c` / `cmd-alt-shift-c` | Copy the selected file's path / relative path (Files) |
 
 Quick Actions ships with `alt-q`, left unbound here: zsh uses Alt+Q for
