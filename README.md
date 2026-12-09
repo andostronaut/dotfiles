@@ -194,6 +194,17 @@ and mods) and keeps its state there (`shared.json`, `view.json`, `data/`,
 [install.sh](scripts/install.sh) links the mods and the notes; the three files
 the app watches are copies instead (see below).
 
+### Install with an agent
+
+After installing Herdr and starting it once, tell an agent:
+
+```text
+Read ~/.config/herdr-app/AGENTS.md, then set up this herdr-app config: https://github.com/andostronaut/dotfiles#set-up-on-a-new-machine
+```
+
+It follows [Set up on a new machine](#set-up-on-a-new-machine) below, all but
+the last step, which is yours.
+
 ### Relevant Files
 
 - [keys.json](.config/herdr-app/keys.json): every shortcut, the mods' included; a copy
@@ -203,9 +214,53 @@ the app watches are copies instead (see below).
 - [helpers/](.config/herdr-app/helpers): Go source for the two mods' helper programs (below)
 - [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read; linked
 
-On a new machine, run `install.sh`, copy the three files into place (below),
-start Herdr once, then switch to `my-main` with `cmd-shift-l`. Which layout is
-shown lives in `shared.json`, which is not tracked.
+### Set up on a new machine
+
+Herdr installed and started once, so `~/.config/herdr-app` exists. From a
+clone of this repo at `~/Developer/repos/github/andostronaut/dotfiles`:
+
+1. **Tools.** `brew bundle --file Brewfile` (ripgrep, Poppler and the rest), Go
+   (`brew install go` or mise; any version, since `GOTOOLCHAIN=auto` fetches
+   what the builds ask for) and `gh auth login`. The `claude` CLI is only for
+   git-panel's commit messages.
+2. **Links.** `scripts/install.sh` links the mods and `AGENTS.local.md` along
+   with the rest of these dotfiles. For herdr-app alone, link just the
+   `herdr-app/...` entries it lists, the same way.
+3. **The three copied files**, over the defaults Herdr wrote:
+
+   ```sh
+   cp .config/herdr-app/{keys,settings}.json ~/.config/herdr-app/
+   cp .config/herdr-app/layouts/my-main.json ~/.config/herdr-app/layouts/
+   ```
+
+4. **The Go helpers** of branch-pr and branch-issue ([Helpers](#helpers)):
+
+   ```sh
+   (cd .config/herdr-app/helpers/branch-pr && go build -trimpath -o ../../mods/branch-pr/bin/herdr-pr .)
+   (cd .config/herdr-app/helpers/branch-issue && go build -trimpath -o ../../mods/branch-issue/bin/herdr-linear .)
+   ```
+
+5. **The Automations scheduler** ([Automations scheduler](#automations-scheduler)),
+   at the commit its panel was checked against:
+
+   ```sh
+   git clone https://github.com/DnzzL/herdr-automations ~/Developer/repos/github/DnzzL/herdr-automations
+   cd ~/Developer/repos/github/DnzzL/herdr-automations && git checkout 05e4629
+   go build -trimpath -o bin/herdr-automations .
+   ln -sf "$PWD/bin/herdr-automations" ~/.local/bin/herdr-automations
+   herdr-automations service install
+   ```
+
+   Then `~/.config/herdr/plugins/config/dnzzl.automations/automations.yaml`
+   must start with `backend: hc`; a new one is just that line and
+   `automations: []`.
+6. **Switch and check.** `herdr-app do layout.switch '{"name":"my-main"}'`
+   (which layout shows lives in Herdr's untracked `shared.json`), then
+   `herdr-app check` each linked folder in `~/.config/herdr-app/mods/`, and
+   `herdr-app status` must list no errors.
+7. **Yours, not the agent's:** export `LINEAR_API_KEY` from a file this repo
+   doesn't track, for branch-issue, and allow the Keychain prompt the first
+   time usage-status reads Claude Code's token.
 
 ### my-main
 
