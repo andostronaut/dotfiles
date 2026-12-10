@@ -230,6 +230,10 @@ verified commits only: changes go through a pull request, merged with
   without one). Expanded, it is better-sidebar exactly. The vendored better-sidebar was removed from
   dotfiles the same day, at the person's request. Expanded, a PR shows as its icon alone, no `#number`
   (the person asked, 2026-12-10, to save width; the tooltip has it, Cmd-click opens it).
+  Since 2026-12-10, at the person's request, a chevron at a space row's right (after the PR
+  icon) folds the space: its tabs and agents, and a main checkout's worktrees with theirs.
+  Folded, it counts the hidden agents in the most urgent one's color; folds are kept in its
+  localStorage `spaces.folded`, and next-agent keys skip hidden agents as for a folded machine.
   Its `demo` prop draws a made-up world in place of the real one (Herdgrid's preview runs it in
   the sidebar); with `pair` too, the expanded list and the rail side by side (Herdrail's own
   preview). A demo copy writes nothing.
