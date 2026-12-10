@@ -68,17 +68,30 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     the `herdline` mod, Herdline, no props: chips for the focused worktree, branch, ↑ ↓,
     changed, staged and stashes, which the person asked for on 2026-12-09 to look like
     cybertron288's session-bar; it replaced an empty `status-fill` row. Until 2026-12-10 it
-    was `worktrees` with props `{part: "status"}`, then for a day `worktree-status`), `back-forward` (`back-and-forward`, 76 px) and, last, `status`
-    (`usage-status`, 34 px). Back/Forward needs its shown copy there to handle its keys and
-    palette entries. A `quick-actions-status` block (34 px) sat before `status` until the person
-    removed Quick Actions on 2026-12-10 as unneeded;
+    was `worktrees` with props `{part: "status"}`, then for a day `worktree-status`), alone
+    since 2026-12-10, when the person had back and forward and the gauge moved into the sidebar
+    (below). A `quick-actions-status` block (34 px) sat there until the person removed Quick
+    Actions that day as unneeded;
+  - the sidebar's top bar, `sidebar-top`, is a row since 2026-12-10 (the person: back and forward
+    "before the collapse sidebar, it's more logical"): `back-forward` (`back-and-forward`,
+    props `{top: true}`, a `Local:` option: right-aligned, lowered as the tab labels are, and
+    drawing nothing when narrower than its arrows, as in the rail), then `sidebar-toggle`
+    (`sheet-side` `{part: "top"}`, 36 px: just the fold button). The row keeps `window_drag`.
+    Back/Forward needs its shown copy to hear its keys and palette entries;
+  - its footer, `sidebar-footer`, is a row too (the person: the gauge "before the settings"):
+    `sidebar-machines` (Herdrail `{view: "machines"}`, the machine picker of Herdr's footer,
+    nothing in the rail), `status` (`usage-status` `{hairline: true, anchor: "bottom_left"}`,
+    32 px, its panel opening rightward) and `sidebar-settings` (Herdrail `{view: "settings"}`,
+    36 px). sheet-side's own footer can't take a block between its picker and its gear, hence
+    Herdrail's two views;
   - a 0 px `dock-badge` block, the last child of `work` (`cria-dock-badge`, no props). It draws
     nothing, but must stay in the layout and not `hidden`: a hidden block never starts its mod,
     and without it the Dock badge stops updating.
   - three more 0 px blocks after it, since 2026-12-10, for the same reason: `focus-keys`
     (`herdgrid-focus`, which hears `cmd-.`), `alerts` (`better-alerts`) and `crew-engine`
     (`herdcrew` `{engine: true}`, which delivers crew messages).
-- It still uses Herdr's `sheet-side` for the sidebar's top and footer, which keep updating, but its own JSON no longer follows `main`. To pick up a newer `main`, clone it again
+- It still uses Herdr's `sheet-side` for the sidebar's fold button (and its machines popup),
+  which keep updating, but its own JSON no longer follows `main`. To pick up a newer `main`, clone it again
   and redo the changes above (herdr-powertools' `layouts/herdr-powertools.json` and munza's
   `estro/layouts/estro.json` show the same nodes).
 - better-tabs has no Search button (Search opens with Cmd+Shift+F or the explorer's lens), so
