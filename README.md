@@ -409,8 +409,8 @@ herdrail keeps the compact list this setup gave better-sidebar: Herdr's own
 sidebar sizes (28 px for a space, 26 for the rows beneath it, 26 + 4 for a
 group header) instead of its 30 / 28 / 30 + 4. Each row's highlight is 2 px
 shorter than the row, with 1 px above and below, so lit rows don't touch; the
-tree lines' corner sits at the row middle (13); and the Spaces and Agents tabs
-have 4 / 4 / 2 px round them instead of 6 / 6 / 4. Every changed line in its `views/` says `Herdrail:` with
+Spaces and Agents tabs have 4 / 4 / 2 px round them instead of 6 / 6 / 4; and
+it draws no tree lines, only their 24 px indent (asked for on 2026-12-10). Every changed line in its `views/` says `Herdrail:` with
 better-sidebar's value.
 
 usage-status carries one too: its block draws only the gauge, without the

@@ -100,7 +100,8 @@ space menu and compact sizes the user asked for; on 2026-12-10 herdrail (a copy 
 herdr-mods) replaced it and it was removed. herdrail keeps those sizes as `Herdrail:` lines: rows
 in Herdr's own sidebar sizes, 28 for a space and 26 nested (upstream 30 / 28, and 30 for agent and
 tab rows), as a highlight 2px shorter plus `.my(1)`: `rowHeight` 26 / 24, agent, tab and helper
-rows `.h(24).my(1)`. `Rail`'s `mid` is 13 (15, and 14 for worktree rows), `SIZE.group` 26 (30),
+rows `.h(24).my(1)`. `Rail` draws no tree line, only its 24px indent (the person asked to drop the lines on
+2026-12-10), `SIZE.group` 26 (30),
 and the Spaces/Agents bar is padded 4 / 4 / 2 (6 / 6 / 4). Their license and notice are `mods/munza-herdr-mods.LICENSE` / `.NOTICE` in the
 repo (herdr-powertools' are `mods/herdr-powertools.*`).
 
