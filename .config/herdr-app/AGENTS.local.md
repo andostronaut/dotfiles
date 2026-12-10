@@ -4,7 +4,7 @@
 
 This file and the third-party mod folders below are symlinks into the dotfiles repo,
 `~/Developer/repos/github/andostronaut/dotfiles/.config/herdr-app/`, made by its
-`scripts/install.sh` (`--only herdr-app` links just this app's entries). `mods/worktrees`, the person's own mod, links instead into their
+`scripts/install.sh` (`--only herdr-app` links just this app's entries). `mods/new-worktree` and `mods/worktree-status`, the person's own mods, link instead into their
 herdr-mods repo (see "Own mods" below). Herdr reads and writes through links, but it applies a change only when it
 sees this folder change, and a write behind a link lands in the repo, so it catches up on a
 periodic re-check: 5-10 s late, against 0.1 s for a plain file (measured 2026-12-08).
@@ -48,9 +48,10 @@ is Herdr's.
   - a 0 px `search-keys` block at the end of the `work` column (`project-search`, props
     `{keys: true, show: {panel, stack, child}}`): the always-present copy that handles its keys;
   - a 28 px `status-row` in place of `main`'s 8 px `work-bottom`: `worktree-status` (weight 1,
-    `worktrees` with props `{part: "status"}`: chips for the focused worktree, branch, ↑ ↓,
+    the `worktree-status` mod, no props: chips for the focused worktree, branch, ↑ ↓,
     changed, staged and stashes, which the person asked for on 2026-12-09 to look like
-    cybertron288's session-bar; it replaced an empty `status-fill` row), `back-forward` (`back-and-forward`, 76 px) and, last, `status`
+    cybertron288's session-bar; it replaced an empty `status-fill` row. Until 2026-12-10 it
+    was `worktrees` with props `{part: "status"}`), `back-forward` (`back-and-forward`, 76 px) and, last, `status`
     (`usage-status`, 34 px). Back/Forward needs its shown copy there to handle its keys and
     palette entries. A `quick-actions-status` block (34 px) sat before `status` until the person
     removed Quick Actions on 2026-12-10 as unneeded;
@@ -65,12 +66,12 @@ is Herdr's.
 - `main` itself is untouched; `cmd-shift-l` cycles back to it.
 - The tab bar's `+` opens `zen-new-menu`, a copy of Herdr's `new-menu` (0.1.21, Apache 2.0) kept in
   the repo's `mods/` and linked here, because shipped mods are read-only. Its New worktree… opens
-  the person's `worktrees` dialog (props `{space, folder}`, 540 × 360, hint from the
-  `mod.open:worktrees` key) instead of the shipped `worktree` dialog: on 2026-12-09 the person
+  the person's `new-worktree` dialog (props `{space, folder}`, 540 × 360, hint from the
+  `mod.open:new-worktree` key) instead of the shipped `worktree` dialog: on 2026-12-09 the person
   found the `+` menu still opening Herdr's. Open worktree… is still Herdr's. Compare it with the
   shipped `new-menu` after Herdr upgrades.
 - A space's menu in better-sidebar (`…` or right-click) opens `zen-menu`, a copy of Herdr's `menu`
-  (0.1.21, Apache 2.0), kept and linked the same way: its New worktree opens `worktrees` with
+  (0.1.21, Apache 2.0), kept and linked the same way: its New worktree opens `new-worktree` with
   `{space}` (the person hit Herdr's dialog there right after the `+` fix, 2026-12-09); Open and
   Remove worktree stay Herdr's. Only that menu uses the copy; pane and tab menus are still Herdr's
   `menu`. Compare it with the shipped `menu` after Herdr upgrades.
@@ -165,9 +166,10 @@ The person's own mods live in their repo `~/Developer/repos/github/andostronaut/
 `RECIPE.md` and README in step with the code; it is MIT, with Herdr-derived parts listed in
 `THIRD_PARTY_NOTICES.md`.
 
-- `worktrees` (made 2026-12-09 as `new-worktree`, renamed the same day; the person plans more
-  worktree features in it): a New worktree dialog with four ways to make one, which the person
-  asked for: Random (folder, and so space, a sea creature no worktree of the repo uses, as Orca
+- `new-worktree` (made 2026-12-09 as `new-worktree`, renamed `worktrees` the same day for more
+  worktree features, then back on 2026-12-10, when the person decided it is only for new
+  worktrees and its status chips became `worktree-status`): a New worktree dialog with four
+  ways to make one, which the person asked for: Random (folder, and so space, a sea creature no worktree of the repo uses, as Orca
   does; branch = the creature with no prefix, as the person asked, or what's typed), Prefixed (folder = what's typed,
   branch = prefix + it), Manual (branch as typed, folder = Herdr's slug of it, like Herdr's
   dialog) and Branch (added 2026-12-09: a filtered list of local branches, marked when checked
@@ -175,13 +177,18 @@ The person's own mods live in their repo `~/Developer/repos/github/andostronaut/
   --track -b`, a checked-out one opens its worktree's space; `↻ fetch` runs `git fetch --all
   --prune`, the mod's only network use). The dialog is 540 × 360 in every mode, since a dialog
   keeps the size it opened with; the two menu copies pass that size. The prefix is `git config herdr.branchPrefix`, else gh's login (`andostronaut/`
-  here), else none. The last mode is kept in shared state `worktrees`. Opened by `cmd-shift-n`
+  here), else none. The last mode is kept in shared state `new-worktree`. Opened by `cmd-shift-n`
   or the palette's New Worktree…; Herdr's own New worktree… entries (`+` menu, space menu)
   still open the shipped `worktree` mod. It runs `git`, `gh config get`, `test` and `sh`
   (another machine's home); `git worktree add` runs the repo's hooks (tendiz-app's
   post-checkout links .env files and installs), with 10 minutes for them. Create/remove
   scripts like Orca's were discussed and put off by the person (2026-12-09): they depend on
   spaces and need proper setup.
+- `worktree-status` (split out of `worktrees` on 2026-12-10): the status-row chips for the
+  focused pane's checkout: worktree, branch, ↑ ↓, changed, staged, conflicts, stashes. git
+  runs read-only on the checkout's machine; no network. A PR chip (the host's logo and the
+  number, opening the PR) was added on 2026-12-10 and removed the same day: the person finds
+  better-sidebar's PR badges enough, so don't add PR info to the chips unasked.
 
 Keys merged into `keys.json`:
 
@@ -201,7 +208,8 @@ Keys merged into `keys.json`:
   Down, Tab, Shift+Tab).
 - `global` `cmd-shift-left` / `cmd-shift-right` → back-and-forward; `cmd-o` → Go to File, with
   Up/Down in `mod:go-to-file > Input`.
-- `global` `cmd-shift-n` → `mod.open:worktrees` (was unbound).
+- `global` `cmd-shift-n` → `mod.open:new-worktree` (was unbound; `mod.open:worktrees` until
+  2026-12-10).
 - Leave `alt-q` unbound: in this zsh, Alt+Q is `push-line` (Option acts as Alt on this
   keyboard layout). Quick Actions shipped with it until that mod was removed on 2026-12-10.
 - `keys.json` has been edited, so Herdr no longer adds new default shortcuts to it on upgrade:

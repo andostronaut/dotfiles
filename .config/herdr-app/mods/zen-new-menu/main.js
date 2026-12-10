@@ -105,9 +105,9 @@ export default class NewMenu extends View {
         .when(this.failed || this.agents.length === 0, el => el.child(div().px(9).py(6).text_color(t.dim).child(this.failed ? "Could not check installed agents" : "Checking installed agents…"))))
       .child(div().h(1).mx(4).my(5).bg(t.border))
       .child(this.row("space", div().w(14).child("+"), "New space", () => run("space.new"), shortcut("space.new")))
-      // Local: New worktree opens the person's `worktrees` dialog (Random, Prefixed, Manual or Branch)
+      // Local: New worktree opens the person's `new-worktree` dialog (Random, Prefixed, Manual or Branch)
       // with its own key's hint; upstream: { mod: "worktree", width: 460, height: 280, props: { …, action: "new" } }, no hint.
-      .child(this.row("worktree", svg("mods/workspace-chrome/branch.svg").size(14), "New worktree…", () => openOverlay({ mod: "worktrees", kind: "dialog", width: 540, height: 360, props: { space: space?.id, folder: panes().find(p => p.focused)?.cwd } }), shortcut("mod.open:worktrees"), Boolean(space)))
+      .child(this.row("worktree", svg("mods/workspace-chrome/branch.svg").size(14), "New worktree…", () => openOverlay({ mod: "new-worktree", kind: "dialog", width: 540, height: 360, props: { space: space?.id, folder: panes().find(p => p.focused)?.cwd } }), shortcut("mod.open:new-worktree"), Boolean(space)))
       .child(this.row("worktree-open", svg("mods/workspace-chrome/branch.svg").size(14), "Open worktree\u2026", () => openOverlay({ mod: "worktree", kind: "dialog", width: 560, height: 480, props: { space: space?.id, folder: panes().find(p => p.focused)?.cwd, action: "open" } }), "", Boolean(space)));
   }
 }

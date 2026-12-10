@@ -479,10 +479,7 @@
               "id": "worktree-status",
               "type": "block",
               "content": {
-                "mod": "worktrees",
-                "props": {
-                  "part": "status"
-                }
+                "mod": "worktree-status"
               },
               "size": {
                 "weight": 1

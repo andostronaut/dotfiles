@@ -212,8 +212,8 @@ the last step, which is yours. It links only herdr-app's files
 - [keys.json](.config/herdr-app/keys.json): every shortcut, the mods' included; a copy
 - [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options; a copy
 - [layouts/herdr-zen.json](.config/herdr-app/layouts/herdr-zen.json): the window, the Herdr Zen layout; a copy
-- [mods/](.config/herdr-app/mods): sixteen mods from herdr-powertools, munza/herdr-mods, herdr-cria, herdr-usage-status and herdr-automations, and zen-new-menu and zen-menu, copies of Herdr's `+` and space menus; linked
-- worktrees, our own mod, lives in [andostronaut/herdr-mods](https://github.com/andostronaut/herdr-mods); linked from its clone
+- [mods/](.config/herdr-app/mods): fifteen mods from herdr-powertools, munza/herdr-mods, herdr-cria, herdr-usage-status and herdr-automations, and zen-new-menu and zen-menu, copies of Herdr's `+` and space menus; linked
+- new-worktree and worktree-status, our own mods, live in [andostronaut/herdr-mods](https://github.com/andostronaut/herdr-mods); linked from its clone
 - [helpers/](.config/herdr-app/helpers): Go source for the two mods' helper programs (below)
 - [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read; linked
 
@@ -299,7 +299,7 @@ update with Herdr. Its options in `settings.json` are under
 - `project-search` twice: a `search` child of the `panel-body` stack, and a 0 px
   `search-keys` block at the end of `work` that handles its keys
 - a 28 px `status-row` in place of `main`'s 8 px `work-bottom` margin, holding
-  `worktrees`' status chips (the focused worktree, its branch, ↑ ↓, changed,
+  `worktree-status`' chips (the focused worktree, its branch, ↑ ↓, changed,
   staged, stashes; filling the rest of the row), `back-and-forward` and,
   last, `usage-status`'s gauge
 - a 0 px `dock-badge` block, the last in `work`, which keeps `cria-dock-badge`
@@ -338,7 +338,9 @@ Only usage-status calls the network from its own code: every 5 minutes its
 to Anthropic's usage endpoint alone, introducing itself as `claude-code`, and
 it asks a local `opencode` for OpenCode Go's limits. Its Codex, Copilot and
 Antigravity helpers find nothing on this Mac. It caches the numbers, never a
-token, as `.cache-*.json` beside itself, which `.gitignore` leaves out.
+token, as `.cache-*.json` beside itself, which `.gitignore` leaves out. Once a
+day it also reads herdr.dev's mods index and, without a token, GitHub's API for
+mods whose published folder moved, to count updates for Herdr's Mods screen.
 
 Everything else reaches the network through local programs. git-panel's
 fetch, pull and push go through `git` and its GitHub marks through read-only
@@ -368,17 +370,18 @@ from the Brewfile, and headless Chrome for HTML previews).
 | go-to-file | Fuzzy file finder; `name:12` opens at a line |
 | project-search | Search and replace across the project with ripgrep, in the same panel |
 | usage-status | A usage gauge at the right end of the status bar (Claude's 5-hour and 7-day limits), with a panel on click |
-| zen-new-menu | The tab bar's `+` menu: Herdr's own `new-menu` (Terminal, agents, New space, worktrees), with New worktree… opening worktrees |
-| zen-menu | A space's menu (better-sidebar's `…` or right-click): Herdr's own `menu`, with New worktree opening worktrees |
-| worktrees | Ours, from herdr-mods: New worktree four ways, Random (a sea creature, Orca style), Prefixed (`andostronaut/<name>`), Manual, or Branch (a local or remote branch from a list); and the status chips (worktree, branch, ↑ ↓, changed, staged, stashes) at the left of the status row |
+| zen-new-menu | The tab bar's `+` menu: Herdr's own `new-menu` (Terminal, agents, New space, worktrees), with New worktree… opening new-worktree |
+| zen-menu | A space's menu (better-sidebar's `…` or right-click): Herdr's own `menu`, with New worktree opening new-worktree |
+| new-worktree | Ours, from herdr-mods: New worktree four ways, Random (a sea creature, Orca style), Prefixed (`andostronaut/<name>`), Manual, or Branch (a local or remote branch from a list) |
+| worktree-status | Ours, from herdr-mods: the status chips at the left of the status row (worktree, branch, ↑ ↓, changed, staged, stashes) |
 
-worktrees is the one mod written here, and it lives in its own repo,
-[andostronaut/herdr-mods](https://github.com/andostronaut/herdr-mods), laid out
-for herdr.dev/mods (mod, `RECIPE.md`, preview, keys). This Mac links
-`~/.config/herdr-app/mods/worktrees` to its clone at
+new-worktree and worktree-status are the mods written here, and they live in
+their own repo, [andostronaut/herdr-mods](https://github.com/andostronaut/herdr-mods),
+laid out for herdr.dev/mods (mod, `RECIPE.md`, preview, keys). This Mac links
+`~/.config/herdr-app/mods/new-worktree` and `worktree-status` to its clone at
 `~/Developer/repos/github/andostronaut/herdr-mods` (`./install.sh --link`
-there), so edit it in that clone. `cmd-shift-n` or the palette's "New
-Worktree…" opens it, in the mode used last (Tab switches):
+there), so edit them in that clone. `cmd-shift-n` or the palette's "New
+Worktree…" opens new-worktree, in the mode used last (Tab switches):
 
 - Random: the folder, and so the space, is a sea creature none of the repo's
   worktrees uses (↻ for another), and so is the branch, with no prefix (or
@@ -419,7 +422,7 @@ bar's right end. Both are in `render()` and say `Local:`.
 better-tabs' `+` opens zen-new-menu instead of Herdr's `new-menu` (one line in
 `views/tab-bar.js`, `Local:`). zen-new-menu is Herdr's `new-menu` as shipped
 with 0.1.21 (Apache 2.0, like the layout), copied because shipped mods are
-read-only, with one `Local:` change: its New worktree… opens worktrees, with
+read-only, with one `Local:` change: its New worktree… opens new-worktree, with
 `cmd-shift-n` as its hint, instead of Herdr's `worktree` dialog (asked for on
 2026-12-09). Open worktree… is still Herdr's. It no longer follows Herdr's
 updates to `new-menu`: compare it with `~/.config/herdr-app/mods/new-menu`
@@ -428,7 +431,7 @@ after an upgrade.
 better-sidebar's space menu (a space's `…` or right-click) opens zen-menu
 instead of Herdr's `menu` (one line in `views/spaces.js`, `Local:`), for the
 same reason: zen-menu is Herdr's `menu` as shipped with 0.1.21, whose New
-worktree opens worktrees for that space; Open and Remove worktree are still
+worktree opens new-worktree for that space; Open and Remove worktree are still
 Herdr's, and pane and tab menus still use Herdr's `menu`. Compare it with
 `~/.config/herdr-app/mods/menu` after an upgrade.
 
@@ -490,7 +493,7 @@ The global ones take the key from terminal programs too.
 | `f4` / `shift-f4` | Next / previous search match |
 | `cmd-shift-left` / `cmd-shift-right` | Back / forward through visited tabs, panes and panels |
 | `cmd-o` | Go to File |
-| `cmd-shift-n` | New worktree: Random, Prefixed, Manual or Branch (worktrees) |
+| `cmd-shift-n` | New worktree: Random, Prefixed, Manual or Branch (new-worktree) |
 | `cmd-alt-c` / `cmd-alt-shift-c` | Copy the selected file's path / relative path (Files) |
 
 The editor's own keys (save, find, Markdown formatting, sides) are in the

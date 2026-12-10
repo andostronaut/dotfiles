@@ -381,7 +381,7 @@ export class Spaces {
   menu(w) {
     // A popup is as tall as its items; height is only the most.
     openOverlay({
-      // Local: zen-menu (a copy of Herdr's menu whose New worktree opens `worktrees`); upstream "menu".
+      // Local: zen-menu (a copy of Herdr's menu whose New worktree opens `new-worktree`); upstream "menu".
       mod: "zen-menu",
       kind: "popup",
       width: 200,

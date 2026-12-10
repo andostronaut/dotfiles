@@ -245,7 +245,7 @@ export const tabBarMethods = {
   newTabButton(tabs) {
     const asLast = (event) => ({ ...event, local_position: { x: Infinity } });
     return this.simple("tab-new", Icon("plus", 14), "New tab", () =>
-      // Local: zen-new-menu (a copy of Herdr's new-menu whose New worktree opens `worktrees`); upstream "new-menu".
+      // Local: zen-new-menu (a copy of Herdr's new-menu whose New worktree opens `new-worktree`); upstream "new-menu".
       openOverlay({ mod: "zen-new-menu", kind: "popup", width: 250, height: 512 }),
     )
       .on_mouse_move((event, cx) => {
