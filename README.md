@@ -293,7 +293,8 @@ copy it to the clone and publish it from there. The clone's
 ### Mods
 
 All from the herdr-mods clone, linked, so edit them there. herdtrees
-(Herdtrees), herdline, herdrail, herdshelf (Herdshelf, the Artifacts panel) and
+(Herdtrees), herdline, herdrail, herdshelf (Herdshelf, the Artifacts panel),
+herdcrew (Herdcrew, the Crews panel: agents that message each other) and
 herdgrid-focus (focus mode) are ours. The rest are vendored there with their
 licenses: herdr-powertools' file-explorer, git-panel, git-diff, project-search,
 go-to-file, file-editor, editor-links and back-and-forward; munza's

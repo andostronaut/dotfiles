@@ -41,10 +41,11 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     2026-12-10 like the shipped ones) and `"link_handlers": ["editor-links"]`, which a shipped
     layout can't hold;
   - the `tabs` block runs `better-tabs` (still 46 px and `window_drag`; it resizes the block as
-    tabs wrap), with props `rememberPanels: {container: "panel", stack: "panel-body"}` and six
-    `buttons` of action type `panel`: files, changes, artifacts → `artifacts` (icon
-    `mods/herdshelf/shapes.svg`, since 2026-12-10), prs → `pull-requests`, issues →
-    `linear-issues`, automations → `automations`;
+    tabs wrap), with props `buttonLabels: false` (icon-only buttons, named in their tooltips;
+    the person asked for the room on 2026-12-10), `rememberPanels: {container: "panel", stack:
+    "panel-body"}` and seven `buttons` of action type `panel`: files, changes, artifacts →
+    `artifacts` (icon `mods/herdshelf/shapes.svg`), crews → `crews` (`mods/herdcrew/users.svg`),
+    prs → `pull-requests`, issues → `linear-issues`, automations → `automations`;
   - the `sidebar-lists` column (sheet-side's Spaces and Agents parts) is one block,
     `herdrail` (the person's copy of better-sidebar with a rail, since 2026-12-10; before,
     `better-sidebar`) with props `{view: "lists", menu: "herdgrid-menu"}`: Spaces and Agents tabs (its `combined`
@@ -56,9 +57,9 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
   - the `files` block runs `file-explorer` and the `changes` block `git-panel`, instead of
     Herdr's `files` and `changes` (same ids, so the tab bar's buttons still toggle them). Set
     them back to `"mod": "files"` / `"mod": "changes"` for Herdr's own panels;
-  - four more `panel-body` children, `artifacts` (`herdshelf`, after `changes`, since
-    2026-12-10), `pull-requests` (`branch-pr`), `linear-issues` (`branch-issue`) and
-    `automations` (`automations`);
+  - five more `panel-body` children, `artifacts` (`herdshelf`) and `crews` (`herdcrew`), after
+    `changes` (since 2026-12-10), `pull-requests` (`branch-pr`), `linear-issues`
+    (`branch-issue`) and `automations` (`automations`);
   - a third child of the `panel-body` stack, `search` (`project-search`, props
     `{back: {stack: "panel-body", child: "files"}}`);
   - a 0 px `search-keys` block at the end of the `work` column (`project-search`, props
@@ -74,8 +75,9 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
   - a 0 px `dock-badge` block, the last child of `work` (`cria-dock-badge`, no props). It draws
     nothing, but must stay in the layout and not `hidden`: a hidden block never starts its mod,
     and without it the Dock badge stops updating.
-  - two more 0 px blocks after it, since 2026-12-10, for the same reason: `focus-keys`
-    (`herdgrid-focus`, which hears `cmd-.`) and `alerts` (`better-alerts`).
+  - three more 0 px blocks after it, since 2026-12-10, for the same reason: `focus-keys`
+    (`herdgrid-focus`, which hears `cmd-.`), `alerts` (`better-alerts`) and `crew-engine`
+    (`herdcrew` `{engine: true}`, which delivers crew messages).
 - It still uses Herdr's `sheet-side` for the sidebar's top and footer, which keep updating, but its own JSON no longer follows `main`. To pick up a newer `main`, clone it again
   and redo the changes above (herdr-powertools' `layouts/herdr-powertools.json` and munza's
   `estro/layouts/estro.json` show the same nodes).
@@ -118,7 +120,9 @@ Herdr 0.1.16 and checked on 0.1.21: `better-tabs`, `branch-pr`, `branch-issue`, 
 2026-12-10 `better-alerts` (the person asked for desktop notifications). All unmodified but
 better-alerts, whose `updateBadge` sets no Dock badge (`Local:`; cria-dock-badge owns it, and
 `setBadge` is last-call-wins), and better-tabs, whose `+` opens `herdgrid-new-menu` instead of `new-menu` (one `Local:`
-line in `views/tab-bar.js`, 2026-12-09). `better-sidebar` was vendored too, with a `zen-menu`
+line in `views/tab-bar.js`, 2026-12-09) and whose `buttonLabels: false` prop (`Local:` in
+`views/menu.js` and `views/arrangement.js`, 2026-12-10) draws toolbar buttons as icons and fits
+one per 36px instead of 100. `better-sidebar` was vendored too, with a `zen-menu`
 (now `herdgrid-menu`) space menu and compact sizes the user asked for; on 2026-12-10 herdrail (a copy of it, in
 herdr-mods) replaced it and it was removed. herdrail keeps those sizes as `Herdrail:` lines: rows
 in Herdr's own sidebar sizes, 28 for a space and 26 nested (upstream 30 / 28, and 30 for agent and
@@ -251,6 +255,17 @@ verified commits only: changes go through a pull request, merged with
   the ignored `.playwright-mcp/` screenshots. Read-only git and `date -r`; a click opens the
   file through `file-editor.open` like the Files panel. It reads when the focus moves, on a
   folder watch (this computer), and every 20 s while shown and the window visible.
+- `herdcrew`, titled Herdcrew (2026-12-10, the person's idea: agents that talk with their
+  pair): the Crews panel. `+ Crew` pairs picked agents (or a crew of more), labels them
+  `crew=<name>` and sends each an introduction with the `crew` command
+  (`~/.config/herdr-app/mods/herdcrew/crew`, Python: `tell`, `reply`, `post`, `notes`, `who`,
+  `inbox`; it finds the sender by `HC_TERMINAL_ID`). Crews start on Hold: an agent's message
+  waits in the panel for Send; Auto skips that, and more than 12 messages in 10 minutes put a
+  crew back on Hold. The engine block types messages with `hc send` only into an idle or done
+  mate, never with `--force` (so never into a permission dialog). State: `~/.local/state/
+  herdcrew/` (`crews.json`, written by the panel; per crew `log-<id>.jsonl` and
+  `notes-<id>.md`; `engine.json`, a lease only taken when there's something to deliver, so two
+  windows don't both deliver). Agents on this computer only, one crew each.
 - `herdgrid-focus` (2026-12-10, in herdr-mods' `mods/`): `cmd-.` or the palette's Focus mode
   hides `sidebar`, `status-row` and `panel` and shows `sheet-left-margin`, keeping what it
   changed in shared `herdgrid-focus` to undo exactly that. The tab bar stays on purpose: macOS
