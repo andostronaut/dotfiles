@@ -19,9 +19,9 @@ set -uo pipefail
 #                                   snacks.nvim needs to render images
 #   herdr-lazy sync                 herdr plugins, from the tracked
 #                                   plugins.list at the commits in plugins.lock
-#   README, Herdr App               herdr-app's three copied files, the Go
-#                                   helpers two of its mods need, and the
-#                                   automations scheduler and its service
+#   README, Herdr App               herdr-mods (the Herdgrid layout and its
+#                                   mods), herdr-app's two copied files, and
+#                                   the automations scheduler and its service
 #
 # `herdr-lazy sync` builds plugins from source, and several are Rust. herdr-lazy
 # needs edition 2024, so rustup's stable toolchain must be 1.85 or newer — an
@@ -56,29 +56,6 @@ config_dirs=(
   terminalizer
   vscode
   zed
-  # herdr-app mods, vendored from herdr-powertools, munza/herdr-mods,
-  # herdr-cria, herdr-usage-status and herdr-automations (see README). The app writes jsconfig.json and gpui-kit.d.ts into each, which
-  # .gitignore leaves out; branch-pr and branch-issue also need their Go helper
-  # built into bin/ (README, Helpers)
-  herdr-app/mods/automations
-  herdr-app/mods/back-and-forward
-  herdr-app/mods/better-tabs
-  herdr-app/mods/branch-issue
-  herdr-app/mods/branch-pr
-  herdr-app/mods/cria-dock-badge
-  herdr-app/mods/editor-links
-  herdr-app/mods/file-editor
-  herdr-app/mods/file-explorer
-  herdr-app/mods/git-diff
-  herdr-app/mods/git-panel
-  herdr-app/mods/go-to-file
-  herdr-app/mods/project-search
-  herdr-app/mods/usage-status
-  # Herdr's own new-menu, copied (shipped mods are read-only) so its New
-  # worktree opens new-worktree; better-tabs' + opens it (README, Mods)
-  herdr-app/mods/zen-new-menu
-  # and Herdr's own menu, for the same reason: a space's menu in herdrail
-  herdr-app/mods/zen-menu
 )
 
 # herdr keeps .plugins.lock, logs and installed plugins in the same directory,
@@ -91,10 +68,11 @@ config_files=(
   herdr/plugins/config/herdr-lazy/plugins.lock
   # herdr-app rewrites its shipped layouts, mods and AGENTS.md on every start
   # and keeps its state beside them, so only the files that are ours are linked.
-  # Not keys.json, settings.json or layouts/herdr-zen.json: the app applies a
-  # change when it sees its own folder change, and a write behind a link lands
-  # in this repo instead, so a change took 5-10 s rather than 0.1 s. Those
-  # three are copies; the README has the commands to record and seed them.
+  # Not keys.json or settings.json: the app applies a change when it sees its
+  # own folder change, and a write behind a link lands in this repo instead,
+  # so a change took 5-10 s rather than 0.1 s. Those two are copies; the
+  # README has the commands to record and seed them. The layout and its mods
+  # come from herdr-mods (its install.sh --link).
   herdr-app/AGENTS.local.md
 )
 
@@ -256,7 +234,7 @@ main() {
       ;;
     herdr-app)
       echo "herdr-app's links only. next: README, Herdr App, Set up on a new machine"
-      echo "(herdr-mods, the three copied files, the Go helpers, the scheduler)"
+      echo "(herdr-mods, the two copied files, the scheduler)"
       ;;
     *) echo "~/.config/$only only." ;;
   esac

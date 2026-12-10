@@ -1,8 +1,0 @@
-{
-  "place": "none",
-  "title": "Diff",
-  "focusable": true,
-  "palette": [
-    { "title": "Git Diff: Toggle Line Wrap", "command": "git-diff.wrap", "words": "wrap long lines diff" }
-  ]
-}
