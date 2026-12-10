@@ -80,13 +80,13 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
 - `main` itself is untouched; `cmd-shift-l` cycles back to it.
 - The tab bar's `+` opens `herdgrid-new-menu` (`zen-new-menu` until 2026-12-10), a copy of Herdr's
   `new-menu` (0.1.21, Apache 2.0) kept in herdr-mods' `mods/` and linked here, because shipped mods are read-only. Its New worktree… opens
-  the person's `new-worktree` dialog (props `{space, folder}`, 540 × 360, hint from the
-  `mod.open:new-worktree` key) instead of the shipped `worktree` dialog: on 2026-12-09 the person
+  the person's `herdtrees` dialog (props `{space, folder}`, 540 × 360, hint from the
+  `mod.open:herdtrees` key) instead of the shipped `worktree` dialog: on 2026-12-09 the person
   found the `+` menu still opening Herdr's. Open worktree… is still Herdr's. Compare it with the
   shipped `new-menu` after Herdr upgrades.
 - A space's menu in herdrail (`…` or right-click) opens `herdgrid-menu` (`zen-menu` until
   2026-12-10; its block's `menu` prop), a copy of Herdr's `menu`
-  (0.1.21, Apache 2.0), kept and linked the same way: its New worktree opens `new-worktree` with
+  (0.1.21, Apache 2.0), kept and linked the same way: its New worktree opens `herdtrees` with
   `{space}` (the person hit Herdr's dialog there right after the `+` fix, 2026-12-09); Open and
   Remove worktree stay Herdr's. Only that menu uses the copy; pane and tab menus are still Herdr's
   `menu`. Compare it with the shipped `menu` after Herdr upgrades.
@@ -193,9 +193,10 @@ It is MIT, with the other authors' parts listed in `THIRD_PARTY_NOTICES.md`. Its
 verified commits only: changes go through a pull request, merged with
 `gh pr merge --squash --admin`.
 
-- `new-worktree` (made 2026-12-09 as `new-worktree`, renamed `worktrees` the same day for more
-  worktree features, then back on 2026-12-10, when the person decided it is only for new
-  worktrees and its status chips became `herdline`): a New worktree dialog with four
+- `herdtrees`, titled Herdtrees (made 2026-12-09 as `new-worktree`, renamed `worktrees` the same
+  day for more worktree features, back to `new-worktree` on 2026-12-10 when the person decided it
+  is only for new worktrees and its status chips became `herdline`, then renamed Herdtrees the
+  same day at the person's request; its palette entry and dialog still say New worktree): a New worktree dialog with four
   ways to make one, which the person asked for: Random (folder, and so space, a sea creature no worktree of the repo uses, as Orca
   does; branch = the creature with no prefix, as the person asked, or what's typed), Prefixed (folder = what's typed,
   branch = prefix + it), Manual (branch as typed, folder = Herdr's slug of it, like Herdr's
@@ -204,7 +205,7 @@ verified commits only: changes go through a pull request, merged with
   --track -b`, a checked-out one opens its worktree's space; `↻ fetch` runs `git fetch --all
   --prune`, the mod's only network use). The dialog is 540 × 360 in every mode, since a dialog
   keeps the size it opened with; the two menu copies pass that size. The prefix is `git config herdr.branchPrefix`, else gh's login (`andostronaut/`
-  here), else none. The last mode is kept in shared state `new-worktree`. Opened by `cmd-shift-n`,
+  here), else none. The last mode is kept in shared state `herdtrees`. Opened by `cmd-shift-n`,
   the palette's New Worktree…, and the New worktree entries of the `+` menu and a space's menu
   (the herdgrid-* copies above). It runs `git`, `gh config get`, `test` and `sh`
   (another machine's home); `git worktree add` runs the repo's hooks (tendiz-app's
@@ -256,8 +257,8 @@ Keys merged into `keys.json`:
   Down, Tab, Shift+Tab).
 - `global` `cmd-shift-left` / `cmd-shift-right` → back-and-forward; `cmd-o` → Go to File, with
   Up/Down in `mod:go-to-file > Input`.
-- `global` `cmd-shift-n` → `mod.open:new-worktree` (was unbound; `mod.open:worktrees` until
-  2026-12-10).
+- `global` `cmd-shift-n` → `mod.open:herdtrees` (was unbound; `mod.open:worktrees`, then
+  `mod.open:new-worktree`, until 2026-12-10).
 - Leave `alt-q` unbound: in this zsh, Alt+Q is `push-line` (Option acts as Alt on this
   keyboard layout). Quick Actions shipped with it until that mod was removed on 2026-12-10.
 - `keys.json` has been edited, so Herdr no longer adds new default shortcuts to it on upgrade:

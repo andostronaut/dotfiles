@@ -290,14 +290,14 @@ copy it to the clone and publish it from there. The clone's
 
 ### Mods
 
-All from the herdr-mods clone, linked, so edit them there. new-worktree,
-herdline and herdrail are ours. The rest are vendored there with their
+All from the herdr-mods clone, linked, so edit them there. herdtrees
+(Herdtrees), herdline and herdrail are ours. The rest are vendored there with their
 licenses: herdr-powertools' file-explorer, git-panel, git-diff, project-search,
 go-to-file, file-editor, editor-links and back-and-forward; munza's
 better-tabs, branch-pr and branch-issue; herdr-cria's cria-dock-badge;
 herdr-usage-status' usage-status; herdr-automations' automations; and
 herdgrid-new-menu and herdgrid-menu, copies of Herdr's `new-menu` and `menu`
-whose New worktree opens new-worktree. herdr-mods' README says what each does,
+whose New worktree opens herdtrees. herdr-mods' README says what each does,
 and its RECIPE.md what each runs and sends.
 
 On this Mac, usage-status reads Claude Code's token from the Keychain
@@ -306,7 +306,7 @@ its Codex, Copilot and Antigravity helpers find nothing here, and without the
 optional `mod-manager` mod it never checks herdr.dev or GitHub for updates.
 
 `cmd-shift-n`, the palette's "New Worktree…", the tab bar's `+` (New
-worktree…) and a space's menu (New worktree) open new-worktree, in the mode
+worktree…) and a space's menu (New worktree) open Herdtrees, in the mode
 used last (Tab switches):
 
 - Random: the folder, and so the space, is a sea creature none of the repo's
@@ -389,7 +389,7 @@ The global ones take the key from terminal programs too.
 | `f4` / `shift-f4` | Next / previous search match |
 | `cmd-shift-left` / `cmd-shift-right` | Back / forward through the spaces and tabs you looked at |
 | `cmd-o` | Go to File |
-| `cmd-shift-n` | New worktree: Random, Prefixed, Manual or Branch (new-worktree) |
+| `cmd-shift-n` | New worktree: Random, Prefixed, Manual or Branch (Herdtrees) |
 | `cmd-alt-c` / `cmd-alt-shift-c` | Copy the selected file's path / relative path (Files) |
 
 The editor's own keys (save, find, Markdown formatting, sides) are in the
