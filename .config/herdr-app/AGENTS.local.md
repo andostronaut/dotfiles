@@ -205,7 +205,9 @@ The person's own mods live in their repo `~/Developer/repos/github/andostronaut/
   and `»` at the bottom. The rail was written fresh: falcon-sidebar has no license, so none of
   its code is in it. The space menu is the block's `menu` prop (`zen-menu` here; Herdr's `menu`
   without one). Expanded, it is better-sidebar exactly. The vendored better-sidebar was removed from
-  dotfiles the same day, at the person's request.
+  dotfiles the same day, at the person's request. Expanded, a PR shows as its icon alone, no `#number`
+  (the person asked, 2026-12-10, to save width; the tooltip has it, Cmd-click opens it).
+  Its `demo` prop draws a made-up world for the preview; a demo copy writes nothing.
 
 Keys merged into `keys.json`:
 
