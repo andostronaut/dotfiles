@@ -291,13 +291,20 @@ verified commits only: changes go through a pull request, merged with
   status` says what an agent is on (shown under it in the panel, which also shows the latest two
   notes); `crew peek <mate>` is `hc read` on a crewmate only. None of these is delivered, so
   none costs a turn; the introduction asks agents to read the context first and set their
-  status. Crews introduced before that don't know these commands. Crews start on Hold: an
-  agent's message waits in the panel for Send; Auto skips that, and more than 12 messages in 10
-  minutes put a crew back on Hold. The engine block types messages with `hc send` only into an
-  idle or done mate, never with `--force` (so never into a permission dialog). State:
-  `~/.local/state/ herdcrew/` (`crews.json`, written by the panel; per crew `log-<id>.jsonl` and
-  `notes-<id>.md`; `engine.json`, a lease only taken when there's something to deliver, so two
-  windows don't both deliver). Agents on this computer only, one crew each.
+  status. Crews introduced before that don't know these commands. Notifications (2026-12-10, the
+  person asked to be told when they need to act): a message held for their OK (marked `notified`
+  in the log once told, so it's said once across windows and restarts) or a burst Hold brings
+  one alert, a macOS notification through Better Alerts' HerdrAlerts.app while Herdr isn't in
+  front (its helper got a `Local:` `{"command": …}` click target, so the click runs
+  `herdcrew.open`; rebuild it with `helpers/better-alerts/build.sh` after changing main.swift),
+  a toast while it is, nothing while the Crews panel shows; `herdcrew.open` (also the palette's
+  Crews) selects and shows the panel. Crews start on Hold: an agent's message waits in the panel
+  for Send; Auto skips that, and more than 12 messages in 10 minutes put a crew back on Hold.
+  The engine block types messages with `hc send` only into an idle or done mate, never with
+  `--force` (so never into a permission dialog). State: `~/.local/state/ herdcrew/`
+  (`crews.json`, written by the panel; per crew `log-<id>.jsonl` and `notes-<id>.md`;
+  `engine.json`, a lease only taken when there's something to deliver, so two windows don't both
+  deliver). Agents on this computer only, one crew each.
 - `herdgrid-focus` (2026-12-10, in herdr-mods' `mods/`): `cmd-.` or the palette's Focus mode
   hides `sidebar`, `status-row` and `panel` and shows `sheet-left-margin`, keeping what it
   changed in shared `herdgrid-focus` to undo exactly that. The tab bar stays on purpose: macOS
