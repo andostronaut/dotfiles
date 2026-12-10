@@ -37,8 +37,10 @@ is Herdr's.
     `herdrail` (the person's copy of better-sidebar with a rail, since 2026-12-10; before,
     `better-sidebar`) with props `{view: "lists", menu: "zen-menu"}`: Spaces and Agents tabs (its `combined`
     setting, on by default), each space's tabs and agents beneath it, agents grouped by state.
-    The user asked for this look from munza's screenshot. Herdr's "Search or run ⌘P" box
-    belonged to sheet-side's spaces part and went with it; ⌘P still works;
+    The user asked for this look from munza's screenshot. Herdr's "Search or run" box
+    (it ran `app.palette`, ⇧⌘P here) belonged to sheet-side's spaces part and went with it.
+    Since 2026-12-10, at the person's request, Herdrail has a search button (before sort and
+    +, on both tabs, and on the rail) that opens the picker (`mod.open:picker`, ⌘P here);
   - the `files` block runs `file-explorer` and the `changes` block `git-panel`, instead of
     Herdr's `files` and `changes` (same ids, so the tab bar's buttons still toggle them). Set
     them back to `"mod": "files"` / `"mod": "changes"` for Herdr's own panels;

@@ -290,8 +290,8 @@ update with Herdr. Its options in `settings.json` are under
 - Herdr's Spaces and Agents lists are one `herdrail` block (our copy of
   munza's better-sidebar, below), `view: "lists"`: Spaces and Agents tabs, with each
   space's tabs and agents beneath it, and Herdrail's rail when the sidebar
-  folds. Herdr's "Search or run ⌘P" box went with its Spaces list; ⌘P
-  still opens the picker
+  folds. Herdr's "Search or run" box went with its Spaces list; Herdrail's
+  search button (tab bar and rail) opens the picker instead, as ⌘P does
 - the `files` block runs `file-explorer` instead of Herdr's own `files`
 - the `changes` block runs `git-panel` instead of Herdr's own `changes`
 - three more `panel-body` children, `pull-requests` (`branch-pr`),
