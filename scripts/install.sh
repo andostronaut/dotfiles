@@ -74,7 +74,6 @@ config_dirs=(
   herdr-app/mods/git-panel
   herdr-app/mods/go-to-file
   herdr-app/mods/project-search
-  herdr-app/mods/quick-actions
   herdr-app/mods/usage-status
   # Herdr's own new-menu, copied (shipped mods are read-only) so its New
   # worktree opens worktrees; better-tabs' + opens it (README, Mods)

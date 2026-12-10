@@ -300,8 +300,8 @@ update with Herdr. Its options in `settings.json` are under
   `search-keys` block at the end of `work` that handles its keys
 - a 28 px `status-row` in place of `main`'s 8 px `work-bottom` margin, holding
   `worktrees`' status chips (the focused worktree, its branch, ↑ ↓, changed,
-  staged, stashes; filling the rest of the row), `back-and-forward`, the
-  `quick-actions` launcher and, last, `usage-status`'s gauge
+  staged, stashes; filling the rest of the row), `back-and-forward` and,
+  last, `usage-status`'s gauge
 - a 0 px `dock-badge` block, the last in `work`, which keeps `cria-dock-badge`
   running
 
@@ -318,7 +318,7 @@ usage-status's bar (below).
 - [herdr-powertools](https://github.com/stefanoginella/herdr-powertools) at
   `25cb4bc`: [LICENSE](.config/herdr-app/mods/herdr-powertools.LICENSE),
   [NOTICE](.config/herdr-app/mods/herdr-powertools.NOTICE). back-and-forward
-  and quick-actions are MIT, with their license in their own folder.
+  is MIT, with its license in its own folder.
 - [munza/herdr-mods](https://github.com/munza/herdr-mods) at `35425e6`:
   [LICENSE](.config/herdr-app/mods/munza-herdr-mods.LICENSE),
   [NOTICE](.config/herdr-app/mods/munza-herdr-mods.NOTICE). Built for Herdr
@@ -367,7 +367,6 @@ from the Brewfile, and headless Chrome for HTML previews).
 | git-panel | The Changes panel: commit graph, stage and commit, fetch, pull and push, GitHub checks |
 | go-to-file | Fuzzy file finder; `name:12` opens at a line |
 | project-search | Search and replace across the project with ripgrep, in the same panel |
-| quick-actions | Saved commands per project, run in a new tab or in the background, from the status row |
 | usage-status | A usage gauge at the right end of the status bar (Claude's 5-hour and 7-day limits), with a panel on click |
 | zen-new-menu | The tab bar's `+` menu: Herdr's own `new-menu` (Terminal, agents, New space, worktrees), with New worktree… opening worktrees |
 | zen-menu | A space's menu (better-sidebar's `…` or right-click): Herdr's own `menu`, with New worktree opening worktrees |
@@ -401,9 +400,7 @@ over the folder here (`packages/<package>/mods/<mod>` in herdr-powertools,
 herdr-cria, `mods/usage-status` in herdr-usage-status, `app/mods/automations`
 in herdr-automations), read the diff, merge
 any change to the package's `keys.json` by hand, then run
-`herdr-app check ~/.config/herdr-app/mods/<mod>`. Quick Actions
-keeps the actions you save in Herdr's `data/quick-actions.json`, which is not
-tracked.
+`herdr-app check ~/.config/herdr-app/mods/<mod>`.
 
 better-sidebar carries one local change, for a compact list: Herdr's own
 sidebar sizes (28 px for a space, 26 for the rows beneath it, 26 + 4 for a
@@ -495,9 +492,6 @@ The global ones take the key from terminal programs too.
 | `cmd-o` | Go to File |
 | `cmd-shift-n` | New worktree: Random, Prefixed, Manual or Branch (worktrees) |
 | `cmd-alt-c` / `cmd-alt-shift-c` | Copy the selected file's path / relative path (Files) |
-
-Quick Actions ships with `alt-q`, left unbound here: zsh uses Alt+Q for
-`push-line`. Open it from its status-row icon or the palette.
 
 The editor's own keys (save, find, Markdown formatting, sides) are in the
 `mod:file-editor` sections. Inside the editor, `cmd-w`, `cmd-d`, `cmd-shift-d`,

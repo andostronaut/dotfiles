@@ -499,19 +499,6 @@
               }
             },
             {
-              "id": "quick-actions-status",
-              "type": "block",
-              "content": {
-                "mod": "quick-actions",
-                "props": {
-                  "part": "status"
-                }
-              },
-              "size": {
-                "px": 34
-              }
-            },
-            {
               "id": "status",
               "type": "block",
               "content": {

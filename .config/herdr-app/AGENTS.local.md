@@ -50,10 +50,10 @@ is Herdr's.
   - a 28 px `status-row` in place of `main`'s 8 px `work-bottom`: `worktree-status` (weight 1,
     `worktrees` with props `{part: "status"}`: chips for the focused worktree, branch, ↑ ↓,
     changed, staged and stashes, which the person asked for on 2026-12-09 to look like
-    cybertron288's session-bar; it replaced an empty `status-fill` row), `back-forward` (`back-and-forward`, 76 px), `quick-actions-status`
-    (`quick-actions`, props `{part: "status"}`, 34 px) and, last, `status` (`usage-status`,
-    34 px). Back/Forward and Quick Actions need their shown copy there to handle their keys and
-    palette entries;
+    cybertron288's session-bar; it replaced an empty `status-fill` row), `back-forward` (`back-and-forward`, 76 px) and, last, `status`
+    (`usage-status`, 34 px). Back/Forward needs its shown copy there to handle its keys and
+    palette entries. A `quick-actions-status` block (34 px) sat before `status` until the person
+    removed Quick Actions on 2026-12-10 as unneeded;
   - a 0 px `dock-badge` block, the last child of `work` (`cria-dock-badge`, no props). It draws
     nothing, but must stay in the layout and not `hidden`: a hidden block never starts its mod,
     and without it the Dock badge stops updating.
@@ -79,16 +79,15 @@ is Herdr's.
 
 From github.com/stefanoginella/herdr-powertools at commit 25cb4bc, copied unmodified, one folder
 per package under `packages/`: `back-and-forward`, `file-editor` and `editor-links` (both from
-`packages/file-editor`), `file-explorer`, `git-diff`, `git-panel`, `go-to-file`,
-`project-search` and `quick-actions`. To update, copy the folders again from those packages and
+`packages/file-editor`), `file-explorer`, `git-diff`, `git-panel`, `go-to-file` and
+`project-search`. Its `quick-actions` was removed on 2026-12-10: the person didn't need it, so
+don't bring it back on an update. To update, copy the folders again from those packages and
 compare each package's `keys.json` with the sections here. Herdr writes `jsconfig.json` and
 `gpui-kit.d.ts` into mod folders itself; ignore them when diffing against upstream.
 
 - git-panel runs `git fetch/pull/push` (with `GIT_TERMINAL_PROMPT=0`) and read-only `gh` queries.
   Its Write Commit Message button runs `claude -p` (Haiku, no tools, no session) with the staged
   diff and recent messages, only when pressed.
-- quick-actions keeps saved actions in `data/quick-actions.json` and their output under
-  `data/quick-actions/`, which are Herdr's data and not tracked.
 - project-search and go-to-file need `rg`; file-editor's PDF previews need Poppler.
 
 From github.com/munza/herdr-mods at commit 35425e6, copied from `<name>/mods/<name>`, built for
@@ -203,8 +202,8 @@ Keys merged into `keys.json`:
 - `global` `cmd-shift-left` / `cmd-shift-right` → back-and-forward; `cmd-o` → Go to File, with
   Up/Down in `mod:go-to-file > Input`.
 - `global` `cmd-shift-n` → `mod.open:worktrees` (was unbound).
-- Quick Actions' packaged `alt-q` is deliberately not bound: in this zsh, Alt+Q is `push-line`
-  (Option acts as Alt on this keyboard layout). It opens from the status row or the palette.
+- Leave `alt-q` unbound: in this zsh, Alt+Q is `push-line` (Option acts as Alt on this
+  keyboard layout). Quick Actions shipped with it until that mod was removed on 2026-12-10.
 - `keys.json` has been edited, so Herdr no longer adds new default shortcuts to it on upgrade:
   add those by hand.
 
