@@ -41,8 +41,9 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     2026-12-10 like the shipped ones) and `"link_handlers": ["editor-links"]`, which a shipped
     layout can't hold;
   - the `tabs` block runs `better-tabs` (still 46 px and `window_drag`; it resizes the block as
-    tabs wrap), with props `rememberPanels: {container: "panel", stack: "panel-body"}` and five
-    `buttons` of action type `panel`: files, changes, prs → `pull-requests`, issues →
+    tabs wrap), with props `rememberPanels: {container: "panel", stack: "panel-body"}` and six
+    `buttons` of action type `panel`: files, changes, artifacts → `artifacts` (icon
+    `mods/herdshelf/shapes.svg`, since 2026-12-10), prs → `pull-requests`, issues →
     `linear-issues`, automations → `automations`;
   - the `sidebar-lists` column (sheet-side's Spaces and Agents parts) is one block,
     `herdrail` (the person's copy of better-sidebar with a rail, since 2026-12-10; before,
@@ -55,8 +56,9 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
   - the `files` block runs `file-explorer` and the `changes` block `git-panel`, instead of
     Herdr's `files` and `changes` (same ids, so the tab bar's buttons still toggle them). Set
     them back to `"mod": "files"` / `"mod": "changes"` for Herdr's own panels;
-  - three more `panel-body` children, `pull-requests` (`branch-pr`), `linear-issues`
-    (`branch-issue`) and `automations` (`automations`);
+  - four more `panel-body` children, `artifacts` (`herdshelf`, after `changes`, since
+    2026-12-10), `pull-requests` (`branch-pr`), `linear-issues` (`branch-issue`) and
+    `automations` (`automations`);
   - a third child of the `panel-body` stack, `search` (`project-search`, props
     `{back: {stack: "panel-body", child: "files"}}`);
   - a 0 px `search-keys` block at the end of the `work` column (`project-search`, props
@@ -72,6 +74,8 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
   - a 0 px `dock-badge` block, the last child of `work` (`cria-dock-badge`, no props). It draws
     nothing, but must stay in the layout and not `hidden`: a hidden block never starts its mod,
     and without it the Dock badge stops updating.
+  - two more 0 px blocks after it, since 2026-12-10, for the same reason: `focus-keys`
+    (`herdgrid-focus`, which hears `cmd-.`) and `alerts` (`better-alerts`).
 - It still uses Herdr's `sheet-side` for the sidebar's top and footer, which keep updating, but its own JSON no longer follows `main`. To pick up a newer `main`, clone it again
   and redo the changes above (herdr-powertools' `layouts/herdr-powertools.json` and munza's
   `estro/layouts/estro.json` show the same nodes).
@@ -110,8 +114,10 @@ compare each package's `keys.json` with the sections here. Herdr writes `jsconfi
 - project-search and go-to-file need `rg`; file-editor's PDF previews need Poppler.
 
 From github.com/munza/herdr-mods at commit 35425e6, copied from `<name>/mods/<name>`, built for
-Herdr 0.1.16 and checked on 0.1.21: `better-tabs`, `branch-pr` and `branch-issue`. All
-unmodified except better-tabs, whose `+` opens `herdgrid-new-menu` instead of `new-menu` (one `Local:`
+Herdr 0.1.16 and checked on 0.1.21: `better-tabs`, `branch-pr`, `branch-issue`, and since
+2026-12-10 `better-alerts` (the person asked for desktop notifications). All unmodified but
+better-alerts, whose `updateBadge` sets no Dock badge (`Local:`; cria-dock-badge owns it, and
+`setBadge` is last-call-wins), and better-tabs, whose `+` opens `herdgrid-new-menu` instead of `new-menu` (one `Local:`
 line in `views/tab-bar.js`, 2026-12-09). `better-sidebar` was vendored too, with a `zen-menu`
 (now `herdgrid-menu`) space menu and compact sizes the user asked for; on 2026-12-10 herdrail (a copy of it, in
 herdr-mods) replaced it and it was removed. herdrail keeps those sizes as `Herdrail:` lines: rows
@@ -238,6 +244,22 @@ verified commits only: changes go through a pull request, merged with
   Its `demo` prop draws a made-up world in place of the real one (Herdgrid's preview runs it in
   the sidebar); with `pair` too, the expanded list and the rail side by side (Herdrail's own
   preview). A demo copy writes nothing.
+- `herdshelf`, titled Herdshelf (2026-12-10, the person's "Artifacts panel"): the plans,
+  notes, reviews, screenshots and reports agents wrote in the focused worktree, newest first:
+  `.md .mdx .markdown`, images, `.html`, `.csv .tsv`, `.pdf` that git shows as new or changed,
+  or added or changed on the branch since its merge base with origin's default branch, plus
+  the ignored `.playwright-mcp/` screenshots. Read-only git and `date -r`; a click opens the
+  file through `file-editor.open` like the Files panel. It reads when the focus moves, on a
+  folder watch (this computer), and every 20 s while shown and the window visible.
+- `herdgrid-focus` (2026-12-10, in herdr-mods' `mods/`): `cmd-.` or the palette's Focus mode
+  hides `sidebar`, `status-row` and `panel` and shows `sheet-left-margin`, keeping what it
+  changed in shared `herdgrid-focus` to undo exactly that. The tab bar stays on purpose: macOS
+  draws the window buttons in its corner, and without it they'd sit over the pane with nothing
+  left to drag the window by.
+- Better Alerts' notifier, `HerdrAlerts.app`, is built into herdr-mods'
+  `mods/better-alerts/bin/` (gitignored) by `helpers/better-alerts/build.sh` (Xcode's
+  `swiftc`). macOS asks once to allow notifications from "Herdr"; refused, alerts fall back to
+  `osascript`. The demo stage leaves better-alerts out, so demo agents never post here.
 
 Keys merged into `keys.json`:
 
@@ -259,6 +281,7 @@ Keys merged into `keys.json`:
   Up/Down in `mod:go-to-file > Input`.
 - `global` `cmd-shift-n` → `mod.open:herdtrees` (was unbound; `mod.open:worktrees`, then
   `mod.open:new-worktree`, until 2026-12-10).
+- `global` `cmd-.` → `herdgrid-focus.toggle` (2026-12-10; `cmd-shift-enter` is `pane.zoom`).
 - Leave `alt-q` unbound: in this zsh, Alt+Q is `push-line` (Option acts as Alt on this
   keyboard layout). Quick Actions shipped with it until that mod was removed on 2026-12-10.
 - `keys.json` has been edited, so Herdr no longer adds new default shortcuts to it on upgrade:

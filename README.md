@@ -231,8 +231,9 @@ clone of this repo at `~/Developer/repos/github/andostronaut/dotfiles`:
    what the builds ask for) and `gh auth login`. The `claude` CLI is only for
    git-panel's commit messages.
 2. **Herdgrid and its mods.** herdr-mods' `install.sh --link` builds the Go
-   helpers of branch-pr and branch-issue, links every mod to its clone, copies
-   the layout and checks each mod:
+   helpers of branch-pr and branch-issue and Better Alerts' notifier (with
+   Xcode's `swiftc`), links every mod to its clone, copies the layout and checks
+   each mod:
 
    ```sh
    git clone https://github.com/andostronaut/herdr-mods ~/Developer/repos/github/andostronaut/herdr-mods
@@ -267,8 +268,9 @@ clone of this repo at `~/Developer/repos/github/andostronaut/dotfiles`:
    (which layout shows lives in Herdr's untracked `shared.json`), then
    `herdr-app status` must list no errors.
 6. **Yours, not the agent's:** export `LINEAR_API_KEY` from a file this repo
-   doesn't track, for branch-issue, and allow the Keychain prompt the first
-   time usage-status reads Claude Code's token.
+   doesn't track, for branch-issue; allow the Keychain prompt the first time
+   usage-status reads Claude Code's token; and allow notifications from Herdr
+   when macOS asks at Better Alerts' first one.
 
 ### Herdgrid
 
@@ -291,10 +293,12 @@ copy it to the clone and publish it from there. The clone's
 ### Mods
 
 All from the herdr-mods clone, linked, so edit them there. herdtrees
-(Herdtrees), herdline and herdrail are ours. The rest are vendored there with their
+(Herdtrees), herdline, herdrail, herdshelf (Herdshelf, the Artifacts panel) and
+herdgrid-focus (focus mode) are ours. The rest are vendored there with their
 licenses: herdr-powertools' file-explorer, git-panel, git-diff, project-search,
 go-to-file, file-editor, editor-links and back-and-forward; munza's
-better-tabs, branch-pr and branch-issue; herdr-cria's cria-dock-badge;
+better-tabs, branch-pr, branch-issue and better-alerts (desktop notifications;
+its Dock badge is left to cria-dock-badge); herdr-cria's cria-dock-badge;
 herdr-usage-status' usage-status; herdr-automations' automations; and
 herdgrid-new-menu and herdgrid-menu, copies of Herdr's `new-menu` and `menu`
 whose New worktree opens herdtrees. herdr-mods' README says what each does,
@@ -390,6 +394,7 @@ The global ones take the key from terminal programs too.
 | `cmd-shift-left` / `cmd-shift-right` | Back / forward through the spaces and tabs you looked at |
 | `cmd-o` | Go to File |
 | `cmd-shift-n` | New worktree: Random, Prefixed, Manual or Branch (Herdtrees) |
+| `cmd-.` | Focus mode: hide the sidebar, status row and panel, and bring them back |
 | `cmd-alt-c` / `cmd-alt-shift-c` | Copy the selected file's path / relative path (Files) |
 
 The editor's own keys (save, find, Markdown formatting, sides) are in the
