@@ -171,8 +171,10 @@ locally at the user's request: `render()` draws only the gauge, at the bar's rig
 the machine, branch, agent count and palette hint upstream draws (the user found them duplicated),
 and the popover anchors `bottom_right` (upstream `bottom_left`). Both lines say `Local:`.
 Since 2026-12-10, at the person's request, the panel also names the signed-in account after
-Claude and Codex (`Local:` `account()` in `usage.py` and `codex-usage.py`, read on each run
-from `~/.claude.json`'s `oauthAccount.emailAddress` and Codex's id token, never cached).
+Claude, Codex and Copilot (`Local:` `account()` in `usage.py`, `codex-usage.py` and
+`copilot-usage.mjs`, read on each run from `~/.claude.json`'s `oauthAccount.emailAddress`,
+Codex's id token, and `~/.copilot/config.json`'s `last_logged_in_user` (a GitHub login),
+never cached). OpenCode stores only API keys and Antigravity no account it could read.
 
 From github.com/DnzzL/herdr-automations at commit 05e4629 (MIT, `mods/herdr-automations.LICENSE`
 in herdr-mods), copied unmodified: `automations` (its `app/mods/automations`), a panel that runs
