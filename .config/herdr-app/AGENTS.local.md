@@ -273,15 +273,23 @@ verified commits only: changes go through a pull request, merged with
   the ignored `.playwright-mcp/` screenshots. Read-only git and `date -r`; a click opens the
   file through `file-editor.open` like the Files panel. It reads when the focus moves, on a
   folder watch (this computer), and every 20 s while shown and the window visible.
-- `herdcrew`, titled Herdcrew (2026-12-10, the person's idea: agents that talk with their
-  pair): the Crews panel. `+ Crew` pairs picked agents (or a crew of more), labels them
-  `crew=<name>` and sends each an introduction with the `crew` command
-  (`~/.config/herdr-app/mods/herdcrew/crew`, Python: `tell`, `reply`, `post`, `notes`, `who`,
-  `inbox`; it finds the sender by `HC_TERMINAL_ID`). Crews start on Hold: an agent's message
-  waits in the panel for Send; Auto skips that, and more than 12 messages in 10 minutes put a
-  crew back on Hold. The engine block types messages with `hc send` only into an idle or done
-  mate, never with `--force` (so never into a permission dialog). State: `~/.local/state/
-  herdcrew/` (`crews.json`, written by the panel; per crew `log-<id>.jsonl` and
+- `herdcrew`, titled Herdcrew (2026-12-10, the person's idea: agents that talk with their pair):
+  the Crews panel. `+ Crew` pairs picked agents (or a crew of more), labels them `crew=<name>`
+  and sends each an introduction with the `crew` command
+  (`~/.config/herdr-app/mods/herdcrew/crew`, Python: `context`, `status`, `peek`, `tell`,
+  `reply`, `post`, `notes`, `who`, `inbox`; it finds the sender by `HC_TERMINAL_ID`). Shared
+  context (2026-12-10, the person asked for it in full): `crew context` gives each mate's
+  status, branch, changed files and ahead/behind (read-only git in the mate's checkout, from `hc
+  ls`), a path changed in two checkouts and different in them (copies tools put in every
+  worktree, like the `.claude/agents` links, don't count), the latest notes and messages; `crew
+  status` says what an agent is on (shown under it in the panel, which also shows the latest two
+  notes); `crew peek <mate>` is `hc read` on a crewmate only. None of these is delivered, so
+  none costs a turn; the introduction asks agents to read the context first and set their
+  status. Crews introduced before that don't know these commands. Crews start on Hold: an
+  agent's message waits in the panel for Send; Auto skips that, and more than 12 messages in 10
+  minutes put a crew back on Hold. The engine block types messages with `hc send` only into an
+  idle or done mate, never with `--force` (so never into a permission dialog). State:
+  `~/.local/state/ herdcrew/` (`crews.json`, written by the panel; per crew `log-<id>.jsonl` and
   `notes-<id>.md`; `engine.json`, a lease only taken when there's something to deliver, so two
   windows don't both deliver). Agents on this computer only, one crew each.
 - `herdgrid-focus` (2026-12-10, in herdr-mods' `mods/`): `cmd-.` or the palette's Focus mode
