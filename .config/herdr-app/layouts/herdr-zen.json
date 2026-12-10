@@ -231,9 +231,10 @@
           "id": "sidebar-lists",
           "type": "block",
           "content": {
-            "mod": "better-sidebar",
+            "mod": "herdrail",
             "props": {
-              "view": "lists"
+              "view": "lists",
+              "menu": "zen-menu"
             }
           }
         },
@@ -476,10 +477,10 @@
           },
           "children": [
             {
-              "id": "worktree-status",
+              "id": "herdline",
               "type": "block",
               "content": {
-                "mod": "worktree-status"
+                "mod": "herdline"
               },
               "size": {
                 "weight": 1

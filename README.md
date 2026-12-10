@@ -213,7 +213,7 @@ the last step, which is yours. It links only herdr-app's files
 - [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options; a copy
 - [layouts/herdr-zen.json](.config/herdr-app/layouts/herdr-zen.json): the window, the Herdr Zen layout; a copy
 - [mods/](.config/herdr-app/mods): fifteen mods from herdr-powertools, munza/herdr-mods, herdr-cria, herdr-usage-status and herdr-automations, and zen-new-menu and zen-menu, copies of Herdr's `+` and space menus; linked
-- new-worktree and worktree-status, our own mods, live in [andostronaut/herdr-mods](https://github.com/andostronaut/herdr-mods); linked from its clone
+- new-worktree, herdline (Herdline) and herdrail (Herdrail), our own mods, live in [andostronaut/herdr-mods](https://github.com/andostronaut/herdr-mods); linked from its clone
 - [helpers/](.config/herdr-app/helpers): Go source for the two mods' helper programs (below)
 - [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read; linked
 
@@ -287,9 +287,10 @@ update with Herdr. Its options in `settings.json` are under
 - root `title: "Herdr Zen"` and `link_handlers: ["editor-links"]`, so Cmd-click on a path in a terminal opens the editor
 - the `tabs` block runs `better-tabs`, with Files, Changes, PRs, Issues and
   Automations buttons
-- Herdr's Spaces and Agents lists are one `better-sidebar` block,
-  `view: "lists"`: Spaces and Agents tabs, with each space's tabs and agents
-  beneath it. Herdr's "Search or run ⌘P" box went with its Spaces list; ⌘P
+- Herdr's Spaces and Agents lists are one `herdrail` block (our copy of
+  better-sidebar, below), `view: "lists"`: Spaces and Agents tabs, with each
+  space's tabs and agents beneath it, and Herdrail's rail when the sidebar
+  folds. Herdr's "Search or run ⌘P" box went with its Spaces list; ⌘P
   still opens the picker
 - the `files` block runs `file-explorer` instead of Herdr's own `files`
 - the `changes` block runs `git-panel` instead of Herdr's own `changes`
@@ -299,7 +300,7 @@ update with Herdr. Its options in `settings.json` are under
 - `project-search` twice: a `search` child of the `panel-body` stack, and a 0 px
   `search-keys` block at the end of `work` that handles its keys
 - a 28 px `status-row` in place of `main`'s 8 px `work-bottom` margin, holding
-  `worktree-status`' chips (the focused worktree, its branch, ↑ ↓, changed,
+  `herdline`'s chips (the focused worktree, its branch, ↑ ↓, changed,
   staged, stashes; filling the rest of the row), `back-and-forward` and,
   last, `usage-status`'s gauge
 - a 0 px `dock-badge` block, the last in `work`, which keeps `cria-dock-badge`
@@ -345,8 +346,8 @@ mods whose published folder moved, to count updates for Herdr's Mods screen.
 Everything else reaches the network through local programs. git-panel's
 fetch, pull and push go through `git` and its GitHub marks through read-only
 `gh`, and its Write Commit Message button sends the staged diff and recent
-messages to the `claude` CLI (Haiku, no tools). better-sidebar's PR badges and
-branch-pr read GitHub through `gh`, and branch-pr can also merge, close,
+messages to the `claude` CLI (Haiku, no tools). The sidebar's PR badges
+(herdrail, Better Sidebar's code) and branch-pr read GitHub through `gh`, and branch-pr can also merge, close,
 comment and resolve through it, each after a confirmation. branch-issue reads
 and writes Linear through its helper. cria-dock-badge runs nothing at all, and
 automations only its scheduler's program and `hc templates`. The rest run
@@ -357,7 +358,7 @@ from the Brewfile, and headless Chrome for HTML previews).
 | --- | --- |
 | automations | Automations panel: scheduled agent prompts, what ran while you were away, run one now, pause them all |
 | back-and-forward | Back / Forward through the tabs, panes and panels you visited, in the status row |
-| better-sidebar | The Spaces list, with each space's branch and PR badge, and its tabs and agents beneath it |
+| better-sidebar | The Spaces list, with each space's branch and PR badge, and its tabs and agents beneath it. Kept, but out of Herdr Zen since 2026-12-10: herdrail, our copy of it, took its block |
 | better-tabs | The tab bar: wrapping, draggable tabs that name themselves, and the panel buttons |
 | branch-issue | Issues panel: the branch's Linear issues, their state, comments and worktrees |
 | branch-pr | PRs panel: the branch's and repo's pull requests, checks, comments, files, merge and close |
@@ -371,14 +372,15 @@ from the Brewfile, and headless Chrome for HTML previews).
 | project-search | Search and replace across the project with ripgrep, in the same panel |
 | usage-status | A usage gauge at the right end of the status bar (Claude's 5-hour and 7-day limits), with a panel on click |
 | zen-new-menu | The tab bar's `+` menu: Herdr's own `new-menu` (Terminal, agents, New space, worktrees), with New worktree… opening new-worktree |
-| zen-menu | A space's menu (better-sidebar's `…` or right-click): Herdr's own `menu`, with New worktree opening new-worktree |
+| zen-menu | A space's menu (herdrail's `…` or right-click): Herdr's own `menu`, with New worktree opening new-worktree |
 | new-worktree | Ours, from herdr-mods: New worktree four ways, Random (a sea creature, Orca style), Prefixed (`andostronaut/<name>`), Manual, or Branch (a local or remote branch from a list) |
-| worktree-status | Ours, from herdr-mods: the status chips at the left of the status row (worktree, branch, ↑ ↓, changed, staged, stashes) |
+| herdline | Ours, from herdr-mods: Herdline, the status chips at the left of the status row (worktree, branch, ↑ ↓, changed, staged, stashes) |
+| herdrail | Ours, from herdr-mods: Herdrail, the sidebar's spaces and agents. Expanded it is better-sidebar (its copy, with the changes below); folded, a rail with a card per machine, each space a colored letter square with its PR, needs-you count and spinner, and its agents' icons beneath |
 
-new-worktree and worktree-status are the mods written here, and they live in
+new-worktree, herdline and herdrail are the mods written here, and they live in
 their own repo, [andostronaut/herdr-mods](https://github.com/andostronaut/herdr-mods),
 laid out for herdr.dev/mods (mod, `RECIPE.md`, preview, keys). This Mac links
-`~/.config/herdr-app/mods/new-worktree` and `worktree-status` to its clone at
+`~/.config/herdr-app/mods/new-worktree`, `herdline` and `herdrail` to its clone at
 `~/Developer/repos/github/andostronaut/herdr-mods` (`./install.sh --link`
 there), so edit them in that clone. `cmd-shift-n` or the palette's "New
 Worktree…" opens new-worktree, in the mode used last (Tab switches):
@@ -411,7 +413,8 @@ group header) instead of its 30 / 28 / 30 + 4. Each row's highlight is 2 px
 shorter than the row, with 1 px above and below, so lit rows don't touch; the
 tree lines' corner sits at the row middle (13); and the Spaces and Agents tabs
 have 4 / 4 / 2 px round them instead of 6 / 6 / 4. Every changed line in its `views/` says `Local:` with the
-upstream value; put them back after updating it.
+upstream value; put them back after updating it. herdrail carries the same
+sizes as its own (`Herdrail:` comments).
 
 usage-status carries one too: its block draws only the gauge, without the
 Herdr status line upstream puts round it (machine, branch, agent count and
@@ -428,9 +431,10 @@ read-only, with one `Local:` change: its New worktree… opens new-worktree, wit
 updates to `new-menu`: compare it with `~/.config/herdr-app/mods/new-menu`
 after an upgrade.
 
-better-sidebar's space menu (a space's `…` or right-click) opens zen-menu
-instead of Herdr's `menu` (one line in `views/spaces.js`, `Local:`), for the
-same reason: zen-menu is Herdr's `menu` as shipped with 0.1.21, whose New
+herdrail's space menu (a space's `…` or right-click) opens zen-menu instead
+of Herdr's `menu`, through its block's `"menu": "zen-menu"` prop (the vendored
+better-sidebar still does it with one `Local:` line in `views/spaces.js`), for
+the same reason: zen-menu is Herdr's `menu` as shipped with 0.1.21, whose New
 worktree opens new-worktree for that space; Open and Remove worktree are still
 Herdr's, and pane and tab menus still use Herdr's `menu`. Compare it with
 `~/.config/herdr-app/mods/menu` after an upgrade.

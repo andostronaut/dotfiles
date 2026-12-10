@@ -78,7 +78,7 @@ config_dirs=(
   # Herdr's own new-menu, copied (shipped mods are read-only) so its New
   # worktree opens new-worktree; better-tabs' + opens it (README, Mods)
   herdr-app/mods/zen-new-menu
-  # and Herdr's own menu, for the same reason: a space's menu in better-sidebar
+  # and Herdr's own menu, for the same reason: a space's menu in herdrail
   herdr-app/mods/zen-menu
 )
 

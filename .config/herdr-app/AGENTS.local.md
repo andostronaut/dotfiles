@@ -4,7 +4,7 @@
 
 This file and the third-party mod folders below are symlinks into the dotfiles repo,
 `~/Developer/repos/github/andostronaut/dotfiles/.config/herdr-app/`, made by its
-`scripts/install.sh` (`--only herdr-app` links just this app's entries). `mods/new-worktree` and `mods/worktree-status`, the person's own mods, link instead into their
+`scripts/install.sh` (`--only herdr-app` links just this app's entries). `mods/new-worktree`, `mods/herdline` and `mods/herdrail`, the person's own mods, link instead into their
 herdr-mods repo (see "Own mods" below). Herdr reads and writes through links, but it applies a change only when it
 sees this folder change, and a write behind a link lands in the repo, so it catches up on a
 periodic re-check: 5-10 s late, against 0.1 s for a plain file (measured 2026-12-08).
@@ -34,7 +34,8 @@ is Herdr's.
     `buttons` of action type `panel`: files, changes, prs → `pull-requests`, issues →
     `linear-issues`, automations → `automations`;
   - the `sidebar-lists` column (sheet-side's Spaces and Agents parts) is one block,
-    `better-sidebar` with props `{view: "lists"}`: Spaces and Agents tabs (its `combined`
+    `herdrail` (the person's copy of better-sidebar with a rail, since 2026-12-10; before,
+    `better-sidebar`) with props `{view: "lists", menu: "zen-menu"}`: Spaces and Agents tabs (its `combined`
     setting, on by default), each space's tabs and agents beneath it, agents grouped by state.
     The user asked for this look from munza's screenshot. Herdr's "Search or run ⌘P" box
     belonged to sheet-side's spaces part and went with it; ⌘P still works;
@@ -47,11 +48,11 @@ is Herdr's.
     `{back: {stack: "panel-body", child: "files"}}`);
   - a 0 px `search-keys` block at the end of the `work` column (`project-search`, props
     `{keys: true, show: {panel, stack, child}}`): the always-present copy that handles its keys;
-  - a 28 px `status-row` in place of `main`'s 8 px `work-bottom`: `worktree-status` (weight 1,
-    the `worktree-status` mod, no props: chips for the focused worktree, branch, ↑ ↓,
+  - a 28 px `status-row` in place of `main`'s 8 px `work-bottom`: `herdline` (weight 1,
+    the `herdline` mod, Herdline, no props: chips for the focused worktree, branch, ↑ ↓,
     changed, staged and stashes, which the person asked for on 2026-12-09 to look like
     cybertron288's session-bar; it replaced an empty `status-fill` row. Until 2026-12-10 it
-    was `worktrees` with props `{part: "status"}`), `back-forward` (`back-and-forward`, 76 px) and, last, `status`
+    was `worktrees` with props `{part: "status"}`, then for a day `worktree-status`), `back-forward` (`back-and-forward`, 76 px) and, last, `status`
     (`usage-status`, 34 px). Back/Forward needs its shown copy there to handle its keys and
     palette entries. A `quick-actions-status` block (34 px) sat before `status` until the person
     removed Quick Actions on 2026-12-10 as unneeded;
@@ -70,7 +71,7 @@ is Herdr's.
   `mod.open:new-worktree` key) instead of the shipped `worktree` dialog: on 2026-12-09 the person
   found the `+` menu still opening Herdr's. Open worktree… is still Herdr's. Compare it with the
   shipped `new-menu` after Herdr upgrades.
-- A space's menu in better-sidebar (`…` or right-click) opens `zen-menu`, a copy of Herdr's `menu`
+- A space's menu in herdrail (`…` or right-click) opens `zen-menu` (its block's `menu` prop), a copy of Herdr's `menu`
   (0.1.21, Apache 2.0), kept and linked the same way: its New worktree opens `new-worktree` with
   `{space}` (the person hit Herdr's dialog there right after the `+` fix, 2026-12-09); Open and
   Remove worktree stay Herdr's. Only that menu uses the copy; pane and tab menus are still Herdr's
@@ -116,7 +117,8 @@ repo (herdr-powertools' are `mods/herdr-powertools.*`).
   `hc send`, `tab.new`) only when asked.
 - better-tabs names unnamed tabs itself through `tab.rename` (agent title, program name, shell
   folder); tabs named by hand keep their names.
-- better-sidebar runs `git`, `gh pr list/view` for its PR badges, and `hc machine`. Its
+- better-sidebar, and herdrail with its code, run `git`, `gh pr list/view` for the PR badges, and
+  `hc machine`. Its
   packaged `cmd-shift-b` (toggle-panel) isn't bound: that needs a `{view: "panel-toggle"}` block,
   which this layout doesn't have.
 
@@ -168,7 +170,7 @@ The person's own mods live in their repo `~/Developer/repos/github/andostronaut/
 
 - `new-worktree` (made 2026-12-09 as `new-worktree`, renamed `worktrees` the same day for more
   worktree features, then back on 2026-12-10, when the person decided it is only for new
-  worktrees and its status chips became `worktree-status`): a New worktree dialog with four
+  worktrees and its status chips became `herdline`): a New worktree dialog with four
   ways to make one, which the person asked for: Random (folder, and so space, a sea creature no worktree of the repo uses, as Orca
   does; branch = the creature with no prefix, as the person asked, or what's typed), Prefixed (folder = what's typed,
   branch = prefix + it), Manual (branch as typed, folder = Herdr's slug of it, like Herdr's
@@ -184,11 +186,24 @@ The person's own mods live in their repo `~/Developer/repos/github/andostronaut/
   post-checkout links .env files and installs), with 10 minutes for them. Create/remove
   scripts like Orca's were discussed and put off by the person (2026-12-09): they depend on
   spaces and need proper setup.
-- `worktree-status` (split out of `worktrees` on 2026-12-10): the status-row chips for the
+- `herdline`, titled Herdline (split out of `worktrees` on 2026-12-10 as `worktree-status`,
+  renamed Herdline the same day at the person's request): the status-row chips for the
   focused pane's checkout: worktree, branch, ↑ ↓, changed, staged, conflicts, stashes. git
   runs read-only on the checkout's machine; no network. A PR chip (the host's logo and the
   number, opening the PR) was added on 2026-12-10 and removed the same day: the person finds
-  better-sidebar's PR badges enough, so don't add PR info to the chips unasked.
+  the sidebar's PR badges (herdrail's, from better-sidebar) enough, so don't add PR info to the
+  chips unasked.
+- `herdrail`, titled Herdrail (2026-12-10): the person's own sidebar mod, asked for as "a Sidebar
+  mod that groups" better-sidebar, over9k-sidebar and falcon-sidebar "while collapsed". It is
+  this machine's better-sidebar (munza, 35425e6, Apache 2.0, LICENSE/NOTICE beside it) copied with
+  its compact sizes (now `Herdrail:` comments), renamed, and a rail in `views/rail.js` that the
+  lists view draws under 160px: a card per machine (falcon's idea), each space a colored letter
+  square (over9k's) with its PR icon bottom left, needs-you count top right and a spinner bottom
+  right (better-sidebar's facts), its agents' program icons beneath with their state, `+` on top
+  and `»` at the bottom. The rail was written fresh: falcon-sidebar has no license, so none of
+  its code is in it. The space menu is the block's `menu` prop (`zen-menu` here; Herdr's `menu`
+  without one). Expanded, it is better-sidebar exactly; the vendored better-sidebar stays in
+  dotfiles but is no longer in this layout.
 
 Keys merged into `keys.json`:
 
