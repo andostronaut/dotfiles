@@ -62,7 +62,6 @@ config_dirs=(
   # built into bin/ (README, Helpers)
   herdr-app/mods/automations
   herdr-app/mods/back-and-forward
-  herdr-app/mods/better-sidebar
   herdr-app/mods/better-tabs
   herdr-app/mods/branch-issue
   herdr-app/mods/branch-pr

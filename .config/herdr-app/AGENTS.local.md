@@ -93,16 +93,15 @@ compare each package's `keys.json` with the sections here. Herdr writes `jsconfi
 - project-search and go-to-file need `rg`; file-editor's PDF previews need Poppler.
 
 From github.com/munza/herdr-mods at commit 35425e6, copied from `<name>/mods/<name>`, built for
-Herdr 0.1.16 and checked on 0.1.21: `better-sidebar`, `better-tabs`, `branch-pr` and
-`branch-issue`. All unmodified except better-tabs, whose `+` opens `zen-new-menu` instead of
-`new-menu` (one `Local:` line in `views/tab-bar.js`, 2026-12-09), and better-sidebar, whose space
-menu opens `zen-menu` instead of `menu` (one `Local:` line in `views/spaces.js`) and which the
-user asked to make compact,
-then to keep lit rows from touching: in its `views/`, rows take Herdr's own sidebar sizes, 28 for
-a space and 26 nested (upstream 30 / 28, and 30 for agent and tab rows), as a highlight 2px
-shorter plus `.my(1)`: `rowHeight` 26 / 24, agent, tab and helper rows `.h(24).my(1)`. `Rail`'s
-`mid` is 13 (15, and 14 for worktree rows), `SIZE.group` 26 (30), and the Spaces/Agents bar is
-padded 4 / 4 / 2 (6 / 6 / 4). Each line says `Local:`; reapply them after updating the mod. Their license and notice are `mods/munza-herdr-mods.LICENSE` / `.NOTICE` in the
+Herdr 0.1.16 and checked on 0.1.21: `better-tabs`, `branch-pr` and `branch-issue`. All
+unmodified except better-tabs, whose `+` opens `zen-new-menu` instead of `new-menu` (one `Local:`
+line in `views/tab-bar.js`, 2026-12-09). `better-sidebar` was vendored too, with a `zen-menu`
+space menu and compact sizes the user asked for; on 2026-12-10 herdrail (a copy of it, in
+herdr-mods) replaced it and it was removed. herdrail keeps those sizes as `Herdrail:` lines: rows
+in Herdr's own sidebar sizes, 28 for a space and 26 nested (upstream 30 / 28, and 30 for agent and
+tab rows), as a highlight 2px shorter plus `.my(1)`: `rowHeight` 26 / 24, agent, tab and helper
+rows `.h(24).my(1)`. `Rail`'s `mid` is 13 (15, and 14 for worktree rows), `SIZE.group` 26 (30),
+and the Spaces/Agents bar is padded 4 / 4 / 2 (6 / 6 / 4). Their license and notice are `mods/munza-herdr-mods.LICENSE` / `.NOTICE` in the
 repo (herdr-powertools' are `mods/herdr-powertools.*`).
 
 - branch-pr and branch-issue run a Go helper from their `bin/` (`herdr-pr`, a bridge to `gh`;
@@ -117,7 +116,7 @@ repo (herdr-powertools' are `mods/herdr-powertools.*`).
   `hc send`, `tab.new`) only when asked.
 - better-tabs names unnamed tabs itself through `tab.rename` (agent title, program name, shell
   folder); tabs named by hand keep their names.
-- better-sidebar, and herdrail with its code, run `git`, `gh pr list/view` for the PR badges, and
+- herdrail (better-sidebar's code) runs `git`, `gh pr list/view` for the PR badges, and
   `hc machine`. Its
   packaged `cmd-shift-b` (toggle-panel) isn't bound: that needs a `{view: "panel-toggle"}` block,
   which this layout doesn't have.
@@ -202,8 +201,8 @@ The person's own mods live in their repo `~/Developer/repos/github/andostronaut/
   right (better-sidebar's facts), its agents' program icons beneath with their state, `+` on top
   and `»` at the bottom. The rail was written fresh: falcon-sidebar has no license, so none of
   its code is in it. The space menu is the block's `menu` prop (`zen-menu` here; Herdr's `menu`
-  without one). Expanded, it is better-sidebar exactly; the vendored better-sidebar stays in
-  dotfiles but is no longer in this layout.
+  without one). Expanded, it is better-sidebar exactly. The vendored better-sidebar was removed from
+  dotfiles the same day, at the person's request.
 
 Keys merged into `keys.json`:
 
