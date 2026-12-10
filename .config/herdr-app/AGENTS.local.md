@@ -170,6 +170,9 @@ The folder must keep the name `usage-status`: `main.js` refers to `mods/usage-st
 locally at the user's request: `render()` draws only the gauge, at the bar's right end, without
 the machine, branch, agent count and palette hint upstream draws (the user found them duplicated),
 and the popover anchors `bottom_right` (upstream `bottom_left`). Both lines say `Local:`.
+Since 2026-12-10, at the person's request, the panel also names the signed-in account after
+Claude and Codex (`Local:` `account()` in `usage.py` and `codex-usage.py`, read on each run
+from `~/.claude.json`'s `oauthAccount.emailAddress` and Codex's id token, never cached).
 
 From github.com/DnzzL/herdr-automations at commit 05e4629 (MIT, `mods/herdr-automations.LICENSE`
 in herdr-mods), copied unmodified: `automations` (its `app/mods/automations`), a panel that runs
