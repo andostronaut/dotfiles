@@ -42,7 +42,9 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     layout can't hold;
   - the `tabs` block runs `better-tabs` (still 46 px and `window_drag`; it resizes the block as
     tabs wrap), with props `buttonLabels: false` (icon-only buttons, named in their tooltips;
-    the person asked for the room on 2026-12-10), `rememberPanels: {container: "panel", stack:
+    the person asked for the room on 2026-12-10), `bottomBorder: false` (no line under the bar,
+    which ran across the top of the panes' own frames; the person asked on 2026-12-10),
+    `rememberPanels: {container: "panel", stack:
     "panel-body"}` and seven `buttons` of action type `panel`: files, changes, artifacts →
     `artifacts` (icon `mods/herdshelf/shapes.svg`), crews → `crews` (`mods/herdcrew/users.svg`),
     prs → `pull-requests`, issues → `linear-issues`, automations → `automations`;
@@ -135,7 +137,8 @@ better-alerts, whose `updateBadge` sets no Dock badge (`Local:`; cria-dock-badge
 `setBadge` is last-call-wins), and better-tabs, whose `+` opens `herdgrid-new-menu` instead of `new-menu` (one `Local:`
 line in `views/tab-bar.js`, 2026-12-09) and whose `buttonLabels: false` prop (`Local:` in
 `views/menu.js` and `views/arrangement.js`, 2026-12-10) draws toolbar buttons as icons and fits
-one per 36px instead of 100. `better-sidebar` was vendored too, with a `zen-menu`
+one per 36px instead of 100, and whose `bottomBorder: false` prop (`Local:` in
+`views/tab-bar.js`, 2026-12-10) draws the bar without its bottom line. `better-sidebar` was vendored too, with a `zen-menu`
 (now `herdgrid-menu`) space menu and compact sizes the user asked for; on 2026-12-10 herdrail (a copy of it, in
 herdr-mods) replaced it and it was removed. herdrail keeps those sizes as `Herdrail:` lines: rows
 in Herdr's own sidebar sizes, 28 for a space and 26 nested (upstream 30 / 28, and 30 for agent and
