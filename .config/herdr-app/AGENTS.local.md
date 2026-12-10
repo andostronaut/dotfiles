@@ -79,8 +79,8 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     (`sheet-side` `{part: "top"}`, 36 px: just the fold button). The row keeps `window_drag`.
     Back/Forward needs its shown copy to hear its keys and palette entries;
   - its footer, `sidebar-footer`, is a row too (the person: the gauge "before the settings"):
-    `sidebar-machines` (Herdrail `{view: "machines"}`, the machine picker of Herdr's footer,
-    nothing in the rail), `status` (`usage-status` `{hairline: true, anchor: "bottom_left"}`,
+    `sidebar-machines` (Herdrail `{view: "machines"}`, the machine picker of Herdr's footer as
+    its icon alone, the name in its tooltip, as the person asked; nothing in the rail), `status` (`usage-status` `{hairline: true, anchor: "bottom_left"}`,
     32 px, its panel opening rightward) and `sidebar-settings` (Herdrail `{view: "settings"}`,
     36 px). sheet-side's own footer can't take a block between its picker and its gear, hence
     Herdrail's two views;
