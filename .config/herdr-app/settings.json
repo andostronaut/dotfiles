@@ -5,7 +5,7 @@
       "sidebar_button": "rail"
     },
     "herdgrid": {
-      "pane_gaps": "4",
+      "pane_gaps": "off",
       "sidebar_button": "rail"
     }
   },
