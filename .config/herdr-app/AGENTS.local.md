@@ -61,9 +61,12 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     them back to `"mod": "files"` / `"mod": "changes"` for Herdr's own panels;
   - five more `panel-body` children, `artifacts` (`herdshelf`) and `crews` (`herdcrew`), after
     `changes` (since 2026-12-10), `pull-requests` (`branch-pr`), `linear-issues`
-    (`branch-issue`) and `automations` (`automations`);
+    (`branch-issue`) and `automations` (`automations`), the last three with props
+    `{bare: true}` (a `Local:` prop in herdr-mods, 2026-12-10: drawn flat like Artifacts, with no
+    frame of their own and a 32px header; the person asked for their inset frames to go);
   - a third child of the `panel-body` stack, `search` (`project-search`, props
-    `{back: {stack: "panel-body", child: "files"}}`);
+    `{back: {stack: "panel-body", child: "files"}, bare: true}`; `bare` because it only
+    detects Herdr's own `sheet` node, so without it it drew a frame here);
   - a 0 px `search-keys` block at the end of the `work` column (`project-search`, props
     `{keys: true, show: {panel, stack, child}}`): the always-present copy that handles its keys;
   - a 28 px `status-row` in place of `main`'s 8 px `work-bottom`: `herdline` (weight 1,
