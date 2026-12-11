@@ -88,8 +88,9 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     again since 2026-12-11 at the person's request after a day as the icon alone; nothing in the
     rail) and `sidebar-settings` (Herdrail `{view: "settings"}`, 36 px). The usage gauge sat
     between them on 2026-12-10 (`usage-status` `{hairline: true, anchor: "bottom_left"}`, props it
-    still takes). sheet-side's own footer can't take a block between its picker and its gear,
-    hence Herdrail's two views;
+    still takes). Both buttons are 24 px in the 32 px row, so their hover sits 4 px clear of the
+    row's line and the window's edge (the person found 28 px too tight, 2026-12-11). sheet-side's
+    own footer can't take a block between its picker and its gear, hence Herdrail's two views;
   - a 0 px `dock-badge` block, the last child of `work` (`cria-dock-badge`, no props). It draws
     nothing, but must stay in the layout and not `hidden`: a hidden block never starts its mod,
     and without it the Dock badge stops updating.
