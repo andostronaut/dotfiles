@@ -298,7 +298,7 @@ herdcrew (Herdcrew, the Crews panel: agents that share their context and
 message each other), herdawake (Herdawake, keep-awake while agents work) and
 herdgrid-focus (focus mode) are ours. The rest are vendored there with their
 licenses: herdr-powertools' file-explorer, git-panel, git-diff, project-search,
-go-to-file, file-editor, editor-links and back-and-forward; munza's
+go-to-file, file-editor and editor-links; munza's
 better-tabs, branch-pr, branch-issue and better-alerts (desktop notifications;
 its Dock badge is left to cria-dock-badge); herdr-cria's cria-dock-badge;
 herdr-usage-status' usage-status; herdr-automations' automations; and
@@ -393,7 +393,6 @@ The global ones take the key from terminal programs too.
 | `cmd-z` | Undo the last file move, rename or Trash in Files (for 5 minutes) |
 | `cmd-shift-f` | Toggle Search and Files; in the editor, search the project for the selection |
 | `f4` / `shift-f4` | Next / previous search match |
-| `cmd-shift-left` / `cmd-shift-right` | Back / forward through the spaces and tabs you looked at |
 | `cmd-o` | Go to File |
 | `cmd-shift-n` | New worktree: Random, Prefixed, Manual or Branch (Herdtrees) |
 | `cmd-.` | Focus mode: hide the sidebar, status row and panel, and bring them back |

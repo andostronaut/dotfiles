@@ -73,23 +73,22 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     `herdline` mod, Herdline, no props: chips for the focused worktree, branch, ↑ ↓, changed,
     staged and stashes, which the person asked for on 2026-12-09 to look like cybertron288's
     session-bar; it replaced an empty `status-fill` row. Until 2026-12-10 it was `worktrees` with
-    props `{part: "status"}`, then for a day `worktree-status`), then `awake` (72 px, `herdawake`,
-    Herdawake's On/Off control) since 2026-12-11. Herdline was alone there from 2026-12-10, when
-    the person had back and forward and the gauge moved into the sidebar (below); a
-    `quick-actions-status` block (34 px) sat there until the person removed Quick Actions that day
-    as unneeded;
-  - the sidebar's top bar, `sidebar-top`, is a row since 2026-12-10 (the person: back and forward
-    "before the collapse sidebar, it's more logical"): `back-forward` (`back-and-forward`,
-    props `{top: true}`, a `Local:` option: right-aligned, lowered as the tab labels are, and
-    drawing nothing when narrower than its arrows, as in the rail), then `sidebar-toggle`
-    (`sheet-side` `{part: "top"}`, 36 px: just the fold button). The row keeps `window_drag`.
-    Back/Forward needs its shown copy to hear its keys and palette entries;
-  - its footer, `sidebar-footer`, is a row too (the person: the gauge "before the settings"):
-    `sidebar-machines` (Herdrail `{view: "machines"}`, the machine picker of Herdr's footer as
-    its icon alone, the name in its tooltip, as the person asked; nothing in the rail), `status` (`usage-status` `{hairline: true, anchor: "bottom_left"}`,
-    32 px, its panel opening rightward) and `sidebar-settings` (Herdrail `{view: "settings"}`,
-    36 px). sheet-side's own footer can't take a block between its picker and its gear, hence
-    Herdrail's two views;
+    props `{part: "status"}`, then for a day `worktree-status`), then `status` (34 px,
+    `usage-status`, no props: the gauge, its panel opening above it, put back here on 2026-12-11
+    at the person's request after a day in the sidebar's footer) and `awake` (72 px, `herdawake`,
+    Herdawake's On/Off control, since 2026-12-11). A `quick-actions-status` block (34 px) sat
+    there until the person removed Quick Actions on 2026-12-10 as unneeded;
+  - the sidebar's top bar, `sidebar-top`, is one block again: `sheet-side` `{part: "top"}`, 46 px,
+    `window_drag`, just the fold button. From 2026-12-10 it was a row with Back and Forward
+    (`back-and-forward` `{top: true}`) before the fold button; on 2026-12-11 the person had Back
+    and Forward removed altogether (its block, its `cmd-shift-left` / `cmd-shift-right` keys and
+    its folder in herdr-mods);
+  - its footer, `sidebar-footer`, is a row too: `sidebar-machines` (Herdrail `{view: "machines"}`,
+    the machine picker of Herdr's footer as its icon alone, the name in its tooltip, as the person
+    asked; nothing in the rail) and `sidebar-settings` (Herdrail `{view: "settings"}`, 36 px). The
+    usage gauge sat between them on 2026-12-10 (`usage-status` `{hairline: true, anchor:
+    "bottom_left"}`, props it still takes). sheet-side's own footer can't take a block between its
+    picker and its gear, hence Herdrail's two views;
   - a 0 px `dock-badge` block, the last child of `work` (`cria-dock-badge`, no props). It draws
     nothing, but must stay in the layout and not `hidden`: a hidden block never starts its mod,
     and without it the Dock badge stops updating.
@@ -124,12 +123,13 @@ All of them are in herdr-mods' `mods/` since 2026-12-10 (before, in the dotfiles
 here, with their licenses and notices beside them (`mods/<source>.LICENSE`, `.NOTICE`).
 
 From github.com/stefanoginella/herdr-powertools at commit 25cb4bc, copied unmodified, one folder
-per package under `packages/`: `back-and-forward`, `file-editor` and `editor-links` (both from
+per package under `packages/`: `file-editor` and `editor-links` (both from
 `packages/file-editor`), `file-explorer`, `git-diff`, `git-panel`, `go-to-file` and
-`project-search`. Its `quick-actions` was removed on 2026-12-10: the person didn't need it, so
-don't bring it back on an update. To update, copy the folders again from those packages and
-compare each package's `keys.json` with the sections here. Herdr writes `jsconfig.json` and
-`gpui-kit.d.ts` into mod folders itself; ignore them when diffing against upstream.
+`project-search`. Its `quick-actions` was removed on 2026-12-10, and `back-and-forward` on
+2026-12-11: the person didn't want them, so don't bring them back on an update. To update, copy
+the folders again from those packages and compare each package's `keys.json` with the sections
+here. Herdr writes `jsconfig.json` and `gpui-kit.d.ts` into mod folders itself; ignore them when
+diffing against upstream.
 
 - git-panel runs `git fetch/pull/push` (with `GIT_TERMINAL_PROMPT=0`) and read-only `gh` queries.
   Its Write Commit Message button runs `claude -p` (Haiku, no tools, no session) with the staged
@@ -344,8 +344,8 @@ Keys merged into `keys.json`:
   (`mod:file-editor` and its `> Input`) searches the project with the selection. The
   `mod:project-search` sections hold the search field's own keys (Alt+Up/Down for history,
   Down, Tab, Shift+Tab).
-- `global` `cmd-shift-left` / `cmd-shift-right` → back-and-forward; `cmd-o` → Go to File, with
-  Up/Down in `mod:go-to-file > Input`.
+- `global` `cmd-o` → Go to File, with Up/Down in `mod:go-to-file > Input`. `cmd-shift-left` /
+  `cmd-shift-right` were Back and Forward's until 2026-12-11, and are unbound since.
 - `global` `cmd-shift-n` → `mod.open:herdtrees` (was unbound; `mod.open:worktrees`, then
   `mod.open:new-worktree`, until 2026-12-10).
 - `global` `cmd-.` → `herdgrid-focus.toggle` (2026-12-10; `cmd-shift-enter` is `pane.zoom`).
