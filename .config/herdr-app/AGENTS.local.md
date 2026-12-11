@@ -287,19 +287,22 @@ verified commits only: changes go through a pull request, merged with
   file through `file-editor.open` like the Files panel. It reads when the focus moves, on a
   folder watch (this computer), and every 20 s while shown and the window visible.
 - `herdpad`, titled Herdpad (2026-12-11, the person asked for a Pad panel: notes per space, as
-  many as they like, that the space's agents can read): the Pad button's panel lists the active
-  space's notes, Markdown files in `<space folder>/.herdpad/` (newest first, titled by their
-  first heading). They live in the space's folder so agents read them as files (Claude Code:
-  `@.herdpad/<note>.md`, which the row's @ button copies), and a `.gitignore` of `*` inside
-  `.herdpad/` keeps them out of git with nothing written to the repo's settings. + Note writes
-  one named by the date, day first as the person asked (`11-12-2026.md`, then `-2`…), and opens
-  it in file-editor; under the pointer a note has Send (its text, or its path when over 6000
-  characters, as a `[herdpad]` prompt to every agent of the space through `hc send`, never
-  `--force`, skipping a blocked one), @ (copies `@.herdpad/<file>`), Rename (heading written
-  over what was read, file moved with `mv -n`, `file-editor.moved` so the editor follows), the
-  pin (`.herdpad/.pins.json`, pinned notes first, the latest on top; the person asked for it the
-  same day) and × twice (to the Trash, `trash`). Spaces on this computer only; two spaces on one
-  folder share its notes, and removing a worktree removes its notes.
+  many as they like, that the space's agents can read): the Pad button's panel lists the notes
+  of the worktree you're in, Markdown files in `.herdpad/` at its top (newest first, titled by
+  their first heading). Keyed by the focused pane's worktree (`git rev-parse --show-toplevel` of
+  its folder; outside git, the active space's folder) since the person found a space's worktrees
+  seeing each other's notes: the tendiz-app space's folder is `~`. They live in the worktree so
+  agents read them as files (Claude Code: `@.herdpad/<note>.md`, which the row's @ button
+  copies), and a `.gitignore` of `*` inside `.herdpad/` keeps them out of git with nothing
+  written to the repo's settings. + Note writes one named by the date, day first as the person
+  asked (`11-12-2026.md`, then `-2`…), and opens it in file-editor; under the pointer a note has
+  Send (its text, or its path when over 6000 characters, as a `[herdpad]` prompt to every agent
+  of the space through `hc send`, never `--force`, skipping a blocked one), @ (copies
+  `@.herdpad/<file>`), Rename (heading written over what was read, file moved with `mv -n`,
+  `file-editor.moved` so the editor follows), the pin (`.herdpad/.pins.json`, pinned notes
+  first, the latest on top; the person asked for it the same day) and × twice (to the Trash,
+  `trash`). Send goes to the agents working in that worktree (by their pane's folder). Folders
+  on this computer only; removing a worktree removes its notes.
 - `herdcrew`, titled Herdcrew (2026-12-10, the person's idea: agents that talk with their pair):
   the Crews panel. `+ Crew` pairs picked agents (or a crew of more), labels them `crew=<name>`
   and sends each an introduction with the `crew` command
