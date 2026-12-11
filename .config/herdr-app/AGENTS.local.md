@@ -69,14 +69,15 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     detects Herdr's own `sheet` node, so without it it drew a frame here);
   - a 0 px `search-keys` block at the end of the `work` column (`project-search`, props
     `{keys: true, show: {panel, stack, child}}`): the always-present copy that handles its keys;
-  - a 28 px `status-row` in place of `main`'s 8 px `work-bottom`: `herdline` (weight 1,
-    the `herdline` mod, Herdline, no props: chips for the focused worktree, branch, ↑ ↓,
-    changed, staged and stashes, which the person asked for on 2026-12-09 to look like
-    cybertron288's session-bar; it replaced an empty `status-fill` row. Until 2026-12-10 it
-    was `worktrees` with props `{part: "status"}`, then for a day `worktree-status`), alone
-    since 2026-12-10, when the person had back and forward and the gauge moved into the sidebar
-    (below). A `quick-actions-status` block (34 px) sat there until the person removed Quick
-    Actions that day as unneeded;
+  - a 28 px `status-row` in place of `main`'s 8 px `work-bottom`: `herdline` (weight 1, the
+    `herdline` mod, Herdline, no props: chips for the focused worktree, branch, ↑ ↓, changed,
+    staged and stashes, which the person asked for on 2026-12-09 to look like cybertron288's
+    session-bar; it replaced an empty `status-fill` row. Until 2026-12-10 it was `worktrees` with
+    props `{part: "status"}`, then for a day `worktree-status`), then `awake` (72 px, `herdawake`,
+    Herdawake's On/Off control) since 2026-12-11. Herdline was alone there from 2026-12-10, when
+    the person had back and forward and the gauge moved into the sidebar (below); a
+    `quick-actions-status` block (34 px) sat there until the person removed Quick Actions that day
+    as unneeded;
   - the sidebar's top bar, `sidebar-top`, is a row since 2026-12-10 (the person: back and forward
     "before the collapse sidebar, it's more logical"): `back-forward` (`back-and-forward`,
     props `{top: true}`, a `Local:` option: right-aligned, lowered as the tab labels are, and
@@ -94,7 +95,9 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     and without it the Dock badge stops updating.
   - three more 0 px blocks after it, since 2026-12-10, for the same reason: `focus-keys`
     (`herdgrid-focus`, which hears `cmd-.`), `alerts` (`better-alerts`) and `crew-engine`
-    (`herdcrew` `{engine: true}`, which delivers crew messages).
+    (`herdcrew` `{engine: true}`, which delivers crew messages), and since 2026-12-11
+    `awake-engine` (`herdawake` `{engine: true}`, which holds the computer awake, so focus
+    mode hiding the status row doesn't stop it).
 - It still uses Herdr's `sheet-side` for the sidebar's fold button (and its machines popup),
   which keep updating, but its own JSON no longer follows `main`. To pick up a newer `main`, clone it again
   and redo the changes above (herdr-powertools' `layouts/herdr-powertools.json` and munza's
@@ -305,6 +308,16 @@ verified commits only: changes go through a pull request, merged with
   (`crews.json`, written by the panel; per crew `log-<id>.jsonl` and `notes-<id>.md`;
   `engine.json`, a lease only taken when there's something to deliver, so two windows don't both
   deliver). Agents on this computer only, one crew each.
+- `herdawake`, titled Herdawake (2026-12-11, the person asked for Orca's keep-awake control at
+  the end of the status bar, and for the name): a coffee cup, On or Off, and a dot that's green
+  while it holds the computer awake. Its choice is the shared value `herdawake` `{on}` (it ships
+  Off; turned On for the person the day it came); a click or `herdawake.toggle` (the palette's
+  Keep the computer awake while agents work) flips it. While On and an agent is `working`, the
+  engine runs `caffeinate -i -s` two minutes at a time, a new hold every minute, so a quit Herdr
+  can't keep the computer awake past two minutes; Off ends them with `pkill -f` on the hold's
+  whole command line, anchored (an unanchored `herdawake-hold` killed a test shell). A closed
+  MacBook with no display still sleeps; only `pmset disablesleep` beats that, and it doesn't do
+  it.
 - `herdgrid-focus` (2026-12-10, in herdr-mods' `mods/`): `cmd-.` or the palette's Focus mode
   hides `sidebar`, `status-row` and `panel` and shows `sheet-left-margin`, keeping what it
   changed in shared `herdgrid-focus` to undo exactly that. The tab bar stays on purpose: macOS
