@@ -87,12 +87,14 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     its folder in herdr-mods);
   - its footer, `sidebar-footer`, is a row too: `sidebar-machines` (Herdrail `{view: "machines"}`,
     the machine picker of Herdr's footer: its icon, the machine's name and a chevron, a dropdown
-    again since 2026-12-11 at the person's request after a day as the icon alone; nothing in the
-    rail) and `sidebar-settings` (Herdrail `{view: "settings"}`, 36 px). The usage gauge sat
-    between them on 2026-12-10 (`usage-status` `{hairline: true, anchor: "bottom_left"}`, props it
-    still takes). Both buttons are 24 px in the 32 px row, so their hover sits 4 px clear of the
-    row's line and the window's edge (the person found 28 px too tight, 2026-12-11). sheet-side's
-    own footer can't take a block between its picker and its gear, hence Herdrail's two views;
+    again since 2026-12-11 at the person's request after a day as the icon alone; folded to the
+    rail, the icon alone beside the gear, which the person missed there, and nothing in a block
+    under 32 px) and `sidebar-settings` (Herdrail `{view: "settings"}`, 36 px). The usage gauge
+    sat between them on 2026-12-10 (`usage-status` `{hairline: true, anchor: "bottom_left"}`,
+    props it still takes). Both buttons are 24 px in the 32 px row, so their hover sits 4 px clear
+    of the row's line and the window's edge (the person found 28 px too tight, 2026-12-11).
+    sheet-side's own footer can't take a block between its picker and its gear, hence Herdrail's
+    two views;
   - a 0 px `dock-badge` block, the last child of `work` (`cria-dock-badge`, no props). It draws
     nothing, but must stay in the layout and not `hidden`: a hidden block never starts its mod,
     and without it the Dock badge stops updating.
