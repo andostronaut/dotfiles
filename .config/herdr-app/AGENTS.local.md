@@ -291,10 +291,15 @@ verified commits only: changes go through a pull request, merged with
   space's notes, Markdown files in `<space folder>/.herdpad/` (newest first, titled by their
   first heading). They live in the space's folder so agents read them as files (Claude Code:
   `@.herdpad/<note>.md`, which the row's @ button copies), and a `.gitignore` of `*` inside
-  `.herdpad/` keeps them out of git with nothing written to the repo's settings. + Note names
-  one (slugged file name, `# <name>` heading, never written over: `sh` with `set -C`) and opens
-  it in file-editor; × twice moves one to the Trash (`trash`). Spaces on this computer only; two
-  spaces on one folder share its notes, and removing a worktree removes its notes.
+  `.herdpad/` keeps them out of git with nothing written to the repo's settings. + Note writes
+  one named by the date, day first as the person asked (`11-12-2026.md`, then `-2`…), and opens
+  it in file-editor; under the pointer a note has Send (its text, or its path when over 6000
+  characters, as a `[herdpad]` prompt to every agent of the space through `hc send`, never
+  `--force`, skipping a blocked one), @ (copies `@.herdpad/<file>`), Rename (heading written
+  over what was read, file moved with `mv -n`, `file-editor.moved` so the editor follows), the
+  pin (`.herdpad/.pins.json`, pinned notes first, the latest on top; the person asked for it the
+  same day) and × twice (to the Trash, `trash`). Spaces on this computer only; two spaces on one
+  folder share its notes, and removing a worktree removes its notes.
 - `herdcrew`, titled Herdcrew (2026-12-10, the person's idea: agents that talk with their pair):
   the Crews panel. `+ Crew` pairs picked agents (or a crew of more), labels them `crew=<name>`
   and sends each an introduction with the `crew` command
