@@ -295,7 +295,8 @@ copy it to the clone and publish it from there. The clone's
 All from the herdr-mods clone, linked, so edit them there. herdtrees
 (Herdtrees), herdline, herdrail, herdshelf (Herdshelf, the Artifacts panel),
 herdcrew (Herdcrew, the Crews panel: agents that share their context and
-message each other), herdawake (Herdawake, keep-awake while agents work) and
+message each other), herdpad (Herdpad, the Pad panel: a space's notes),
+herdawake (Herdawake, keep-awake while agents work) and
 herdgrid-focus (focus mode) are ours. The rest are vendored there with their
 licenses: herdr-powertools' file-explorer, git-panel, git-diff, project-search,
 go-to-file, file-editor and editor-links; munza's

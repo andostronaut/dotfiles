@@ -45,9 +45,10 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     the person asked for the room on 2026-12-10), `bottomBorder: false` (no line under the bar,
     which ran across the top of the panes' own frames; the person asked on 2026-12-10),
     `rememberPanels: {container: "panel", stack:
-    "panel-body"}` and seven `buttons` of action type `panel`: files, changes, artifacts →
+    "panel-body"}` and eight `buttons` of action type `panel`: files, changes, artifacts →
     `artifacts` (icon `mods/herdshelf/shapes.svg`), crews → `crews` (`mods/herdcrew/users.svg`),
-    prs → `pull-requests`, issues → `linear-issues`, automations → `automations`;
+    pad → `pad` (`mods/herdpad/notepad-text.svg`, since 2026-12-11), prs → `pull-requests`,
+    issues → `linear-issues`, automations → `automations`;
   - the `sidebar-lists` column (sheet-side's Spaces and Agents parts) is one block,
     `herdrail` (the person's copy of better-sidebar with a rail, since 2026-12-10; before,
     `better-sidebar`) with props `{view: "lists", menu: "herdgrid-menu"}`: Spaces and Agents tabs (its `combined`
@@ -59,11 +60,12 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
   - the `files` block runs `file-explorer` and the `changes` block `git-panel`, instead of
     Herdr's `files` and `changes` (same ids, so the tab bar's buttons still toggle them). Set
     them back to `"mod": "files"` / `"mod": "changes"` for Herdr's own panels;
-  - five more `panel-body` children, `artifacts` (`herdshelf`) and `crews` (`herdcrew`), after
-    `changes` (since 2026-12-10), `pull-requests` (`branch-pr`), `linear-issues`
-    (`branch-issue`) and `automations` (`automations`), the last three with props
-    `{bare: true}` (a `Local:` prop in herdr-mods, 2026-12-10: drawn flat like Artifacts, with no
-    frame of their own and a 32px header; the person asked for their inset frames to go);
+  - six more `panel-body` children, `artifacts` (`herdshelf`) and `crews` (`herdcrew`), after
+    `changes` (since 2026-12-10), then `pad` (`herdpad`, since 2026-12-11), `pull-requests`
+    (`branch-pr`), `linear-issues` (`branch-issue`) and `automations` (`automations`), the last
+    three with props `{bare: true}` (a `Local:` prop in herdr-mods, 2026-12-10: drawn flat like
+    Artifacts, with no frame of their own and a 32px header; the person asked for their inset
+    frames to go);
   - a third child of the `panel-body` stack, `search` (`project-search`, props
     `{back: {stack: "panel-body", child: "files"}, bare: true}`; `bare` because it only
     detects Herdr's own `sheet` node, so without it it drew a frame here);
@@ -284,6 +286,15 @@ verified commits only: changes go through a pull request, merged with
   the ignored `.playwright-mcp/` screenshots. Read-only git and `date -r`; a click opens the
   file through `file-editor.open` like the Files panel. It reads when the focus moves, on a
   folder watch (this computer), and every 20 s while shown and the window visible.
+- `herdpad`, titled Herdpad (2026-12-11, the person asked for a Pad panel: notes per space, as
+  many as they like, that the space's agents can read): the Pad button's panel lists the active
+  space's notes, Markdown files in `<space folder>/.herdpad/` (newest first, titled by their
+  first heading). They live in the space's folder so agents read them as files (Claude Code:
+  `@.herdpad/<note>.md`, which the row's @ button copies), and a `.gitignore` of `*` inside
+  `.herdpad/` keeps them out of git with nothing written to the repo's settings. + Note names
+  one (slugged file name, `# <name>` heading, never written over: `sh` with `set -C`) and opens
+  it in file-editor; × twice moves one to the Trash (`trash`). Spaces on this computer only; two
+  spaces on one folder share its notes, and removing a worktree removes its notes.
 - `herdcrew`, titled Herdcrew (2026-12-10, the person's idea: agents that talk with their pair):
   the Crews panel. `+ Crew` pairs picked agents (or a crew of more), labels them `crew=<name>`
   and sends each an introduction with the `crew` command
