@@ -46,9 +46,10 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     which ran across the top of the panes' own frames; the person asked on 2026-12-10),
     `rememberPanels: {container: "panel", stack:
     "panel-body"}` and eight `buttons` of action type `panel`: files, changes, artifacts →
-    `artifacts` (icon `mods/herdshelf/shapes.svg`), crews → `crews` (`mods/herdcrew/users.svg`),
-    pad → `pad` (`mods/herdpad/notepad-text.svg`, since 2026-12-11), prs → `pull-requests`,
-    issues → `linear-issues`, automations → `automations`;
+    `artifacts` (icon `mods/herdshelf/shapes.svg`), crews → `crews` (`mods/herdcrew/boxes.svg`, Lucide's
+    boxes, since 2026-12-12; before, `users.svg`), prs → `pull-requests`, issues → `linear-issues`,
+    automations → `automations`, then pad → `pad` (`mods/herdpad/square-text.svg`, last since
+    2026-12-12, as the person asked);
   - the `sidebar-lists` column (sheet-side's Spaces and Agents parts) is one block,
     `herdrail` (the person's copy of better-sidebar with a rail, since 2026-12-10; before,
     `better-sidebar`) with props `{view: "lists", menu: "herdgrid-menu"}`: Spaces and Agents tabs (its `combined`
@@ -61,11 +62,11 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     Herdr's `files` and `changes` (same ids, so the tab bar's buttons still toggle them). Set
     them back to `"mod": "files"` / `"mod": "changes"` for Herdr's own panels;
   - six more `panel-body` children, `artifacts` (`herdshelf`) and `crews` (`herdcrew`), after
-    `changes` (since 2026-12-10), then `pad` (`herdpad`, since 2026-12-11), `pull-requests`
-    (`branch-pr`), `linear-issues` (`branch-issue`) and `automations` (`automations`), the last
-    three with props `{bare: true}` (a `Local:` prop in herdr-mods, 2026-12-10: drawn flat like
-    Artifacts, with no frame of their own and a 32px header; the person asked for their inset
-    frames to go);
+    `changes` (since 2026-12-10), `pull-requests` (`branch-pr`), `linear-issues`
+    (`branch-issue`) and `automations` (`automations`), then `pad` (`herdpad`, since 2026-12-11,
+    last since 2026-12-12), the last three with props `{bare: true}` (a `Local:` prop in
+    herdr-mods, 2026-12-10: drawn flat like Artifacts, with no frame of their own and a 32px
+    header; the person asked for their inset frames to go);
   - a third child of the `panel-body` stack, `search` (`project-search`, props
     `{back: {stack: "panel-body", child: "files"}, bare: true}`; `bare` because it only
     detects Herdr's own `sheet` node, so without it it drew a frame here);
@@ -288,26 +289,21 @@ verified commits only: changes go through a pull request, merged with
   the ignored `.playwright-mcp/` screenshots. Read-only git and `date -r`; a click opens the
   file through `file-editor.open` like the Files panel. It reads when the focus moves, on a
   folder watch (this computer), and every 20 s while shown and the window visible.
-- `herdpad`, titled Herdpad (2026-12-11, the person asked for a Pad panel: notes per space, as
-  many as they like, that the space's agents can read): the Pad button's panel lists the notes
-  of the repository you're in, Markdown files in `.herdpad/` in its main checkout (pinned first,
-  then newest first, titled by their first heading), shared by all its worktrees: the person
-  calls a repository's sidebar group (tendiz-app and the worktrees nested under it) the space,
-  and wants one pad for it. (On 2026-12-11 it was keyed by the space's folder, `~` for
-  tendiz-app, then briefly by worktree, a misreading of "worktree can['t] see the pad created in
-  another worktree".) The repository is the focused pane's folder's git common dir, else
-  Herdrail's `herdrail.space-parents` map for the active space, else (outside git) the space's
-  folder. Agents read the notes as files, by full path (Claude Code: `@.herdpad/<note>.md`,
-  which the row's @ button copies), and a `.gitignore` of `*` inside `.herdpad/` keeps them out
-  of git with nothing written to the repo's settings. + Note writes one named by the date, day
-  first as the person asked (`11-12-2026.md`, then `-2`…), and opens it in file-editor; under
-  the pointer a note has Send (its text, or its path when over 6000 characters, as a `[herdpad]`
-  prompt to every agent of the space through `hc send`, never `--force`, skipping a blocked
-  one), @ (copies `@.herdpad/<file>`), Rename (heading written over what was read, file moved
-  with `mv -n`, `file-editor.moved` so the editor follows), the pin (`.herdpad/.pins.json`,
-  pinned notes first, the latest on top; the person asked for it the same day) and × twice (to
-  the Trash, `trash`). Send goes to the agents working in any worktree of the repository (by
-  their pane's folder). Folders on this computer only.
+- `herdpad`, titled Herdpad (2026-12-11, the person asked for a Pad panel: notes, as many as
+  they like, an agent can get): the Pad button's panel lists the person's notes, the same in
+  every space, Markdown files in `~/.local/share/herdpad/` (pinned first, the latest pinned on
+  top, then newest first, titled by their first heading). Global since 2026-12-12 at the
+  person's choice: keeping them per space, then per worktree, then per repository each confused
+  which notes showed where, and with Send a note needn't live where an agent works. Their notes
+  then were moved there (tendiz-app's `11-12-2026.md`, dotfiles' `herdr-mods-features.md` and
+  `setup-cloud-dev.md`) and the old `.herdpad/` folders went to the Trash. + Note writes one
+  named by the date, day first (`12-12-2026.md`, then `-2`…), and opens it in file-editor; under
+  the pointer a note has Send (a list of the open agents, the one in view first: a click gives
+  that agent the note as a `[herdpad]` prompt with its full path through `hc send`, never
+  `--force`; a blocked agent can't be picked), @ (copies `@<full path>`), Rename (heading
+  written over what was read, file moved with `mv -n`, `file-editor.moved` so the editor
+  follows), the pin (`.pins.json` beside the notes) and × twice (to the Trash, `trash`). This
+  computer only.
 - `herdcrew`, titled Herdcrew (2026-12-10, the person's idea: agents that talk with their pair):
   the Crews panel. `+ Crew` pairs picked agents (or a crew of more), labels them `crew=<name>`
   and sends each an introduction with the `crew` command
