@@ -46,7 +46,8 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     which ran across the top of the panes' own frames; the person asked on 2026-12-10),
     `rememberPanels: {container: "panel", stack:
     "panel-body"}` and eight `buttons` of action type `panel`: files, changes, artifacts →
-    `artifacts` (icon `mods/herdshelf/shapes.svg`), crews → `crews` (`mods/herdcrew/boxes.svg`, Lucide's
+    `artifacts` (icon `mods/herdshelf/shapes.svg`), crews → `crews` (`mods/herdcrew/boxes.svg`,
+    Lucide's
     boxes, since 2026-12-12; before, `users.svg`), prs → `pull-requests`, issues → `linear-issues`,
     automations → `automations`, then pad → `pad` (`mods/herdpad/square-text.svg`, last since
     2026-12-12, as the person asked);
