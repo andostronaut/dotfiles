@@ -231,7 +231,7 @@ clone of this repo at `~/Developer/repos/github/andostronaut/dotfiles`:
    what the builds ask for) and `gh auth login`. The `claude` CLI is only for
    git-panel's commit messages.
 2. **Herdgrid and its mods.** herdr-mods' `install.sh --link` builds the Go
-   helpers of branch-pr and branch-issue and Better Alerts' notifier (with
+   helper of branch-pr and Better Alerts' notifier (with
    Xcode's `swiftc`), links every mod to its clone, copies the layout and checks
    each mod:
 
@@ -267,8 +267,7 @@ clone of this repo at `~/Developer/repos/github/andostronaut/dotfiles`:
 5. **Switch and check.** `herdr-app do layout.switch '{"name":"herdgrid"}'`
    (which layout shows lives in Herdr's untracked `shared.json`), then
    `herdr-app status` must list no errors.
-6. **Yours, not the agent's:** export `LINEAR_API_KEY` from a file this repo
-   doesn't track, for branch-issue; allow the Keychain prompt the first time
+6. **Yours, not the agent's:** allow the Keychain prompt the first time
    usage-status reads Claude Code's token; and allow notifications from Herdr
    when macOS asks at Better Alerts' first one.
 
@@ -276,7 +275,7 @@ clone of this repo at `~/Developer/repos/github/andostronaut/dotfiles`:
 
 The layout in use, which Settings lists as "Herdgrid": Herdr's `main` (0.1.21)
 cloned and rebuilt around git work and agents, with Herdrail for a sidebar, a
-tab bar opening Files, Changes, PRs, Issues and Automations panels, and a
+tab bar opening Files, Changes, PRs and Automations panels (among others), and a
 status row. It was `my-main.json` until 2026-12-09 and Herdr Zen
 (`herdr-zen.json`) until 2026-12-10, when it moved to herdr-mods under its new
 name. herdr-mods' [README](https://github.com/andostronaut/herdr-mods#readme)
@@ -300,7 +299,7 @@ herdawake (Herdawake, keep-awake while agents work) and
 herdgrid-focus (focus mode) are ours. The rest are vendored there with their
 licenses: herdr-powertools' file-explorer, git-panel, git-diff, project-search,
 go-to-file, file-editor and editor-links; munza's
-better-tabs, branch-pr, branch-issue and better-alerts (desktop notifications;
+better-tabs, branch-pr and better-alerts (desktop notifications;
 its Dock badge is left to cria-dock-badge); herdr-cria's cria-dock-badge;
 herdr-usage-status' usage-status; herdr-automations' automations; and
 herdgrid-new-menu and herdgrid-menu, copies of Herdr's `new-menu` and `menu`
@@ -340,22 +339,17 @@ Herdr upgrade, compare herdgrid-new-menu and herdgrid-menu with
 
 ### Helpers
 
-branch-pr and branch-issue run a small Go program from their folder's `bin/`,
-a bridge to `gh` and to Linear's API respectively. The source is herdr-mods'
-`helpers/` (standard library only); the binaries are gitignored there, and its
-`install.sh` builds them when Go is installed. They ask for Go 1.23, which
-mise's 1.21 fetches by itself since `GOTOOLCHAIN` is `auto`. After updating
-either mod, from the clone:
+branch-pr runs a small Go program from its folder's `bin/`, a bridge to `gh`. The source is
+herdr-mods' `helpers/` (standard library only); the binary is gitignored there, and its
+`install.sh` builds it when Go is installed. It asks for Go 1.23, which mise's 1.21 fetches by
+itself since `GOTOOLCHAIN` is `auto`. After updating the mod, from the clone:
 
 ```sh
 (cd helpers/branch-pr && go build -trimpath -o ../../mods/branch-pr/bin/herdr-pr .)
-(cd helpers/branch-issue && go build -trimpath -o ../../mods/branch-issue/bin/herdr-linear .)
 ```
 
-branch-issue needs `LINEAR_API_KEY`, a personal key from
-<https://linear.app/settings/api>, exported in the shell. Its helper reads it
-from Herdr's environment or, failing that, from a login shell. Keep it in a
-file this repo doesn't track; the Issues panel says what's missing until then.
+branch-issue (the Linear Issues panel) was removed on 2026-12-13: it needs a personal Linear API
+key, and the person's organization doesn't give one.
 munza's own installer (`helper/install`) is left out on purpose: it copies the
 mod folders into place, which would replace the links.
 

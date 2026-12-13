@@ -48,7 +48,7 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     "panel-body"}` and eight `buttons` of action type `panel`: files, changes, artifacts →
     `artifacts` (icon `mods/herdshelf/shapes.svg`), crews → `crews` (`mods/herdcrew/boxes.svg`,
     Lucide's
-    boxes, since 2026-12-12; before, `users.svg`), prs → `pull-requests`, issues → `linear-issues`,
+    boxes, since 2026-12-12; before, `users.svg`), prs → `pull-requests`,
     automations → `automations`, then pad → `pad` (`mods/herdpad/square-text.svg`, last since
     2026-12-12, as the person asked);
   - the `sidebar-lists` column (sheet-side's Spaces and Agents parts) is one block,
@@ -62,12 +62,13 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
   - the `files` block runs `file-explorer` and the `changes` block `git-panel`, instead of
     Herdr's `files` and `changes` (same ids, so the tab bar's buttons still toggle them). Set
     them back to `"mod": "files"` / `"mod": "changes"` for Herdr's own panels;
-  - six more `panel-body` children, `artifacts` (`herdshelf`) and `crews` (`herdcrew`), after
-    `changes` (since 2026-12-10), `pull-requests` (`branch-pr`), `linear-issues`
-    (`branch-issue`) and `automations` (`automations`), then `pad` (`herdpad`, since 2026-12-11,
-    last since 2026-12-12), the last three with props `{bare: true}` (a `Local:` prop in
-    herdr-mods, 2026-12-10: drawn flat like Artifacts, with no frame of their own and a 32px
-    header; the person asked for their inset frames to go);
+  - five more `panel-body` children, `artifacts` (`herdshelf`) and `crews` (`herdcrew`), after
+    `changes` (since 2026-12-10), `pull-requests` (`branch-pr`) and `automations`
+    (`automations`), then `pad` (`herdpad`, since 2026-12-11, last since 2026-12-12), those two
+    with props `{bare: true}` (a `Local:` prop in herdr-mods, 2026-12-10: drawn flat like
+    Artifacts, with no frame of their own and a 32px header; the person asked for their inset
+    frames to go); `linear-issues` (`branch-issue`, its Issues button with it) was removed on
+    2026-12-13: the person's organization gives no Linear API key.
   - a third child of the `panel-body` stack, `search` (`project-search`, props
     `{back: {stack: "panel-body", child: "files"}, bare: true}`; `bare` because it only
     detects Herdr's own `sheet` node, so without it it drew a frame here);
@@ -145,33 +146,34 @@ diffing against upstream.
 - project-search and go-to-file need `rg`; file-editor's PDF previews need Poppler.
 
 From github.com/munza/herdr-mods at commit 35425e6, copied from `<name>/mods/<name>`, built for
-Herdr 0.1.16 and checked on 0.1.21: `better-tabs`, `branch-pr`, `branch-issue`, and since
-2026-12-10 `better-alerts` (the person asked for desktop notifications). All unmodified but
-better-alerts, whose `updateBadge` sets no Dock badge (`Local:`; cria-dock-badge owns it, and
-`setBadge` is last-call-wins), and better-tabs, whose `+` opens `herdgrid-new-menu` instead of `new-menu` (one `Local:`
-line in `views/tab-bar.js`, 2026-12-09) and whose `buttonLabels: false` prop (`Local:` in
-`views/menu.js` and `views/arrangement.js`, 2026-12-10) draws toolbar buttons as icons and fits
-one per 36px instead of 100, and whose `bottomBorder: false` prop (`Local:` in
-`views/tab-bar.js`, 2026-12-10) draws the bar without its bottom line. `better-sidebar` was vendored too, with a `zen-menu`
-(now `herdgrid-menu`) space menu and compact sizes the user asked for; on 2026-12-10 herdrail (a copy of it, in
-herdr-mods) replaced it and it was removed. herdrail keeps those sizes as `Herdrail:` lines: rows
-in Herdr's own sidebar sizes, 28 for a space and 26 nested (upstream 30 / 28, and 30 for agent and
-tab rows), as a highlight 2px shorter plus `.my(1)`: `rowHeight` 26 / 24, agent, tab and helper
-rows `.h(24).my(1)`. `Rail` draws no tree line, only its 24px indent (the person asked to drop the lines on
-2026-12-10), `SIZE.group` 26 (30),
-and the Spaces/Agents bar is padded 4 / 4 / 2 (6 / 6 / 4). Their license and notice are `mods/munza-herdr-mods.LICENSE` / `.NOTICE` in
-herdr-mods (herdr-powertools' are `mods/herdr-powertools.*`).
+Herdr 0.1.16 and checked on 0.1.21: `better-tabs`, `branch-pr` (and `branch-issue` until
+2026-12-13), and since 2026-12-10 `better-alerts` (the person asked for desktop notifications).
+All unmodified but better-alerts, whose `updateBadge` sets no Dock badge (`Local:`;
+cria-dock-badge owns it, and `setBadge` is last-call-wins), and better-tabs, whose `+` opens
+`herdgrid-new-menu` instead of `new-menu` (one `Local:` line in `views/tab-bar.js`, 2026-12-09)
+and whose `buttonLabels: false` prop (`Local:` in `views/menu.js` and `views/arrangement.js`,
+2026-12-10) draws toolbar buttons as icons and fits one per 36px instead of 100, and whose
+`bottomBorder: false` prop (`Local:` in `views/tab-bar.js`, 2026-12-10) draws the bar without its
+bottom line. `better-sidebar` was vendored too, with a `zen-menu` (now `herdgrid-menu`) space menu
+and compact sizes the user asked for; on 2026-12-10 herdrail (a copy of it, in herdr-mods)
+replaced it and it was removed. herdrail keeps those sizes as `Herdrail:` lines: rows in Herdr's
+own sidebar sizes, 28 for a space and 26 nested (upstream 30 / 28, and 30 for agent and tab rows),
+as a highlight 2px shorter plus `.my(1)`: `rowHeight` 26 / 24, agent, tab and helper rows
+`.h(24).my(1)`. `Rail` draws no tree line, only its 24px indent (the person asked to drop the
+lines on 2026-12-10), `SIZE.group` 26 (30), and the Spaces/Agents bar is padded 4 / 4 / 2 (6 / 6 /
+4). Their license and notice are `mods/munza-herdr-mods.LICENSE` / `.NOTICE` in herdr-mods
+(herdr-powertools' are `mods/herdr-powertools.*`).
 
-- branch-pr and branch-issue run a Go helper from their `bin/` (`herdr-pr`, a bridge to `gh`;
-  `herdr-linear`, a bridge to Linear's GraphQL API). The source is herdr-mods' `helpers/`; the
-  binaries are built into the mods' `bin/` and gitignored. herdr-mods' `install.sh` builds them;
-  rebuild them after updating either mod (the dotfiles README has the commands). munza's `helper/install` was left out: it copies mod folders
-  into place, which would replace the links.
+- branch-pr runs a Go helper from its `bin/` (`herdr-pr`, a bridge to `gh`). The source is
+  herdr-mods' `helpers/`; the binary is built into the mod's `bin/` and gitignored. herdr-mods'
+  `install.sh` builds it; rebuild it after updating the mod (the dotfiles README has the
+  command). munza's `helper/install` was left out: it copies mod folders into place, which would
+  replace the links.
 - branch-pr reads GitHub and, on a confirmed action, merges, closes, comments, resolves and
-  re-requests reviews through `gh`. branch-issue reads and writes Linear with `LINEAR_API_KEY`,
-  which must come from a file the dotfiles repo doesn't track; it wasn't set on 2026-12-08, so
-  the Issues panel showed "No Linear API key". Both start or message agents (`hc run`,
-  `hc send`, `tab.new`) only when asked.
+  re-requests reviews through `gh`. It starts or messages agents (`hc run`, `hc send`,
+  `tab.new`) only when asked. branch-issue, the Linear Issues panel, was removed on 2026-12-13
+  with its helper `herdr-linear`: it needs `LINEAR_API_KEY`, and the person's organization
+  doesn't give one.
 - better-tabs names unnamed tabs itself through `tab.rename` (agent title, program name, shell
   folder); tabs named by hand keep their names.
 - herdrail (better-sidebar's code) runs `git`, `gh pr list/view` for the PR badges, and
