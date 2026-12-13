@@ -41,16 +41,16 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     2026-12-10 like the shipped ones) and `"link_handlers": ["editor-links"]`, which a shipped
     layout can't hold;
   - the `tabs` block runs `better-tabs` (still 46 px and `window_drag`; it resizes the block as
-    tabs wrap), with props `buttonLabels: false` (icon-only buttons, named in their tooltips;
-    the person asked for the room on 2026-12-10), `bottomBorder: false` (no line under the bar,
-    which ran across the top of the panes' own frames; the person asked on 2026-12-10),
-    `rememberPanels: {container: "panel", stack:
-    "panel-body"}` and eight `buttons` of action type `panel`: files, changes, artifacts →
-    `artifacts` (icon `mods/herdshelf/shapes.svg`), crews → `crews` (`mods/herdcrew/boxes.svg`,
-    Lucide's
-    boxes, since 2026-12-12; before, `users.svg`), prs → `pull-requests`,
-    automations → `automations`, then pad → `pad` (`mods/herdpad/square-text.svg`, last since
-    2026-12-12, as the person asked);
+    tabs wrap), with props `buttonLabels: "auto"` (named buttons while they all fit, icons alone
+    named in their tooltips when the window is narrow: icon-only from 2026-12-10, the person
+    asked for the room, then on 2026-12-13 for the names back if they fit), `bottomBorder:
+    false` (no line under the bar, which ran across the top of the panes' own frames; the person
+    asked on 2026-12-10), `rememberPanels: {container: "panel", stack: "panel-body"}` and eight
+    `buttons` of action type `panel`: files, changes, artifacts → `artifacts` (icon
+    `mods/herdshelf/shapes.svg`), crews → `crews` (`mods/herdcrew/boxes.svg`, Lucide's boxes,
+    since 2026-12-12; before, `users.svg`), prs → `pull-requests`, automations → `automations`,
+    then pad → `pad` (`mods/herdpad/square-text.svg`, last since 2026-12-12, as the person
+    asked);
   - the `sidebar-lists` column (sheet-side's Spaces and Agents parts) is one block,
     `herdrail` (the person's copy of better-sidebar with a rail, since 2026-12-10; before,
     `better-sidebar`) with props `{view: "lists", menu: "herdgrid-menu"}`: Spaces and Agents tabs (its `combined`
@@ -152,17 +152,18 @@ All unmodified but better-alerts, whose `updateBadge` sets no Dock badge (`Local
 cria-dock-badge owns it, and `setBadge` is last-call-wins), and better-tabs, whose `+` opens
 `herdgrid-new-menu` instead of `new-menu` (one `Local:` line in `views/tab-bar.js`, 2026-12-09)
 and whose `buttonLabels: false` prop (`Local:` in `views/menu.js` and `views/arrangement.js`,
-2026-12-10) draws toolbar buttons as icons and fits one per 36px instead of 100, and whose
-`bottomBorder: false` prop (`Local:` in `views/tab-bar.js`, 2026-12-10) draws the bar without its
-bottom line. `better-sidebar` was vendored too, with a `zen-menu` (now `herdgrid-menu`) space menu
-and compact sizes the user asked for; on 2026-12-10 herdrail (a copy of it, in herdr-mods)
-replaced it and it was removed. herdrail keeps those sizes as `Herdrail:` lines: rows in Herdr's
-own sidebar sizes, 28 for a space and 26 nested (upstream 30 / 28, and 30 for agent and tab rows),
-as a highlight 2px shorter plus `.my(1)`: `rowHeight` 26 / 24, agent, tab and helper rows
-`.h(24).my(1)`. `Rail` draws no tree line, only its 24px indent (the person asked to drop the
-lines on 2026-12-10), `SIZE.group` 26 (30), and the Spaces/Agents bar is padded 4 / 4 / 2 (6 / 6 /
-4). Their license and notice are `mods/munza-herdr-mods.LICENSE` / `.NOTICE` in herdr-mods
-(herdr-powertools' are `mods/herdr-powertools.*`).
+2026-12-10) draws toolbar buttons as icons and fits one per 36px instead of 100 (with `"auto"`,
+since 2026-12-13, only while the named buttons don't all fit), and whose `bottomBorder: false`
+prop (`Local:` in `views/tab-bar.js`, 2026-12-10) draws the bar without its bottom line.
+`better-sidebar` was vendored too, with a `zen-menu` (now `herdgrid-menu`) space menu and compact
+sizes the user asked for; on 2026-12-10 herdrail (a copy of it, in herdr-mods) replaced it and it
+was removed. herdrail keeps those sizes as `Herdrail:` lines: rows in Herdr's own sidebar sizes,
+28 for a space and 26 nested (upstream 30 / 28, and 30 for agent and tab rows), as a highlight 2px
+shorter plus `.my(1)`: `rowHeight` 26 / 24, agent, tab and helper rows `.h(24).my(1)`. `Rail`
+draws no tree line, only its 24px indent (the person asked to drop the lines on 2026-12-10),
+`SIZE.group` 26 (30), and the Spaces/Agents bar is padded 4 / 4 / 2 (6 / 6 / 4). Their license and
+notice are `mods/munza-herdr-mods.LICENSE` / `.NOTICE` in herdr-mods (herdr-powertools' are
+`mods/herdr-powertools.*`).
 
 - branch-pr runs a Go helper from its `bin/` (`herdr-pr`, a bridge to `gh`). The source is
   herdr-mods' `helpers/`; the binary is built into the mod's `bin/` and gitignored. herdr-mods'
