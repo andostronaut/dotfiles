@@ -294,20 +294,20 @@ verified commits only: changes go through a pull request, merged with
   file through `file-editor.open` like the Files panel. It reads when the focus moves, on a
   folder watch (this computer), and every 20 s while shown and the window visible.
 - `herdpad`, titled Herdpad (2026-12-11, the person asked for a Pad panel: notes, as many as
-  they like, an agent can get): the Pad button's panel lists the person's notes, the same in
-  every space, Markdown files in `~/.local/share/herdpad/` (pinned first, the latest pinned on
-  top, then newest first, titled by their first heading). Global since 2026-12-12 at the
-  person's choice: keeping them per space, then per worktree, then per repository each confused
-  which notes showed where, and with Send a note needn't live where an agent works. Their notes
-  then were moved there (tendiz-app's `11-12-2026.md`, dotfiles' `herdr-mods-features.md` and
-  `setup-cloud-dev.md`) and the old `.herdpad/` folders went to the Trash. + Note writes one
-  named by the date, day first (`12-12-2026.md`, then `-2`…), and opens it in file-editor; under
-  the pointer a note has Send (a list of the open agents, the one in view first: a click gives
-  that agent the note as a `[herdpad]` prompt with its full path through `hc send`, never
-  `--force`; a blocked agent can't be picked), @ (copies `@<full path>`), Rename (heading
-  written over what was read, file moved with `mv -n`, `file-editor.moved` so the editor
-  follows), the pin (`.pins.json` beside the notes) and × twice (to the Trash, `trash`). This
-  computer only.
+  they like, an agent can get): the Pads button's panel (labelled Pad until the person asked for
+  the plural on 2026-12-13) lists the person's notes, the same in every space, Markdown files in
+  `~/.local/share/herdpad/` (pinned first, the latest pinned on top, then newest first, titled
+  by their first heading). Global since 2026-12-12 at the person's choice: keeping them per
+  space, then per worktree, then per repository each confused which notes showed where, and with
+  Send a note needn't live where an agent works. Their notes then were moved there (tendiz-app's
+  `11-12-2026.md`, dotfiles' `herdr-mods-features.md` and `setup-cloud-dev.md`) and the old
+  `.herdpad/` folders went to the Trash. + Note writes one named by the date, day first
+  (`12-12-2026.md`, then `-2`…), and opens it in file-editor; under the pointer a note has Send
+  (a list of the open agents, the one in view first: a click gives that agent the note as a
+  `[herdpad]` prompt with its full path through `hc send`, never `--force`; a blocked agent
+  can't be picked), @ (copies `@<full path>`), Rename (heading written over what was read, file
+  moved with `mv -n`, `file-editor.moved` so the editor follows), the pin (`.pins.json` beside
+  the notes) and × twice (to the Trash, `trash`). This computer only.
 - `herdcrew`, titled Herdcrew (2026-12-10, the person's idea: agents that talk with their pair):
   the Crews panel. `+ Crew` pairs picked agents (or a crew of more), labels them `crew=<name>`
   and sends each an introduction with the `crew` command
