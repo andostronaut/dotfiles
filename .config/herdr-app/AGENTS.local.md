@@ -383,3 +383,19 @@ Keys merged into `keys.json`:
 
 A mod command whose mod isn't installed fails with a toast ("unknown command"), as the search
 lens did before `project-search` went in.
+
+## Linear's Build
+
+Since 2026-12-14 Linear's desktop app opens issues in this app (the person asked for it; their
+organization gives no Linear API key). Work on issue → Custom script runs
+`~/.linear/herdr-open.sh`, set in `~/.linear/coding-tools.json` (both tracked in the dotfiles
+repo's `.linear/`, plain copies on this machine). It drives this app from outside: it reads
+`herdr-app ls` and `hc ls --json` (the same terminal ids) to find the space that shows a
+worktree, then runs `space.select`, or `space.new` (`folder`, `argv`, `task` and no `name`, so
+the space takes its folder's name; its reply's `space` is the new space's id) with a `tab.new`
+named `setup` (`focus: false`) running `pnpm install`. A worktree it makes comes from git, in
+`worktrees.directory`, named from Herdtrees' `NAMES` as Herdtrees picks them. A change to those
+commands or replies, or to Herdtrees' names, must be carried into the script; `--dry-run` shows
+what a Build would do, and runs are logged in `~/Library/Logs/herdr-open.log`. The plan, with
+what's left (related issues through Herdcrew), is the person's Pads note "Linear Herdr
+Integration".
