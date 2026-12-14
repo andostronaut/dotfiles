@@ -1,0 +1,14 @@
+{
+  "openIssue": {
+    "path": "/Users/ando/.linear/herdr-open.sh",
+    "args": [],
+    "env": ["LINEAR_PROMPT", "LINEAR_ISSUE_IDENTIFIER", "LINEAR_WORK_DIR"],
+    "terminal": false
+  },
+  "openWorktree": {
+    "path": "/Users/ando/.linear/herdr-open.sh",
+    "args": [],
+    "env": ["LINEAR_PROMPT", "LINEAR_ISSUE_IDENTIFIER", "LINEAR_WORK_DIR"],
+    "terminal": false
+  }
+}
