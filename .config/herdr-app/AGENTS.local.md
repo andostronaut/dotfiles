@@ -45,12 +45,13 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     named in their tooltips when the window is narrow: icon-only from 2026-12-10, the person
     asked for the room, then on 2026-12-13 for the names back if they fit), `bottomBorder:
     false` (no line under the bar, which ran across the top of the panes' own frames; the person
-    asked on 2026-12-10), `rememberPanels: {container: "panel", stack: "panel-body"}` and eight
-    `buttons` of action type `panel`: files, changes, artifacts → `artifacts` (icon
-    `mods/herdshelf/shapes.svg`), crews → `crews` (`mods/herdcrew/boxes.svg`, Lucide's boxes,
-    since 2026-12-12; before, `users.svg`), prs → `pull-requests`, automations → `automations`,
-    then pad → `pad` (`mods/herdpad/square-text.svg`, last since 2026-12-12, as the person
-    asked);
+    asked on 2026-12-10), `rememberPanels: {container: "panel", stack: "panel-body"}` and seven
+    `buttons` of action type `panel`: files, changes, prs → `pull-requests` (beside Changes
+    since 2026-12-14, when the person asked for Artifacts and Crews just before Automations),
+    artifacts → `artifacts` (icon `mods/herdshelf/shapes.svg`), crews → `crews`
+    (`mods/herdcrew/boxes.svg`, Lucide's boxes, since 2026-12-12; before, `users.svg`),
+    automations → `automations`, then pad → `pad` (`mods/herdpad/square-text.svg`, last since
+    2026-12-12, as the person asked);
   - the `sidebar-lists` column (sheet-side's Spaces and Agents parts) is one block,
     `herdrail` (the person's copy of better-sidebar with a rail, since 2026-12-10; before,
     `better-sidebar`) with props `{view: "lists", menu: "herdgrid-menu"}`: Spaces and Agents tabs (its `combined`
