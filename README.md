@@ -215,7 +215,6 @@ the last step, which is yours. It links only herdr-app's files
 - [keys.json](.config/herdr-app/keys.json): every shortcut, the mods' included; a copy
 - [settings.json](.config/herdr-app/settings.json): font size, telemetry, each layout's options; a copy
 - [AGENTS.local.md](.config/herdr-app/AGENTS.local.md): setup notes, which Herdr's own `AGENTS.md` tells agents to read; linked
-- [.linear/](.linear): Linear's Custom script, which opens an issue in Herdr in its own worktree ([Build from Linear](#build-from-linear)); linked by `scripts/install.sh`
 - From the [herdr-mods](https://github.com/andostronaut/herdr-mods) clone at
   `~/Developer/repos/github/andostronaut/herdr-mods`: the layout,
   `layouts/herdgrid.json` with its Settings card `herdgrid.svg`, copied; every
@@ -269,9 +268,8 @@ clone of this repo at `~/Developer/repos/github/andostronaut/dotfiles`:
    (which layout shows lives in Herdr's untracked `shared.json`), then
    `herdr-app status` must list no errors.
 6. **Yours, not the agent's:** allow the Keychain prompt the first time
-   usage-status reads Claude Code's token; allow notifications from Herdr
-   when macOS asks at Better Alerts' first one; and in Linear, turn on Custom
-   script for [Build from Linear](#build-from-linear).
+   usage-status reads Claude Code's token; and allow notifications from Herdr
+   when macOS asks at Better Alerts' first one.
 
 ### Herdgrid
 
@@ -380,34 +378,6 @@ interactively with the prompt, so it stops at permission prompts like any
 agent unless that automation's `agent_args` say otherwise. On a new machine:
 clone, build and link as above, `herdr-automations service install`, and put
 `backend: hc` at the top of the config.
-
-### Build from Linear
-
-In Linear's desktop app, **Work on issue → Custom script** (the issue's Build menu) runs
-[herdr-open.sh](.linear/herdr-open.sh), as [coding-tools.json](.linear/coding-tools.json)
-tells it, with the issue's ID, Linear's branch name, its prompt and the repository's folder. It
-needs no Linear API key. The issue's worktree is the one whose branch holds the issue ID:
-
-- with a space in Herdr, Build shows that space;
-- without one, Build opens a space there, Claude starting on Linear's prompt;
-- with no worktree yet, Build makes it first, in a folder named after a random sea creature as
-  Herdtrees names them, in Herdr's `worktrees.directory` (`~/.herdr/worktrees/<repo>/`), on
-  Linear's branch (the local one, origin's, or a new one from the fetched default branch), and
-  opens its space with a `setup` tab beside the agent that runs `pnpm install`.
-
-It never changes the main checkout, and never deletes or forces anything: when git refuses (the
-branch is in the main checkout, in a Claude temporary worktree, or held by a worktree whose
-folder is gone) it stops with a notification that says why. `--dry-run` shows what a Build would
-do, and each run is logged in `~/Library/Logs/herdr-open.log`:
-
-```sh
-LINEAR_ISSUE_IDENTIFIER=PRO-1234 LINEAR_ISSUE_BRANCH_NAME=you/pro-1234-fix \
-  LINEAR_WORK_DIR="$HOME/Developer/repos/github/tendiz/tendiz-app" ~/.linear/herdr-open.sh --dry-run
-```
-
-To set it up, put both files in `~/.linear/` (`scripts/install.sh` links them) and turn on
-**Custom script** in Linear's Settings → Code & reviews → Configure coding tools. Linear passes
-the script only the variables its `env` lists.
 
 ### Keys
 

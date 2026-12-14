@@ -46,9 +46,6 @@ home_entries=(
   # tracked files are linked
   .claude/settings.json
   .claude/settings.local.json
-  # Linear's Custom script: Build opens the issue in Herdr, in its own worktree
-  .linear/herdr-open.sh
-  .linear/coding-tools.json
 )
 
 # entries under .config, relative to it. Directories the repo owns outright.
