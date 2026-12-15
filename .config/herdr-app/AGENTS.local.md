@@ -45,13 +45,13 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
     named in their tooltips when the window is narrow: icon-only from 2026-12-10, the person
     asked for the room, then on 2026-12-13 for the names back if they fit), `bottomBorder:
     false` (no line under the bar, which ran across the top of the panes' own frames; the person
-    asked on 2026-12-10), `rememberPanels: {container: "panel", stack: "panel-body"}` and seven
+    asked on 2026-12-10), `rememberPanels: {container: "panel", stack: "panel-body"}` and six
     `buttons` of action type `panel`: files, changes, prs → `pull-requests` (beside Changes
     since 2026-12-14, when the person asked for Artifacts and Crews just before Automations),
-    artifacts → `artifacts` (icon `mods/herdshelf/shapes.svg`), crews → `crews`
-    (`mods/herdcrew/boxes.svg`, Lucide's boxes, since 2026-12-12; before, `users.svg`),
-    automations → `automations`, then pad → `pad` (`mods/herdpad/square-text.svg`, last since
-    2026-12-12, as the person asked);
+    crews → `crews` (`mods/herdcrew/boxes.svg`, Lucide's boxes, since 2026-12-12; before,
+    `users.svg`), automations → `automations`, then pad → `pad` (`mods/herdpad/square-text.svg`,
+    last since 2026-12-12, as the person asked; artifacts → `artifacts`, Herdshelf's, went on
+    2026-12-15 with its mod);
   - the `sidebar-lists` column (sheet-side's Spaces and Agents parts) is one block,
     `herdrail` (the person's copy of better-sidebar with a rail, since 2026-12-10; before,
     `better-sidebar`) with props `{view: "lists", menu: "herdgrid-menu"}`: Spaces and Agents tabs (its `combined`
@@ -63,13 +63,14 @@ something else keeps the disk busy (another worktree's tests) it can hang for mi
   - the `files` block runs `file-explorer` and the `changes` block `git-panel`, instead of
     Herdr's `files` and `changes` (same ids, so the tab bar's buttons still toggle them). Set
     them back to `"mod": "files"` / `"mod": "changes"` for Herdr's own panels;
-  - five more `panel-body` children, `artifacts` (`herdshelf`) and `crews` (`herdcrew`), after
-    `changes` (since 2026-12-10), `pull-requests` (`branch-pr`) and `automations`
-    (`automations`), then `pad` (`herdpad`, since 2026-12-11, last since 2026-12-12), those two
-    with props `{bare: true}` (a `Local:` prop in herdr-mods, 2026-12-10: drawn flat like
-    Artifacts, with no frame of their own and a 32px header; the person asked for their inset
-    frames to go); `linear-issues` (`branch-issue`, its Issues button with it) was removed on
-    2026-12-13: the person's organization gives no Linear API key.
+  - four more `panel-body` children, `crews` (`herdcrew`) after `changes` (since 2026-12-10),
+    `pull-requests` (`branch-pr`) and `automations` (`automations`), then `pad` (`herdpad`,
+    since 2026-12-11, last since 2026-12-12), those two with props `{bare: true}` (a `Local:`
+    prop in herdr-mods, 2026-12-10: drawn flat, with no frame of their own and a 32px header;
+    the person asked for their inset frames to go); `linear-issues` (`branch-issue`, its Issues
+    button with it) was removed on 2026-12-13: the person's organization gives no Linear API
+    key, and `artifacts` (`herdshelf`, its Artifacts button with it) on 2026-12-15: the person
+    didn't need it.
   - a third child of the `panel-body` stack, `search` (`project-search`, props
     `{back: {stack: "panel-body", child: "files"}, bare: true}`; `bare` because it only
     detects Herdr's own `sheet` node, so without it it drew a frame here);
@@ -287,13 +288,10 @@ verified commits only: changes go through a pull request, merged with
   Its `demo` prop draws a made-up world in place of the real one (Herdgrid's preview runs it in
   the sidebar); with `pair` too, the expanded list and the rail side by side (Herdrail's own
   preview). A demo copy writes nothing.
-- `herdshelf`, titled Herdshelf (2026-12-10, the person's "Artifacts panel"): the plans,
-  notes, reviews, screenshots and reports agents wrote in the focused worktree, newest first:
-  `.md .mdx .markdown`, images, `.html`, `.csv .tsv`, `.pdf` that git shows as new or changed,
-  or added or changed on the branch since its merge base with origin's default branch, plus
-  the ignored `.playwright-mcp/` screenshots. Read-only git and `date -r`; a click opens the
-  file through `file-editor.open` like the Files panel. It reads when the focus moves, on a
-  folder watch (this computer), and every 20 s while shown and the window visible.
+- `herdshelf`, titled Herdshelf (2026-12-10, the person's "Artifacts panel": the plans, notes,
+  screenshots and reports agents wrote in the focused worktree, newest first) was removed on
+  2026-12-15 at the person's request (herdr-mods #38), with its button, block and live link; its
+  code is in herdr-mods' history.
 - `herdpad`, titled Herdpad (2026-12-11, the person asked for a Pad panel: notes, as many as
   they like, an agent can get): the Pads button's panel (labelled Pad until the person asked for
   the plural on 2026-12-13) lists the person's notes, the same in every space, Markdown files in

@@ -292,7 +292,7 @@ copy it to the clone and publish it from there. The clone's
 ### Mods
 
 All from the herdr-mods clone, linked, so edit them there. herdtrees
-(Herdtrees), herdline, herdrail, herdshelf (Herdshelf, the Artifacts panel),
+(Herdtrees), herdline, herdrail,
 herdcrew (Herdcrew, the Crews panel: agents that share their context and
 message each other), herdpad (Herdpad, the Pads panel: your notes),
 herdawake (Herdawake, keep-awake while agents work) and
